@@ -25,6 +25,7 @@
 --wf:#f0bf5c;--wb:#3a2a07;--wl:#a87414;--paper:#e9e8e2;--pl:#b9b8b0;--shade:rgba(0,0,0,.6);--badge:#f06595;--onbadge:#0b0b0b;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px}
 button,input,textarea,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
@@ -154,7 +155,7 @@ textarea.in{min-height:56px;resize:none;font-size:14px}
 .cam .cnt{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--camsoft)}.cam .dn{padding:8px 14px;border-radius:999px;background:var(--ac);color:var(--onac);font-size:13.5px;font-weight:500}.cam .sp{width:34px}
 .vf{flex:1;min-height:0;position:relative;margin:0 14px;border-radius:16px;background:linear-gradient(160deg,var(--vf1),var(--vf2));display:flex;align-items:center;justify-content:center;overflow:hidden}
 .frame{position:relative;width:74%;aspect-ratio:3/4;max-height:80%;max-width:100%}.frame i{position:absolute;width:28px;height:28px;border:3px solid var(--camink);opacity:.9}
-.frame .a{top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:8px}.frame .b{top:0;right:0;border-left:0;border-bottom:0;border-top-right-radius:8px}.frame .c{bottom:0;left:0;border-right:0;border-top:0;border-bottom-left-radius:8px}.frame .d{bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.frame .fca{top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:8px}.frame .fcb{top:0;right:0;border-left:0;border-bottom:0;border-top-right-radius:8px}.frame .fcc{bottom:0;left:0;border-right:0;border-top:0;border-bottom-left-radius:8px}.frame .fcd{bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:8px}
 .vfhint{position:absolute;bottom:10px;left:10px;right:10px;text-align:center;font-size:12.5px;color:var(--camdim);line-height:1.35}
 .ctl{display:flex;align-items:center;justify-content:space-between;padding:18px 24px calc(26px + env(safe-area-inset-bottom,0px))}
 .sidebtn{display:flex;flex-direction:column;align-items:center;gap:5px;width:66px;font-size:11px;color:var(--camdim)}.sidebtn .c{width:46px;height:46px;border-radius:14px;background:var(--camsoft);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--camink)}
@@ -297,11 +298,14 @@ textarea.in{min-height:56px;resize:none;font-size:14px}
 :root[data-theme="dark"]{--h-bright:#92dd6c;--h-page:#0f150c;--h-glow2:rgba(127,191,92,.08);--h-soft:#172013;--h-bg:#10170d;--h-card:#182215;--h-ink:#e6eee2;--h-sub:#a3b39a;--h-ring:rgba(127,191,92,.16);--h-ring2:rgba(127,191,92,.08);--h-glow:rgba(127,191,92,.18);--h-pink:rgba(253,140,174,.10);--h-shadow:0 6px 20px rgba(0,0,0,.4);--h-nav:#1c2618;--h-navbtn:#25321f;--h-act:#3b5a2b;--h-actink:#d4f0c0;--h-spark:#9fd47f}
 
 /* плавающее меню-«таблетка» */
-.lk-d .nav{position:absolute;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;border:0;border-radius:999px;background:var(--h-nav);box-shadow:0 8px 28px rgba(46,58,43,.16);padding:7px;gap:4px;align-items:center;justify-content:space-between}
-.lk-d .ni{flex:none;width:52px;height:52px;border-radius:50%;justify-content:center;font-size:0;gap:0;background:var(--h-navbtn);color:var(--h-sub);transition:background .15s,color .15s}
-.lk-d .ni .ic{font-size:22px}
-.lk-d .ni.act{background:var(--h-act);color:var(--h-actink)}
-.lk-d .ni:has(.pl){background:none;width:64px;height:52px}
+.lk-d .nav{position:absolute;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;border:0;border-radius:999px;background:var(--h-nav);box-shadow:0 8px 28px rgba(46,58,43,.16);padding:7px;gap:0;align-items:center;justify-content:space-between}
+/* подписи под значками (D-245): значок в светлой «пилюле», подпись под ней; высота меню прежняя */
+.lk-d .ni{flex:1 1 0;min-width:0;height:52px;border-radius:0;justify-content:center;font-size:min(10.5px,3.15vw);line-height:1.15;gap:3px;background:none;color:var(--h-sub);white-space:nowrap;transition:color .15s}
+.lk-d .ni .ic{font-size:21px;width:46px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--h-navbtn);transition:background .15s}
+.lk-d .ni.act{color:var(--h-actink);font-weight:500}
+.lk-d .ni.act .ic{background:var(--h-act)}
+.lk-d .ni:has(.pl){flex:none;background:none;width:64px;height:52px}
+.lk-d .ni .pl .ic{width:auto;height:auto;background:none}
 .lk-d .ni .pl{width:64px;height:64px;margin-top:-22px;background:var(--g-ac);color:var(--g-onac);box-shadow:0 0 0 6px var(--h-nav),0 8px 18px rgba(78,116,56,.35)}
 .lk-d .ni .pl .ic{font-size:30px}
 .lk-d .tab{padding-bottom:104px}
@@ -846,6 +850,46 @@ textarea.in{min-height:56px;resize:none;font-size:14px}
 .lk-d [data-n=review] .fqb button{border:0;border-radius:999px;background:var(--h-card);padding:10px}
 .lk-d [data-n=review] .fqb button.on{background:var(--g-ac);color:var(--g-onac)}
 .lk-d [data-n=review] .hintc{color:var(--k-y-lb)}
+/* 26.11 (D-247…D-249): строки «Проверьте данные» — все одной высоты 48, текст в одну линию, шрифт не мельче 14; оба стиля */
+[data-n=review] .fr{min-height:48px;box-sizing:border-box;padding:6px 0 6px 12px}
+[data-n=review] .fr .k{font-size:14px;width:112px}
+[data-n=review] .fr .v{font-size:15px;line-height:18px}
+[data-n=review] .fr.ychk,[data-n=review] .fr.fed{background:var(--h-card,var(--s1,#fff));border-radius:12px;margin:3px -10px;padding:6px 10px 6px 22px;border-top:0;position:relative}
+[data-n=review] .fr.ychk+.fr,[data-n=review] .fr.fed+.fr{border-top:0}
+[data-n=review] .fr.ychk::before{content:"";position:absolute;left:10px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--k-y-ln,#F2C14E)}
+[data-n=review] .fr .yc,[data-n=review] .fr .nodate{display:block;font-family:inherit;font-size:14px;font-weight:400;line-height:17px;margin:1px 0 0;padding:0;border:0;background:none;text-align:left}
+[data-n=review] .fr .yc{color:var(--k-y-lb,#B08410)}
+[data-n=review] .fr .nt{display:block;font-size:14px;line-height:17px;margin-top:0;color:var(--t3)}
+[data-n=review] .fr .nodate{color:var(--ac)}
+[data-n=review] .fr .nr{color:var(--t3)}
+[data-n=review] .fr.fed input{flex:1;min-width:0;height:36px;font-size:15px;padding:0 10px;border:1.5px solid var(--g-ac,var(--ac));border-radius:10px;background:var(--s1,#fff);outline:none;box-shadow:none}
+[data-n=review] .fr.fed input:focus{outline:none;box-shadow:none}
+[data-n=review] .sg button.pale{opacity:.45}
+[data-n=review] .okl{display:flex!important;align-items:center;gap:3px;color:var(--green-f)!important}
+[data-n=review] .okl svg{width:13px;height:13px}
+[data-n=review] .sum{font-size:14px}
+[data-n=review] .hintc{font-size:14px}
+[data-n=review] .card .ch small{font-size:14px}
+[data-n=review] .sg button{font-size:14px}
+[data-n=review] .rv{font-size:14px}
+[data-n=review] .okt{font-size:14px}
+/* 26.11 (D-273): свёрнутая запись без «✓ Верно»; «Изменить» обычным весом; отступы сверху и снизу равны */
+[data-n=review] .card>.ch:only-child{margin:0!important}
+[data-n=review] .rv.rvc{font-weight:400;margin-left:auto;flex:none}
+[data-n=review] .card>.ch:only-child>span:not(.ico){min-width:0}
+/* 26.11 (D-274): крестик на «Анализирую документ…» справа и по центру круга */
+.scr .bar.ldbar{justify-content:flex-end}
+.ldbar .bk{margin-left:auto}
+.lk-d .ldbar .bk{gap:0}
+[data-n=review] .foot .need{font-size:14px}
+[data-n=review] .orig .t b{font-size:14px}
+[data-n=review] .orig .t small{font-size:14px}
+[data-n=review] .orig .go{font-size:14px}
+[data-n=review] .orig.cmp{padding-top:6px;padding-bottom:6px}
+[data-n=review] .orig.cmp .mp,[data-n=review] .orig.cmp .t small{display:none}
+[data-n=review] .fr.fed input.in{height:36px!important;min-height:0!important;font-size:15px;padding:0 10px!important;border:1.5px solid var(--g-ac,var(--ac))!important;background:var(--s1,#fff)!important;border-radius:10px!important}
+[data-n=review] .bar .bk{font-size:14px}
+@media (max-width:374px){[data-n=review] .fr .k{width:94px;font-size:12px}[data-n=review] .fr{padding-left:6px}[data-n=review] .fr.ychk,[data-n=review] .fr.fed{padding-left:16px}[data-n=review] .fr.ychk::before{left:7px}[data-n=review] .fr .v,[data-n=review] .fr.fed input.in{font-size:13px}[data-n=review] .fr .yc,[data-n=review] .fr .nodate,[data-n=review] .fr .nt{font-size:12.5px;line-height:16px}[data-n=review] :is(.okt,.sum,.hintc,.card .ch small,.sg button,.rv,.foot .need,.orig .t b,.orig .t small,.orig .go,.bar .bk){font-size:13px}.lk-d [data-n=review] .card .ch .ico{width:34px;height:34px;font-size:17px}}
 
 /* Поля проверки: белый фон блока (D-95) */
 .lk-d [data-n=review] .fq{background:var(--h-card);box-shadow:0 0 0 1px var(--h-ring)}
@@ -1841,15 +1885,270 @@ select.in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 
 /* 24.11 (D-232): пустое обязательное поле срока после нажатия «Готово» */
 .ob .in[data-need]{border-color:var(--wf)!important;box-shadow:0 0 0 3px var(--wb)}
+
+/* 26.11: камера, «+», анализ, «Данные сохранены» (D-251…D-255) */
+.lk-d .cam{--ac:var(--g-ac);--onac:#fff}
+.cam .shut.off{opacity:.35}
+.cam .vf{flex-direction:column;justify-content:center;gap:12px;padding:14px 12px}
+.cam .fw{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;container-type:size}
+.cam .fw .frame{width:min(74cqw,70.9cqh);max-height:none;aspect-ratio:1/1.41}
+.cam .vfhint{position:static;font-size:14px;flex:none}
+.cam .pdfh{position:static;font-size:14px;flex:none;align-self:stretch}
+.cam .cnt{font-size:14px}.cam .dn{font-size:14px}.sidebtn{font-size:14px}
+.cpv{padding:14px 16px calc(22px + env(safe-area-inset-bottom,0px))}
+.cpvt{text-align:center;font-size:15px;font-weight:500;padding:12px 0 14px;color:var(--camink)}
+.cpvp{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size}
+.cpvs{width:min(84cqw,70.9cqh);aspect-ratio:1/1.41;border-radius:6px;background:#fff repeating-linear-gradient(#fff 0 18px,#d9d9d9 18px 21px);background-clip:content-box;padding:9% 8%;box-sizing:border-box}
+.cpvb{display:flex;gap:12px;padding-top:16px}
+.cpvb button{flex:1;height:48px;border-radius:24px;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.cpvr{background:var(--camsoft);color:var(--camink)}.cpvk{background:var(--ac);color:var(--onac)}
+.sheet.plus .bigbtn small{font-size:14px}
+.load .st{font-size:14px}.load .note{font-size:14px;max-width:300px}
+.rowb{width:100%;min-height:56px;text-align:left;background:none;font:inherit;color:inherit;cursor:pointer}
+.rowb .rtx{flex:1;min-width:0;font-size:15px}.rowb .rtx b{display:block;font-weight:500}
+.rowb small{font-size:14px!important}
+.rowb .gochev{margin-left:auto}
+.lk-d .gochev .ic{transform:translateX(1px)}
+.lk-d .sheet.saved .rowb .gochev{width:32px;height:32px;border-radius:50%;background:var(--g-bg);display:flex;align-items:center;justify-content:center;color:var(--g-dk)}
+@media (max-width:374px){.cam .vfhint,.cam .pdfh,.cam .cnt,.cam .dn,.sidebtn{font-size:12.5px}.cpvt{font-size:14px}.cpvb button{font-size:14px}.sheet.plus .bigbtn small{font-size:12.5px}.load .st,.load .note{font-size:12.5px}.rowb .rtx{font-size:13px}.rowb small{font-size:12px!important}}
+
+/* 26.11: камера на весь экран без рамки, просмотр снимка, шторка «Отменить анализ?» (D-257…D-259) */
+.cam.cfull{background:#000}
+.cam.cfull .vf{position:absolute;inset:0;margin:0;border-radius:0;padding:0;z-index:0;background:radial-gradient(120% 80% at 30% 20%,#b98a5a 0,#8a5d36 45%,#5b3b22 100%)}
+.cam.cfull .vf::before{content:"";position:absolute;left:18%;top:22%;width:62%;aspect-ratio:1/1.41;background:repeating-linear-gradient(#f4efe4 0 9px,#cfc6b6 9px 10.5px) content-box,#f4efe4;padding:7%;box-sizing:border-box;transform:rotate(-4deg);box-shadow:0 8px 22px rgba(0,0,0,.35);border-radius:2px}
+.cam.cfull .fw{display:none}
+.cam.cfull .top,.cam.cfull .ctl{position:relative;z-index:2}
+.cam.cfull .top{background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.cam.cfull .ctl{margin-top:auto;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.cam.cfull .sidebtn{color:#fff}
+.cpvt{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:44px;padding:0}
+.cpvt>span:first-of-type{justify-self:center}
+.cpvre{justify-self:start;height:40px;padding:0 14px;border-radius:20px;background:var(--camsoft);color:var(--camink);font-size:14px;font-weight:500;white-space:nowrap}
+.cpvb button[disabled]{opacity:.35}
+.sheet.stopsh{text-align:center}
+.sheet.stopsh h3{font-size:20px;font-weight:600;margin:4px 0 8px}
+.sheet.stopsh .hint{font-size:15px;margin:0 0 22px;color:var(--t2)}
+.stb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.stb button{flex:1 1 0;width:auto;min-width:0;box-sizing:border-box;height:48px;margin:0!important;padding:0 8px;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;border-radius:999px}
+@media (max-width:374px){.cpvre{font-size:13px}.sheet.stopsh h3{font-size:18px}.sheet.stopsh .hint{font-size:13px}.stb button{font-size:14px}}
+
+/* 26.11: съёмка страниц как в iPhone (D-260) */
+.cam .cctl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center}
+.cam .cctl>:first-child{justify-self:start}.cam .cctl>:last-child{justify-self:end}
+.cstk{position:relative;width:66px;height:66px;display:flex;align-items:center;justify-content:center}
+.cstk i{position:absolute;width:40px;aspect-ratio:1/1.41;border-radius:3px;background:repeating-linear-gradient(#f4efe4 0 5px,#cfc6b6 5px 6px) content-box,#f4efe4;padding:5px 4px;box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.cstk i:first-child{transform:rotate(-8deg) translateX(-3px)}.cstk i:nth-child(2){transform:rotate(4deg)}
+.cstk b{position:absolute;right:2px;top:-2px;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:12px;background:var(--ac);color:var(--onac);font-size:13px;line-height:24px;text-align:center;font-weight:600}
+.cdone{width:66px;height:66px;display:flex;align-items:center;justify-content:center}
+.cdone .ic{width:56px;height:56px;border-radius:50%;background:var(--ac);color:var(--onac);display:flex;align-items:center;justify-content:center;font-size:28px}
+.camhint{position:relative;z-index:2;display:flex;justify-content:center;margin-top:auto;padding:0 16px}
+.camhint span{background:rgba(0,0,0,.55);color:#fff;border-radius:14px;padding:8px 14px;font-size:14px;line-height:1.35;text-align:center}
+.cam.cfull .camhint+.ctl{margin-top:10px}
+.cpgs{padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.cpgh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:44px;color:var(--camink)}
+.cpgh .x{justify-self:start;width:40px;height:40px}.cpgh b{font-size:16px;font-weight:600}
+.cpgp{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size;padding:10px 0}
+.cpgp .cpvs{width:min(100cqw,70.9cqh)}
+.cpgt{display:flex;gap:10px;justify-content:center;padding:2px 0 14px}
+.cth{width:34px;aspect-ratio:1/1.41;border-radius:3px;background:repeating-linear-gradient(#f4efe4 0 4px,#cfc6b6 4px 5px) content-box,#f4efe4;padding:4px 3px;box-sizing:border-box;opacity:.6}
+.cth.on{opacity:1;outline:2px solid var(--ac);outline-offset:2px}
+.cpgb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cpgb button{height:48px;border-radius:24px;background:var(--camsoft);color:var(--camink);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:500}
+.cpgb .ic{font-size:20px}
+@media (max-width:374px){.camhint span{font-size:12.5px}.cpgh b{font-size:15px}.cpgb button{font-size:14px}}
+
+/* 26.11 (D-261…D-269): формы и Главная после аудита Части 2 */
+@media (min-width:375px){[data-sk=form] .f>label,[data-sk=form] .hint,[data-sk=form] .tsel .chip,[data-sk=form] .tchips .chip,[data-sk=form] .scanhint,[data-sk=form] .qlink,[data-sk=form] .tadd,[data-sk=form] .add button,[data-sk=form] .adrow small{font-size:14px!important}}
+@media (max-width:374.98px){[data-sk=form] .f>label,[data-sk=form] .hint,[data-sk=form] .tsel .chip,[data-sk=form] .tchips .chip,[data-sk=form] .scanhint,[data-sk=form] .qlink,[data-sk=form] .tadd,[data-sk=form] .add button,[data-sk=form] .adrow small{font-size:12.5px!important}}
+.tsel.seg{flex-wrap:nowrap!important;gap:0!important;padding:3px;border-radius:999px;background:rgba(0,0,0,.055)}
+.lk-d .tsel.seg{background:rgba(96,128,72,.10)}
+.tsel.seg .chip{flex:1 1 auto!important;min-width:0;padding:7px 4px!important;justify-content:center;text-align:center;white-space:nowrap}
+.tsel.seg .chip:not(.on){background:transparent!important;border-color:transparent!important}
+.tsel.seg.eq .chip{flex:1 1 0!important}
+.phone .vrow.v2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:8px;row-gap:0}
+.phone .vrow.v2 .vind{grid-column:1/3}
+.phone .vrow.v2 .f{margin-bottom:10px}
+@media (min-width:375px){.phone [data-sk=form] .banner.scanhint{font-size:14px!important}}@media (max-width:374.98px){.phone [data-sk=form] .banner.scanhint{font-size:12.5px!important}}
+select.in.ph{color:var(--t3)}select.in:disabled{opacity:.55}
+[data-sk=form] .clch{margin-top:-2px}
+.qpl .ck{border-bottom:0!important}
+.phone:not(.lk-d) .rt.soon .rti{background:rgba(0,0,0,.06);color:var(--t3);opacity:1}
+
+/* 26.11 (D-270): нижнее меню «Моего дизайна» — кружки без подписей (отменяет подписи D-245), значки крупнее, промежутки равные */
+.lk-d .nav{justify-content:space-evenly!important}
+.lk-d .ni{font-size:0!important;gap:0!important}
+.lk-d .ni:not(:has(.pl)){flex:none!important;width:48px!important}
+.lk-d .ni:not(:has(.pl)) .ic{width:48px!important;height:48px!important;border-radius:50%!important}
+.lk-d .ni:not(:has(.pl)) .ic svg{width:27px;height:27px;stroke-width:1.8}
+.lk-d .ni:has(.pl){margin:0 6px}
+@media (max-width:374.98px){.lk-d .ni:not(:has(.pl)){width:44px!important}.lk-d .ni:not(:has(.pl)) .ic{width:44px!important;height:44px!important}.lk-d .ni:not(:has(.pl)) .ic svg{width:25px;height:25px}}
+
+/* 27.11: экран ключа — «Назад», галочка и номера слов по центру строки, шрифт по правилу 52 */
+.obkey .ck,.lk-d .ob.obkey .ck{align-items:center;font-size:14px}
+.obkey .phr span{align-items:center;line-height:1}
+.obkey .phr i{font-size:12px;line-height:1}
+.obkey>p,.lk-d .ob.obkey>p{font-size:14px;margin-bottom:10px}
+.lk-d .ob.obkey h1{margin-top:18px}
+.obkey .phr{gap:6px;margin:2px 0 10px}
+.obkey .phr span{height:38px;padding:0 8px;gap:5px}
+.obkey .ghost{font-size:14px}
+.obkey .sp2{height:8px;flex:none}
+.lk-d .ob.obkey .ck{padding:6px 0 8px}
+@media (max-width:359px){.obkey>p,.lk-d .ob.obkey>p{font-size:13px}}
+
+/* 27.11 (D-277): правило шрифта — маленькие телефоны до 375 включительно (iPhone SE, mini): можно до 12. Экран ключа без прокрутки до высоты 568 */
+.obchk .chq{margin:0 0 12px}
+.obchk .chl{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--t2);margin:0 0 6px}
+.lk-d .obchk .chl{color:var(--h-sub)}
+.obchk .chl em{font-style:normal;color:var(--wf);font-weight:500}
+.obchk .chg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.obchk .chw{height:38px;border-radius:12px;border:1px solid var(--bd);background:var(--s2);font-size:14px;color:var(--t1);padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-d .obchk .chw{border-color:var(--h-ring);background:var(--h-card,#fff);color:var(--h-ink)}
+.obchk .chw.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.lk-d .obchk .chw.on{background:var(--g-ac);border-color:var(--g-ac);color:#fff}
+.obchk .chw.on.bad,.lk-d .obchk .chw.on.bad{background:var(--wb);border-color:var(--wf);color:var(--t1)}
+.obkey .sp2{flex:1 0 8px;height:auto}
+@media (max-height:699px){
+html.ks-sm .ob.obkey,html.ks-sm .lk-d .ob.obkey{padding-top:12px}html.ks-sm .obkey .bk{min-height:0}html.ks-sm .lk-d .ob.obkey h1,html.ks-sm .ob.obkey h1{font-size:20px;margin:10px 0 6px}html.ks-sm .obkey>p,html.ks-sm .lk-d .ob.obkey>p{font-size:12.5px;line-height:1.4;margin-bottom:8px}html.ks-sm .obkey .phr{gap:5px;margin:0 0 8px}html.ks-sm .obkey .phr span{height:32px;font-size:13px}html.ks-sm .obkey .ghost{font-size:13px;min-height:0;height:36px;padding:0 12px}html.ks-sm .obkey .ck,html.ks-sm .lk-d .ob.obkey .ck{font-size:12.5px;padding:4px 0 6px;line-height:1.35}html.ks-sm .obkey .btn{min-height:0;height:44px}html.ks-sm .obchk .chq{margin-bottom:8px}html.ks-sm .obchk .chl{font-size:12.5px;margin-bottom:4px}html.ks-sm .obchk .chw{height:34px;font-size:13px}
+}
+@media (min-height:601px) and (max-height:699px){html.ks-sm .obkey>p,html.ks-sm .lk-d .ob.obkey>p{font-size:13.5px}html.ks-sm .obkey .phr span{height:34px;font-size:14px}html.ks-sm .obkey .ck,html.ks-sm .lk-d .ob.obkey .ck{font-size:13.5px}html.ks-sm .obchk .chl{font-size:13.5px}html.ks-sm .obchk .chw{height:36px;font-size:14px}html.ks-sm .lk-d .ob.obkey .bk{width:42px;height:42px}
+}
+@media (max-height:600px){html.ks-sm .lk-d .ob.obkey .bk{width:36px;height:36px}html.ks-sm .lk-d .ob.obkey h1,html.ks-sm .ob.obkey h1{font-size:19px;margin:6px 0 4px}html.ks-sm .obkey>p,html.ks-sm .lk-d .ob.obkey>p{font-size:12px;line-height:1.35}html.ks-sm .obkey .phr span{height:30px;font-size:12.5px}html.ks-sm .obkey .ghost{height:32px}html.ks-sm .obkey .ck,html.ks-sm .lk-d .ob.obkey .ck{font-size:12px;padding:2px 0 4px}
+}
+
+.obchk .chw{display:flex;align-items:center;justify-content:center;text-align:center}
+/* 27.11 (D-280): разделители между вопросами в форме события — как в iOS: тонкая серая линия от начала текста до правого края, после последнего вопроса линии нет */
+.qpl .ck{position:relative}
+.qpl .ck:not(:last-child)::after{content:'';position:absolute;left:var(--qsep,28px);right:0;bottom:0;height:1px;background:rgba(60,60,67,.2);transform:scaleY(.5);transform-origin:bottom;pointer-events:none}
+
+/* 27.11 (D-281): кнопки ключа — текст точно по центру; отступ над первым словом */
+.obkey .btn{display:flex;align-items:center;justify-content:center;padding-top:0;padding-bottom:0;height:48px;min-height:0;line-height:1.2}
+.obchk>p,.lk-d .ob.obchk>p{margin-bottom:26px!important}
+@media (max-height:699px){html.ks-sm .obkey .btn{height:44px}html.ks-sm .obchk>p,html.ks-sm .lk-d .ob.obchk>p{margin-bottom:22px!important}}
+/* 27.11 (D-282): сообщение после действия — сверху во всю ширину, светлое, с зелёной галочкой; на 3 с закрывает значки шапки */
+.toast,.lk-d .toast,.ob~.toast{top:calc(8px + env(safe-area-inset-top,0px));bottom:auto;left:10px;right:10px;z-index:60;background:#fff;color:var(--t1);border-radius:16px;padding:12px 14px;min-height:48px;box-sizing:border-box;align-items:center;justify-content:flex-start;gap:10px;font-size:14px;box-shadow:0 8px 28px rgba(30,40,30,.18),0 0 0 1px rgba(0,0,0,.04);animation:tsIn .28s ease-out}
+.lk-d .toast{color:var(--h-ink)}
+.toast>span{flex:1;min-width:0}
+.toast .tsi{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;font-size:14px;font-style:normal}
+.lk-d .toast .tsi{background:var(--g-ac)}
+.toast .tsi svg{width:14px;height:14px}
+.toast button,.lk-d .toast button{color:var(--ac);font-weight:600;flex:none;display:flex;align-items:center;min-height:32px}
+.lk-d .toast button{color:var(--g-dk,var(--g-ac))}
+@keyframes tsIn{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:389px){.toast,.lk-d .toast{font-size:13px}}
+
+/* 27.11 (правило 60): стрелка «Назад» в белом круге первого входа — по центру (был сдвиг на 2 влево из-за промежутка под спрятанное слово), стрелка «<» — оптический центр */
+.lk-d .ob .bk{gap:0}.lk-d .ob .bk svg{transform:translateX(-1px)}
+
+/* 27.11 (D-285): выбранное слово на «Подтвердите ключ» — зелёная обводка вместо заливки, без подсказки, верно ли; после «Подтвердить» неверное — жёлтое */
+.obchk .chw.on{background:var(--s2);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac);color:var(--t1)}
+.lk-d .obchk .chw.on{background:var(--h-card,#fff);border-color:var(--g-ac);box-shadow:inset 0 0 0 1px var(--g-ac);color:var(--h-ink)}
+.obchk .chw.on.bad,.lk-d .obchk .chw.on.bad{background:var(--wb);border-color:var(--wf);box-shadow:inset 0 0 0 1px var(--wf);color:var(--t1)}
+
+/* 27.11 (D-286): неверное слово — только жёлтая обводка, без заливки; «Слова не совпадают» под всеми словами по центру, место под надпись оставлено заранее */
+.obchk .chw.on.bad,.lk-d .obchk .chw.on.bad{background:var(--s2);border-color:var(--chbad,#F0BF5C);box-shadow:inset 0 0 0 1px var(--chbad,#F0BF5C);color:var(--t1)}
+.lk-d .obchk .chw.on.bad{background:var(--h-card,#fff);color:var(--h-ink)}
+.obchk .chmsg,.lk-d .ob.obchk .chmsg{margin:2px 0 0;min-height:20px;line-height:20px;text-align:center;font-size:14px;font-weight:500;color:var(--chbadt,#9a6a00)}
+@media (max-width:389px){.obchk .chmsg,.lk-d .ob.obchk .chmsg{font-size:13px}}
+
+/* 27.11, правило 61: галочки, номера шагов и значки-метки — по центру своего текста, и когда текст в несколько строк */
+.ck{align-items:center!important}.ck .bx{margin-top:0!important}
+.kgst{align-items:center}.kgst .kgsn{margin-top:0}
+.ygst,.nmhist{align-items:center}.ygst>.ic,.nmhist .ic{margin-top:0}
+/* правило 60: значки «Галерея» и «Файл» на камере — точно по центру квадрата (рисунок значка сидел на 1 точку ниже) */
+.sidebtn .c svg{transform:translateY(-1px)}
+/* 27.11: если подпись переносится, перенос ровный, без одного слова на второй строке; «Фото или PDF,» / «данные найдём сами» — после запятой */
+.tx small,.tx>small,p.hint{text-wrap:balance}.nw2{white-space:nowrap}
+/* 27.11 (D-289): плашка снятого фото в «Что внести?» и в формах */
+.blurpg{filter:blur(1.4px)}
+.fdp{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;background:var(--s2);border-radius:12px;padding:8px 8px 8px 12px;margin:4px 0 12px;text-align:left}
+.fdp .fdo{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left;padding:0;background:none;border:0;color:inherit;font:inherit}
+.fdp .t{line-height:1.3;min-width:0}.fdp .t b{display:block;font-weight:500;font-size:14px}.fdp .t small{display:block;color:var(--t3);font-size:14px}
+.fdp .fdx{flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--t2);background:none;border:0;padding:0}
+.fdp .fdx svg{width:18px;height:18px}
+.fdp.fdsh{padding:8px 12px;margin:2px 0 12px}.fdp .go{margin-left:auto;flex:none;font-size:14px;color:var(--ac);font-weight:500}
+.fdoff{font-size:14px;color:var(--t2);margin:4px 0 12px;line-height:1.4}.fdoff .link{display:inline!important;width:auto!important;min-height:0!important;height:auto!important;padding:0!important;margin:0 0 0 2px!important;font-size:14px!important;text-align:left!important;vertical-align:baseline}
+.lk-d .fdp{background:var(--g-chk);border-radius:18px;padding:10px 8px 10px 14px}.lk-d .fdp .t small{color:var(--g-dk);opacity:.75}.lk-d .fdp .t b{color:var(--g-dk)}.lk-d .fdp .mp{border-radius:8px}.lk-d .fdp .fdx{background:#fff;color:var(--g-dk)}
+.lk-d .fdp.fdsh{padding:10px 14px}.lk-d .fdp .go{background:#fff;color:var(--g-dk);border-radius:999px;padding:6px 12px}
+/* 27.11 (D-290): части переключателя типа скруглены так же, как дорожка (было 8 внутри дорожки 999), оба стиля */
+.tsel.seg .chip{border-radius:999px!important}
+/* 27.11 (D-291): карточка «Ваш документ» вместо «Прикрепить файл» в шторке «+» после «Ввести вручную»; миниатюра в круге */
+.bigbtn.fdbig .ico{display:flex;align-items:center;justify-content:center}
+.bigbtn.fdbig .ico .mp{width:22px;height:29px;padding:5px 4px;gap:3px;border-radius:4px;border:0}
+.bigbtn.fdbig .ico .mp i{height:1.5px}
+/* 27.11 (D-292): плашка фото целиком кнопка со стрелкой «>»; просмотр фото как страницы в камере */
+button.fdp{border:0;font:inherit;color:inherit;cursor:pointer}
+.fdp .gochev{margin-left:auto;flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px}
+.lk-d .fdp .gochev{border-radius:50%;background:#fff;color:var(--g-dk)}
+.fdpg{position:relative;background:none;padding:0}.fdpg .vpaper{inset:0;border-radius:6px}
+.cctl.cfd .cstk,.cctl.cfd .cdone{visibility:hidden}
+/* 30.11 (D-293): текст шторки «Ваш ключ из 12 слов» — на всю ширину, без «выравнивания» строк */
+p.hint.kfull{text-wrap:pretty}
+/* 30.11 (D-294): перенос как в книге — строка заполняется до края, что не влезло, идёт на новую строку; одно слово в последней строке не оставляем. Ровный перенос остаётся только у текста по центру */
+.tx small,.tx>small,p.hint{text-wrap:pretty}
+/* 30.11 (D-294): текст по центру (шторка «Пока рано» трекеров) — ровный перенос */
+.trks .hint{text-wrap:balance}
+/* 30.11 (D-296): счётчики толчков и схваток — название в строке с «Назад», цифры сверху, таймер в круге, две кнопки внизу.
+   На низком экране круг уменьшается вместе со всеми надписями в нём в одной пропорции (--k), правило 52. */
+.scr.cx{--k:1}
+.scr.cx .cxbar{position:relative;justify-content:flex-start}
+.scr.cx .cxt{position:absolute;left:70px;right:70px;text-align:center;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;color:var(--t1)}
+.lk-d .scr.cx .cxt{color:var(--h-ink)}
+.scr.cx .body.body{display:flex;flex-direction:column;padding-bottom:16px}
+.cxst{display:flex;padding:10px 0;border:.5px solid var(--bd);border-radius:12px;background:var(--s2);margin-top:6px;flex:none}
+.cxst>div{flex:1;text-align:center;border-right:.5px solid var(--bd);display:flex;flex-direction:column;justify-content:center;gap:2px}.cxst>div:last-child{border-right:0}
+.cxst b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}.cxst small{font-size:12.5px;color:var(--t2)}
+.lk-d .cxst{border:0;border-radius:20px;background:var(--h-card);box-shadow:var(--h-shadow)}
+.lk-d .cxst>div{border-color:var(--bd)}.lk-d .cxst b{color:var(--h-ink)}.lk-d .cxst small{color:var(--h-sub)}
+.cxsp{flex:1 1 0;min-height:calc(32px*var(--k))}
+.scr.cx .big-tap.cxtap.cxtap.cxtap{flex:none;width:calc(230px*var(--k));height:calc(230px*var(--k));margin:0 auto;gap:0;line-height:1.2}
+.lk-d .scr.cx .big-tap.cxtap.cxtap.cxtap{box-shadow:0 0 0 calc(12px*var(--k)) color-mix(in srgb,var(--k-p-ln) 12%,transparent),0 0 0 calc(24px*var(--k)) color-mix(in srgb,var(--k-p-ln) 6%,transparent)}
+.lk-d .scr.cx .big-tap.cxtap.go.go.go{box-shadow:0 0 0 calc(12px*var(--k)) var(--h-ring),0 0 0 calc(24px*var(--k)) var(--h-ring2)}
+.cxtap .cxl{font-size:calc(13px*var(--k));font-weight:400;opacity:.85}
+.cxtap .cxm{font-size:calc(40px*var(--k));font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1;margin:calc(4px*var(--k)) 0 calc(2px*var(--k))}
+.cxtap .cxa{font-size:calc(16px*var(--k));font-weight:500}
+.cxh{text-align:center;font-size:14px;color:var(--t2);margin:0 0 12px;white-space:nowrap;flex:none}
+.lk-d .cxh{color:var(--h-sub)}
+.cxch{display:flex;justify-content:center;gap:6px;margin:0 auto 12px;flex:none;max-width:100%}
+.cxch span{height:30px;padding:0 12px;border-radius:999px;background:var(--s1);border:.5px solid var(--bd);font-size:13px;color:var(--t2);display:flex;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cxch span.now{color:var(--magenta-f)}
+.lk-d .cxch span{background:var(--h-soft);border:0;color:var(--h-sub)}.lk-d .cxch span.now{background:var(--h-pink);color:var(--k-p-lb)}
+.scr.cx .brctl.cxbtn{flex:none;margin:0 0 12px}
+.cxsf{text-align:center;font-size:12.5px;line-height:1.4;color:var(--t2);margin:0;flex:none;text-wrap:balance}
+.lk-d .cxsf{color:var(--h-sub)}
+@media (max-height:620px){.scr.cx .cxsp{min-height:20px}}
+.scr.cx .body>.hint:first-child{margin-top:6px;flex:none}
+.kgpt>.cxno{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ac);color:var(--ac);font-style:normal;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;align-self:center}
+.lk-d .sheet .kgpt>.cxno{border-color:var(--g-ac);color:var(--g-dk)}
+.kgpt.cxn>span,.kgpt.w>span{align-self:center}
+
+/* 30.11: аудит Части 3 (D-298…D-304) */
+.rl.rlp{align-items:center}.rlp .rlv{display:flex;flex-direction:column;align-items:flex-end;margin-left:auto;gap:1px}.rlp .rlv small{font-size:12px;color:var(--t3);font-weight:400}.rlp .rla{color:var(--t2)}.rlp>.ic{margin-left:6px;flex:none}
+.info.trk.pfcp{margin:12px 0 4px;padding:16px;border-radius:22px;display:flex;align-items:center;gap:12px;cursor:pointer}.pfcp b{font-size:14.5px}.pfcp small{font-size:12.5px}.pfcp .pfgo{margin-left:auto;color:var(--t3);font-size:16px;display:flex}
+.empty.chk0{margin-top:24px}
+.lk-d [data-n=notifs] .dot{background:var(--badge);border-color:#fff}
+@media (max-height:699px){html.ks-sm .lk-d .t-chk .chkill,html.ks-sm .lk-d .t-chk .banner{display:none}}
 </style>
 <div class="stage">
 <aside class="side"><h1 class="brand">Беремняшки</h1><p>Кликабельный прототип. Все данные и документы вымышленные. Камера и распознавание имитируются, напоминания не приходят.</p><p>Обновление страницы начинает всё сначала.</p><p>Первый вход начинается так, будто ссылку открыли в Safari на iPhone. Копию и ключ из 12 слов приложение предлагает после первой записи. Android: Профиль → «Справка и поддержка» → «Где открыто».</p><p>В «Моём дизайне» пока в прежнем виде: первый вход, просмотр оригинала и камера.</p><p style="margin-top:18px">Прототип:</p><div style="display:flex;gap:6px"><button type="button" class="ghost lkb" data-l="d" style="margin:0">Мой дизайн</button><button type="button" class="ghost lkb" data-l="s" style="margin:0">Простой стиль</button></div><button type="button" class="ghost" id="reset" style="margin-top:12px">Начать сначала</button></aside>
 <div class="phone" id="phone"></div>
 </div>
 <script>
+/* 26.11 (D-250): на iPhone поля ввода не приближают экран; увеличить пальцами по-прежнему можно. На Android не трогаем: там эта настройка запрещает увеличение совсем */
+/* Правило 52 (D-283, D-284, 27.11): один коэффициент от ширины экрана. Телефон уже 390 (SE, mini, узкие Android) показывает
+   приложение как обычный iPhone шириной 390, только мельче в пропорции ширина/390: шрифт, значки, кнопки, отступы — всё вместе,
+   поэтому вид, строки и места элементов те же. Шире 390 (в том числе Pro Max) ничего не увеличиваем.
+   На iPhone ещё D-250: экран не приближается при нажатии на поле (maximum-scale). На Android приближение пальцами не запрещаем. */
+var KS=1;
+(function(){var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+ var m=document.querySelector('meta[name=viewport]');if(!m)return;
+ var touch=('ontouchstart' in window)||navigator.maxTouchPoints>0,sw=Math.min(screen.width||0,screen.height||0);
+ if(touch&&sw>=300&&sw<390)KS=Math.ceil(sw/390*10000)/10000;
+ var c=KS<1?'width=390, initial-scale='+KS+', minimum-scale='+KS+(ios?', maximum-scale='+KS:''):'width=device-width, initial-scale=1'+(ios?', maximum-scale=1':'');
+ m.content=c+', viewport-fit=cover';if(KS<1)document.documentElement.classList.add('ks-sm')})();
 (function(){
 /* ===== Значки ===== */
-var P={cloud:'<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/>',share:'<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',plusq:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',dots:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+var P={calNav:'<path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M8 15h2v2h-2z"/>',chkNav:'<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M8 16l2.5 -3l2 2l3.5 -4"/>',cloud:'<path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/>',share:'<path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',plusq:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',dots:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
 home:'<path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/>',
 cal:'<path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/>',
 plus:'<path d="M12 5v14"/><path d="M5 12h14"/>',
@@ -2001,7 +2300,7 @@ function render(){
  var sc={};phone.querySelectorAll('[data-sk]').forEach(function(e){sc[e.getAttribute('data-sk')]=e.scrollTop});Object.assign(App.scroll,sc);
  var ae=document.activeElement,fid=ae&&ae.id&&phone.contains(ae)?ae.id:null,ss=fid&&ae.selectionStart;
  var h='';
- if(!D.on){h=vOnboarding();if(App.sheet)h+='<div class="shade" data-a="shadeClose"><div class="sheet'+(App.sheet.enter?' enter':'')+'" role="dialog" data-sk="sh">'+SHT[App.sheet.n](App.sheet)+'</div></div>';if(App.toast)h+='<div class="toast" id="toast" role="status"><span>'+esc(App.toast.msg)+'</span></div>';phone.innerHTML=h;var fe=fid&&document.getElementById(fid);if(fe){fe.focus();try{fe.setSelectionRange(ss,ss)}catch(x){}}obEdge();return}
+ if(!D.on){h=vOnboarding();if(App.sheet)h+='<div class="shade" data-a="shadeClose"><div class="sheet'+(App.sheet.enter?' enter':'')+'" role="dialog" data-sk="sh">'+SHT[App.sheet.n](App.sheet)+'</div></div>';if(App.toast)h+='<div class="toast" id="toast" role="status"><i class="tsi">'+ic('check')+'</i><span>'+esc(App.toast.msg)+'</span></div>';phone.innerHTML=h;var fe=fid&&document.getElementById(fid);if(fe){fe.focus();try{fe.setSelectionRange(ss,ss)}catch(x){}}obEdge();return}
  var isPlus=App.sheet&&App.sheet.n=='plus';
  /* вход на вкладку: первый показ после переключения (нужен Чекапу, D-236) */
  App.ent=App.tab!==App._lt;App._lt=App.tab;
@@ -2009,11 +2308,11 @@ function render(){
  App.stack.forEach(function(s,i){if(i==App.stack.length-1||s.keep)h+=SCR[s.n](s).replace(/^<div class="/,'<div data-n="'+s.n+'" class="')});
  if(App.sheet&&!isPlus)h+='<div class="shade" data-a="shadeClose">'+'<div class="sheet'+(App.sheet.enter?' enter':'')+(App.sheet.cls?' '+App.sheet.cls:'')+'" role="dialog" data-sk="sh">'+SHT[App.sheet.n](App.sheet)+'</div></div>';
  h+=vHnt();
- if(App.toast)h+='<div class="toast" id="toast" role="status"><span>'+esc(App.toast.msg)+'</span>'+(App.toast.undo?'<button type="button" data-a="undo">Отменить</button>':'')+'</div>';
+ if(App.toast)h+='<div class="toast" id="toast" role="status"><i class="tsi">'+ic('check')+'</i><span>'+esc(App.toast.msg)+'</span>'+(App.toast.undo?'<button type="button" data-a="undo">Отменить</button>':'')+'</div>';
  phone.innerHTML=h;
  phone.querySelectorAll('[data-sk]').forEach(function(e){var k=e.getAttribute('data-sk');if(App.scroll[k])e.scrollTop=App.scroll[k]});
  if(fid){var e=document.getElementById(fid);if(e){e.focus();try{e.setSelectionRange(ss,ss)}catch(x){}}}
- var inp=document.getElementById('rvinp');if(inp&&!fid){inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(x){}}
+ var inp=document.getElementById('rvinp');if(inp&&!fid){inp.focus();if(inp.type=='date'){try{inp.showPicker()}catch(x){}}else{try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(x){}}}if(typeof rvCmp=='function')rvCmp();
  txtFit();hntPos(true);ctFit();sgFit();palFit();chkHintFit();nmFit();if(window.requestAnimationFrame)requestAnimationFrame(function(){sgFit();palFit();chkHintFit();nmFit()});
  if(phone.querySelector('[data-n=sg] .sgfill'))[300,1000,2500].forEach(function(t){setTimeout(sgFit,t)}); /* страховка: пересчитать, когда всё догрузится */
 }
@@ -2075,7 +2374,7 @@ if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListen
 if(window.ResizeObserver)setTimeout(function(){if(typeof phone!='undefined')new ResizeObserver(function(){sgFit()}).observe(phone)},0);
 function vNav(){var t=App.tab,o=App.sheet&&App.sheet.n=='plus';
  function n(k,i,l){return '<button type="button" class="ni'+(t==k?' act':'')+'" data-a="tab" data-x="'+k+'"'+(t==k?' aria-current="page"':'')+'>'+ic(i)+l+'</button>'}
- return '<nav class="nav">'+n('home','home','Главная')+n('cal','cal','Календарь')+'<button type="button" class="ni" data-a="plus" aria-label="'+(o?'Закрыть':'Добавить')+'"><span class="pl'+(o?' open':'')+'">'+ic('plus')+'</span></button>'+n('chk','clip','Чекап')+n('art','book','Статьи')+'</nav>'}
+ return '<nav class="nav">'+n('home','home','Главная')+n('cal','calNav','Календарь')+'<button type="button" class="ni" data-a="plus" aria-label="'+(o?'Закрыть':'Добавить')+'"><span class="pl'+(o?' open':'')+'">'+ic('plus')+'</span></button>'+n('chk','chkNav','Чекап')+n('art','book','Статьи')+'</nav>'}
 function back(label,a){return '<div class="bar"><button type="button" class="bk" data-a="'+(a||'pop')+'">'+ic('left')+(label||'Назад')+'</button></div>'}
 function scr(body,label,a,sk){var tn=top()?top().n:'';return '<div class="scr s-'+tn+(/^pf/.test(tn)?' s-pfx':'')+'">'+back(label,a)+'<div class="body" data-sk="'+(sk||'b'+App.stack.length+(top()?top().n:''))+'">'+body+'</div></div>'}
 function fld(label,path,o){o=o||{};var v=get(path),id='i_'+path.replace(/\./g,'_');return '<div class="f"><label for="'+id+'">'+label+'</label><input class="in" id="'+id+'" data-b="'+path+'" type="'+(o.type||'text')+'"'+(o.mode?' inputmode="'+o.mode+'"':'')+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+(o.max?' maxlength="'+o.max+'"':'')+(o.live?' data-live="1"':'')+' value="'+esc(v==null?'':v)+'" autocomplete="off"></div>'}
@@ -2087,7 +2386,7 @@ function fileBtn(label,path,max){var n=+get(path)||0,m=max||1,h='<div class="f">
  if(n<m)h+='<button type="button" class="th thadd" data-a="fileAdd" data-x="'+path+'">'+ic('plus')+'<small>Прикрепить</small></button>';
  return h+'</div>'+(n?'<p class="hint" style="margin:2px 0 0">Нажмите на файл, чтобы посмотреть</p>':'')+'</div>'}
 function err(t){return t?'<p class="err" role="alert">'+esc(t)+'</p>':''}
-function chart(series,o){o=o||{};var W=290,H=130,L=o.yl?30:8,R=18,T=16,B=o.cap?30:22,n=series[0].length,all=[];series.forEach(function(s){s.forEach(function(p){all.push(p.y)})});
+function chart(series,o){o=o||{};if(o.byDate)return chartD(series[0],o);var W=290,H=130,L=o.yl?30:8,R=18,T=16,B=o.cap?30:22,n=series[0].length,all=[];series.forEach(function(s){s.forEach(function(p){all.push(p.y)})});
  var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),pad=(mx-mn)*.25||1;mn-=pad;mx+=pad;
  function X(i){return n==1?W/2:L+(W-L-R)*i/(n-1)}function Y(v){return T+(H-T-B)*(1-(v-mn)/(mx-mn))}
  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.title||'График')+'">';
@@ -2118,7 +2417,7 @@ function vObNew(o){
  if(o.step=='sf')return obLay('obsfs',obBk('obToSl',OBSL.length-1),'<div class="mascot violet obapp">'+ic('fruit')+'</div><h1 class="obc">На экран телефона</h1><p class="obip obsfi">Вынесите приложение на экран «Домой» в три нажатия. Оно будет быстро работать без браузера, записи сохранятся надёжнее и заработают напоминания.</p>'+sfSteps()+'<div class="proto" style="margin-top:10px">Прототип: в настоящем приложении здесь нет кнопки, мама просто открывает иконку.</div>','<button type="button" class="btn" data-a="obFromHome">Прототип: открыть с экрана «Домой»</button><button type="button" class="link ul" data-a="obSfSkip">Продолжить в браузере</button>');
  if(o.step=='was')return obLay('obw',obBk(D.env=='home'?'':'obToSl',OBSL.length-1),'<div class="mascot violet obill obhero">'+HERO.d+'</div><h1 class="obc">Рады знакомству!</h1><p class="obip"><b>Уже пользовались Беремняшками?</b> Если вы пользовались Беремняшками на другом устройстве, ваши записи можно перенести.</p>','<button type="button" class="obopt obimg" data-a="obWas" data-x="no"><span class="obpic g">'+PIC_NB+'</span><span class="tx"><b>Я здесь впервые</b><small>Настроим приложение под вас</small></span>'+ic('right')+'</button><button type="button" class="obopt obimg" data-a="obWas" data-x="yes"><span class="obpic y">'+PIC_BOX+'</span><span class="tx"><b>Перенести записи</b><small>С Яндекс Диска или из файла-копии</small></span>'+ic('right')+'</button>');
  if(o.step=='rsrc')return obLay('',obBk('obTo','was'),'<div class="obbig y">'+PIC_BOX+'</div><h1 class="obc">Откуда перенести?</h1><p class="obip">Записи вернутся, когда вы введёте свой ключ из 12 слов.</p><button type="button" class="opt'+(o.rsrc=='disk'?' on':'')+'" data-a="obRs" data-x="disk"><span class="rd"></span>С Яндекс Диска</button><button type="button" class="opt'+(o.rsrc=='file'?' on':'')+'" data-a="obRs" data-x="file"><span class="rd"></span>Из файла-копии</button><p class="hint" style="margin-top:6px">'+(o.rsrc=='disk'?'Откроется вход в Яндекс. Войдите тем же аккаунтом, что и раньше.':'Выберите файл, который сохраняли раньше: в «Файлах», в почте или на компьютере.')+'</p>','<button type="button" class="btn" data-a="obRsGo">'+(o.rsrc=='disk'?'Войти в Яндекс':'Выбрать файл')+'</button>');
- if(o.step=='rphr')return obLay('obkey',obBk('obTo','rsrc'),'<div class="obbig g sm">'+PIC_KEY+'</div><h1 class="obc">Введите ключ из 12 слов</h1><p class="obip">Введите слова по порядку. Можно вставить весь ключ из приложения «Пароли» — слова сами встанут на свои места.</p><div class="phr phrin">'+o.rw.map(function(w,k){return '<label class="'+(o.bad&&o.bad[k]?'bad':'')+'"><i>'+(k+1)+'</i><input class="rwi" id="i_rw_'+k+'" data-b="ob.rw.'+k+'" data-rw="'+k+'" value="'+esc(w)+'" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Слово '+(k+1)+'"></label>'}).join('')+'</div><button type="button" class="link" style="text-align:left;padding-top:0" data-a="obFill">Прототип: вставить ключ</button>'+err(o.err),'<button type="button" class="btn" data-a="obRestore">Перенести записи</button>');
+ if(o.step=='rphr')return obLay('obkey',obBk('obTo','rsrc'),'<div class="obbig g sm">'+PIC_KEY+'</div><h1 class="obc">Введите ключ из 12 слов</h1><p class="obip">Введите слова по порядку или вставьте весь ключ сразу: слова сами встанут на свои места.</p><div class="phr phrin">'+o.rw.map(function(w,k){return '<label class="'+(o.bad&&o.bad[k]?'bad':'')+'"><i>'+(k+1)+'</i><input class="rwi" id="i_rw_'+k+'" data-b="ob.rw.'+k+'" data-rw="'+k+'" value="'+esc(w)+'" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Слово '+(k+1)+'"></label>'}).join('')+'</div><button type="button" class="link" style="text-align:left;padding-top:0" data-a="obFill">Прототип: вставить ключ</button>'+err(o.err),'<button type="button" class="btn" data-a="obRestore">Перенести записи</button>');
  if(o.step=='rdone')return obLay('','<span></span>','<div class="done" style="flex:none;padding:0"><div class="ok">'+ic('check')+'</div></div><h1 class="obc">Записи перенесены</h1><p class="obip">Теперь все ваши записи, документы и напоминания на своих местах.'+(D.env=='home'&&o.moving?' Теперь открывайте Беремняшки только с экрана «Домой».':'')+'</p>','<button type="button" class="btn" data-a="obEnd">Готово</button>');
  return null}
 /* Слайды знакомства с живыми кусочками приложения (D-204, D-208) */
@@ -2236,17 +2535,17 @@ TAB.home=function(){var t=term(),h='';
  h+='<div class="sq" data-drag="1"><button type="button" class="sqc blue" data-a="tab" data-x="cal">'+(LOOK=='d'?'<svg class="dec" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="190" cy="8" r="50" fill="var(--dc,var(--k-b-ln))" opacity=".12"/><circle cx="190" cy="8" r="29" fill="var(--dc,var(--k-b-ln))" opacity=".12"/><path d="M0 140c34-9 62 4 98-3s58-9 102-2v15H0z" fill="var(--dc,var(--k-b-ln))" opacity=".1"/></svg>':'')+'<span class="dtop"><span class="big">'+now.getDate()+'</span><span class="dm"><b>'+MG[now.getMonth()]+'</b><small>'+WD[now.getDay()]+'</small></span></span>'+(LOOK=='d'?BIRDS:'')+nextEvPill()+'</button><button type="button" class="sqc green" data-a="fruit">'+(LOOK=='d'?'<svg class="dec" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="60" cy="52" r="50" fill="var(--h-card)" opacity=".45"/><circle cx="60" cy="52" r="34" fill="var(--h-card)" opacity=".5"/><path d="M156 112l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="var(--g-ac)" opacity=".55"/></svg>':'')+'<small class="fl1">Малыш размером с</small>'+(LOOK=='d'?COCO:'<span style="font-size:64px">'+ic('fruit')+'</span>')+'<span class="fl2"><b>Кокос</b><small>28 см • 430 г</small></span></button></div>';
  var vis=D.newMeds.filter(function(m){return !m.snoozed});
  var tn=trkNew(),cp=cpPlaque();
- if(D.pending.length||vis.length||tn.length||cp){h+='<div class="sec">Процессы</div><div class="infos">'+cp;
+ if(D.pending.length||vis.length||tn.length||cp){h+='<div class="sec">Задачи</div><div class="infos">'+cp;
   tn.forEach(function(k){h+='<div class="info trk" role="button" tabindex="0" data-a="trkPlOpen" data-x="'+k+'"><span style="font-size:22px">'+ic(TRK[k].i)+'</span><span class="tx"><b>С этой недели доступен '+TRK[k].n.toLowerCase()+'</b><small>Уже в «Трекерах» ниже</small></span><button type="button" class="trkx" data-a="trkPlX" data-x="'+k+'" aria-label="Скрыть">'+ic('x')+'</button></div>'});
-  if(D.pending.length){var one=D.pending.length==1;h+='<button type="button" class="info violet" data-a="docPlaque">'+'<span style="font-size:22px">'+ic('file')+'</span><span class="tx"><b>'+(one?'Новый документ':'Новые документы')+'</b><small>'+(one?esc(DOCS[D.pending[0].doc].title):'Загруженные файлы ждут проверки')+'</small></span><span class="trkx igo" aria-hidden="true">'+ic('right')+'</span></button>'}
+  if(D.pending.length){var one=D.pending.length==1;h+='<button type="button" class="info trk" data-a="docPlaque">'+'<span style="font-size:22px">'+ic('file')+'</span><span class="tx"><b>'+(one?'Новый документ':'Новые документы')+'</b><small>'+(one?esc(DOCS[D.pending[0].doc].title):'Загруженные файлы ждут проверки')+'</small></span><span class="trkx igo" aria-hidden="true">'+ic('right')+'</span></button>'}
   if(vis.length){var m=vis[0];h+='<button type="button" class="info orange" data-a="medPlaque"><span style="font-size:22px">'+ic('pill')+'</span><span class="tx"><b>'+(vis.length>1?'Новые препараты':'Новый препарат')+'</b><small>'+vis.map(function(x){return esc(x.name)}).join(', ')+'</small></span><span class="trkx igo" aria-hidden="true">'+ic('right')+'</span></button>'}
   h+='</div>'}
  h+='<div class="sec">Фокус дня</div><div class="focus"><div class="col">'+
   tile('tileBp','pulse','blue','Давление',lb?lb.sys+'/'+lb.dia:'Добавить',lb?(lb.pulse?'пульс '+lb.pulse+' · '+pl(bt.length,'замер','замера','замеров'):'+ пульс, '+pl(bt.length,'замер','замера','замеров')):'',!lb,true)+
-  tile('tileSym','face','magenta','Симптомы',ls?pl(ls.items.length,'симптом','симптома','симптомов'):'Добавить',ls?(ls.mood!=null?'самочувствие '+MOODS[ls.mood]:'+ самочувствие'):'',!ls,false)+
+  tile('tileW','scale','green','Вес мамы',lw?fm(lw.v)+' кг':'Добавить',lw?(D.pre?'динамика: '+(lw.v-D.pre>0.04?'+':lw.v-D.pre<-0.04?'−':'')+fm(Math.abs(lw.v-D.pre).toFixed(1))+' кг':'+ вес до зачатия'):'',!lw,false)+
   '</div><div class="col">'+
   tile('tileQ','chat','violet','Вопросы',D.q.length?pl(D.q.length,'вопрос','вопроса','вопросов'):'Добавить',D.q.length?apl:'',!D.q.length,false)+
-  tile('tileW','scale','green','Вес мамы',lw?fm(lw.v)+' кг':'Добавить',lw?(D.pre?'динамика: '+(lw.v-D.pre>0.04?'+':lw.v-D.pre<-0.04?'−':'')+fm(Math.abs(lw.v-D.pre).toFixed(1))+' кг':'+ вес до зачатия'):'',!lw,true)+
+  tile('tileSym','face','magenta','Симптомы',ls?pl(ls.items.length,'симптом','симптома','симптомов'):'Добавить',ls?(ls.mood!=null?'самочувствие '+MOODS[ls.mood]:'+ самочувствие'):'',!ls,true)+
   '</div></div>';
  /* Блок «Забота»: карточки-занятия в ленте, листается вбок */
  function cc(a,icn,title,val,sub){return '<button type="button" class="cc" data-a="'+a+'"><span class="cci">'+ic(icn)+'</span><span class="cct"><b>'+title+'</b><small>'+sub+'</small></span><span class="ccgo">'+val+ic('right')+'</span></button>'}
@@ -2265,7 +2564,7 @@ TAB.home=function(){var t=term(),h='';
  h+='<div class="sec">Трекеры</div><div class="rts r4">'+tl.map(function(t){return t4(t[0],t[1],t[2],t[3])}).join('')+'</div>';
  h+='<p class="ygproto trkproto">Срок '+[10,28,36].map(function(w){return '<button type="button" data-a="trkWk" data-x="'+w+'"'+(D.trkWk==w?' class="on"':'')+'>'+w+'</button>'}).join(' · ')+' недель · <button type="button" data-a="trkWk" data-x=""'+(D.trkWk==null?' class="on"':'')+'>как в Профиле</button> · <button type="button" data-a="trkReset">Сбросить</button></p>';
  return h};
-A.tab=function(x){if(App.tab==x&&x=='art'){UI.art.view='list'}if(App.tab==x&&x=='chk'){UI.chk.rec=null}go(x)};
+A.tab=function(x){if(App.sheet&&App.sheet.fd)return A.fmClose();if(App.tab==x&&x=='art'){UI.art.view='list'}if(App.tab==x&&x=='chk'){UI.chk.rec=null}go(x)};
 A.fruit=function(){push('fruit')};
 SCR.fruit=function(){var t=term();return scr('<div class="h2">'+pl(t.w,'неделя','недели','недель')+'</div><div class="mascot green" style="margin:10px 0">'+ic('fruit')+'</div><p class="hint" style="font-size:14px;line-height:1.5">Малыш сейчас размером примерно с кокос: около 28 см и 430 г. Это пример текста. Настоящие размеры и описания недель появятся после проверки врачом.</p><p class="hint">Подсказки о размере справочные и могут отличаться от реальных размеров.</p>')};
 
@@ -2808,7 +3107,7 @@ var TRK={
  sg:{n:'Сахар крови',i:'drop',w:null,sub:'если назначил врач',when:'Если нужно следить за сахаром',what:'Дневник контроля сахара: напоминания о замерах натощак и после еды, а также наглядная таблица для врача.',btn:'Начать сейчас'},
  belly:{n:'Обхват живота',i:'tape',w:28,sub:'с 28 недели',when:'Откроется с 28 недели',what:'Записывайте обхват на уровне пупка раз в неделю или когда скажет врач. Замеры соберутся в график по неделям.',btn:'Начать сейчас'},
  move:{n:'Счётчик толчков',i:'heart',w:28,sub:'с 28 недели',when:'Откроется с 28 недели',what:'Помогает считать шевеления малыша и время, за которое они набрались. Выводов не делает: историю можно показать врачу.',btn:'Начать сейчас'},
- ctr:{n:'Счётчик схваток',i:'timer',w:36,sub:'с 36 недели',when:'Откроется с 36 недели',what:'Засекает начало и конец схваток и время между ними. Поможет рассказать врачу или в роддоме, как идут схватки.',btn:'Начать сейчас'}};
+ ctr:{n:'Счётчик схваток',i:'timer',w:36,sub:'с 36 недели',when:'Откроется с 36 недели',what:'Засекает начало и конец схваток и время между ними. Можете показать врачу или в роддоме.',btn:'Начать сейчас'}};
 function trkWeek(){return D.trkWk!=null?D.trkWk:term().w}
 function trkAct(k){return !!D.trk[k]||(TRK[k].w!=null&&trkWeek()>=TRK[k].w)}
 /* плашка «С этой недели доступен…» — один раз, в первые две недели после включения по сроку */
@@ -2935,37 +3234,42 @@ function ctRows(list,cur,max){var all=list.map(function(e,i){return ctRow(e,list
 function ctSerDur(list){if(!list.length)return '';return mmss(list[list.length-1].end-list[0].start)}
 var CT_SAFE='Если подтекают или отошли воды, есть боль или кровотечение — позвоните врачу.',MV_SAFE='Если малыш шевелится заметно меньше или не так, как обычно, не ждите. Позвоните врачу.';
 A.ctHow=function(){sheet('ctHow')};
-SHT.ctHow=function(){return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>Как отмечать</h3>'+ctCard('Шаги',CT_CARD,CT_SAFE)};
+/* 30.11 (D-296): шторки «Как отмечать» / «Как считать» — как остальные шторки (строки с линиями, как «Прежде чем начать» у Кегеля), без «Шаги» и рамки */
+function cxHow(t,st,f){return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>'+t+'</h3><div class="kgpts">'+st.map(function(x,i){return '<div class="kgpt cxn"><i class="cxno">'+(i+1)+'</i><span><b>'+x[0]+'</b>'+x[1].charAt(0).toUpperCase()+x[1].slice(1)+'</span></div>'}).join('')+'<div class="kgpt w">'+ic('warn')+'<span><b>Когда звонить врачу</b>'+f+'</span></div></div><button type="button" class="btn" data-a="closeSheet">Понятно</button>'}
+SHT.ctHow=function(){return cxHow('Как отмечать',CT_CARD,CT_SAFE)};
 A.ctAll=function(){sheet('ctAll')};
 SHT.ctAll=function(){var a=D.ctr.active;return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>Эта серия</h3><p class="hint">'+pl(a.list.length,'схватка','схватки','схваток')+'. Интервал — от начала прошлой схватки.</p><div style="margin-top:8px">'+ctRows(a.list,a.cur)+'</div>'};
 A.ctHist=function(){push('ctHist')};A.mvHist=function(){push('mvHist')};
-SCR.ctHist=function(){var hs=D.ctr.hist;return scr('<div class="h2">История схваток</div><p class="hint">Завершённые серии. Нажмите, чтобы посмотреть все схватки серии.</p><div style="margin-top:12px">'+(hs.length?hs.map(function(e,i){return '<button type="button" class="hcard" data-a="ctSer" data-x="'+i+'"><b>'+histT(e.d,e.t)+'</b><small>'+pl(e.list.length,'схватка','схватки','схваток')+' · '+ctSerDur(e.list)+'</small></button>'}).reverse().join(''):'<p class="hint">Здесь появятся завершённые серии схваток.</p>')+'</div>')};
+SCR.ctHist=function(){var hs=D.ctr.hist;return cxScr('История схваток','<p class="hint">Завершённые серии. Нажмите, чтобы посмотреть все схватки серии.</p><div style="margin-top:12px">'+(hs.length?hs.map(function(e,i){return '<button type="button" class="hcard" data-a="ctSer" data-x="'+i+'"><b>'+histT(e.d,e.t)+'</b><small>'+pl(e.list.length,'схватка','схватки','схваток')+' · '+ctSerDur(e.list)+'</small></button>'}).reverse().join(''):'<p class="hint">Здесь появятся завершённые серии схваток.</p>')+'</div>')};
 A.ctSer=function(x){sheet('ctSer',{i:+x})};
 SHT.ctSer=function(o){var e=D.ctr.hist[o.i];return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>'+histT(e.d,e.t)+'</h3><p class="hint">'+pl(e.list.length,'схватка','схватки','схваток')+'. Интервал — от начала прошлой схватки.</p><div style="margin-top:8px">'+ctRows(e.list)+'</div>'};
-SCR.mvHist=function(){var hs=D.move.hist;return scr('<div class="h2">История толчков</div><p class="hint">Завершённые подсчёты шевелений.</p><div style="margin-top:12px">'+(hs.length?hs.map(function(e){return '<div class="hcard nb"><b>'+histT(e.d,e.t)+'</b><small>'+pl(e.n,'шевеление','шевеления','шевелений')+' за '+mmss(e.dur)+'</small></div>'}).reverse().join(''):'<p class="hint">Здесь появятся завершённые подсчёты.</p>')+'</div>')};
+SCR.mvHist=function(){var hs=D.move.hist;return cxScr('История толчков','<p class="hint">Завершённые подсчёты шевелений.</p><div style="margin-top:12px">'+(hs.length?hs.map(function(e){return '<div class="hcard nb"><b>'+histT(e.d,e.t)+'</b><small>'+pl(e.n,'шевеление','шевеления','шевелений')+' за '+mmss(e.dur)+'</small></div>'}).reverse().join(''):'<p class="hint">Здесь появятся завершённые подсчёты.</p>')+'</div>')};
 A.tileMove=function(){push('move')};
-SCR.move=function(){var m=D.move,a=m.active,h='<div class="h2">Счётчик толчков</div><p class="hint">Считает шевеления и время. Не делает выводов.</p><div class="ctstage">';
- h+='<div class="timer" id="mvT" style="margin-top:8px">'+(a?mmss(Date.now()-a.start):'00:00')+'</div>';
- if(a)h+='<button type="button" class="big-tap" data-a="mvTap"><b>'+a.n+'</b>нажмите</button><p class="ctst">Нажимайте на круг при каждом шевелении</p>';
- else h+='<button type="button" class="big-tap go" data-a="mvStart">Начать</button><p class="ctst">Устройтесь удобно и нажмите «Начать»</p>';
- h+='<div class="brctl"'+(a?'':' style="visibility:hidden" aria-hidden="true"')+'><button type="button" class="ghost" data-a="mvUndo"'+(a&&a.n?'':' disabled')+'>Отменить</button><button type="button" class="btn exgo" data-a="mvEnd"'+(a?'':' tabindex="-1"')+'>Завершить</button></div>';
- h+='</div>'+ctCard('Как считать',MV_CARD,MV_SAFE);
- return ctScr(h,'mvHist')};
+/* 30.11 (D-296): счётчики — название в строке с «Назад», цифры сверху, таймер в круге, кнопки внизу */
+function cxScr(t,h){var tn=top().n;return '<div class="scr s-'+tn+' cx"><div class="bar cxbar"><button type="button" class="bk" data-a="pop">'+ic('left')+'Назад</button><span class="cxt">'+t+'</span></div><div class="body" data-sk="b'+tn+'">'+h+'</div></div>'}
+function cxStats(c){return '<div class="cxst">'+c.map(function(x){return '<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join('')+'</div>'}
+function msShort(ms){var s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+p2(s%60)}
+SCR.move=function(){var m=D.move,a=m.active,l=m.hist.length?m.hist[m.hist.length-1]:null,h=cxStats([[a?a.n:'0','шевелений'],[l?l.n+' за '+msShort(l.dur):'—','в прошлый раз']]);
+ h+='<div class="cxsp"></div><button type="button" class="big-tap cxtap '+(a?'':'go')+'" data-a="'+(a?'mvTap':'mvStart')+'"><span class="cxl">Время</span><span class="cxm" id="mvT">'+(a?mmss(Date.now()-a.start):'00:00')+'</span><span class="cxa">'+(a?'Шевеление':'Начать')+'</span></button><div class="cxsp"></div>';
+ h+='<p class="cxh">'+(a?'Нажимайте на круг при каждом шевелении':'Устройтесь удобно и нажмите «Начать»')+'</p>';
+ h+='<div class="brctl cxbtn">'+(a?'<button type="button" class="ghost" data-a="mvUndo"'+(a.n?'':' disabled')+'>Отменить</button><button type="button" class="btn exgo" data-a="mvEnd">Завершить</button>':'<button type="button" class="ghost" data-a="mvHow">Как считать</button><button type="button" class="ghost" data-a="mvHist">История</button>')+'</div><p class="cxsf">'+MV_SAFE+'</p>';
+ return cxScr('Счётчик толчков',h)};
+A.mvHow=function(){sheet('mvHow')};
+SHT.mvHow=function(){return cxHow('Как считать',MV_CARD,MV_SAFE)};
 A.mvStart=function(){D.move.active={start:Date.now(),n:0};render()};
 A.mvTap=function(){D.move.active.n++;render()};
 A.mvUndo=function(){var a=D.move.active;if(a.n)a.n--;render()};
 A.mvEnd=function(){var a=D.move.active;D.move.hist.push({d:TODAY,t:nowT(),n:a.n,dur:Date.now()-a.start});D.move.active=null;render()};
 A.tileCtr=function(){push('ctr')};
-SCR.ctr=function(){var c=D.ctr,a=c.active,h='<div class="h2">Счётчик схваток</div>';
- var run=a&&a.cur,last=a&&a.list.length?a.list[a.list.length-1]:null,lab=run?'Идёт схватка':last?'С начала прошлой схватки':'Длительность схватки',tv=run?mmss(Date.now()-a.cur):last?mmss(Date.now()-last.start):'00:00',st=run?'Нажмите на круг, когда схватка закончится':last?'Нажмите на круг, когда начнётся следующая':'Нажмите на круг, когда начнётся схватка';
- h+='<p class="hint">Записывает схватки и интервалы. Не делает выводов.</p><div class="ctstage"><p class="tml">'+lab+'</p><div class="timer" id="ctT">'+tv+'</div><button type="button" class="big-tap ctb '+(run?'':'go')+'" data-a="ctTog">'+(run?'Схватка<br>закончилась':'Схватка<br>началась')+'</button><p class="ctst">'+st+'</p>';
- h+='</div>';
- var has=a&&a.list.length,tot=has?a.list.length+(run?1:0):0;
- h+='<div class="ctbot">';
- if(has)h+='<div class="kgsteps ctser"><div class="ctsh"><b class="kgsh">Эта серия</b>'+'<button type="button" class="ctall" data-a="ctAll" style="display:none">Все схватки · '+tot+'</button></div><div class="ctrows">'+ctRows(a.list,a.cur)+'</div><div class="brctl"><button type="button" class="ghost" data-a="ctHow">Как отмечать</button><button type="button" class="btn exgo" data-a="ctEnd"'+(run?' disabled':'')+'>Завершить</button></div><p class="kgsf">'+CT_SAFE+'</p></div>';
- else h+=ctCard('Как отмечать',CT_CARD,CT_SAFE);
- h+='</div>';
- return ctScr(h,'ctHist')};
+SCR.ctr=function(){var c=D.ctr,a=c.active,run=a&&a.cur,L=a?a.list:[],last=L.length?L[L.length-1]:null,has=a&&(L.length||run);
+ var dur=L.length?msShort(L.reduce(function(t,e){return t+e.end-e.start},0)/L.length):'—',iv=L.length>1||(L.length&&run)?(function(){var st=L.map(function(e){return e.start});if(run)st.push(a.cur);return msShort((st[st.length-1]-st[0])/(st.length-1))})():'—';
+ var h=cxStats([[dur,'длится'],[iv,'интервал'],[has?L.length+(run?1:0):'0','схваток']]);
+ var lab=run?'Идёт схватка':last?'С начала прошлой':'Длительность',tv=run?mmss(Date.now()-a.cur):last?mmss(Date.now()-last.start):'00:00';
+ h+='<div class="cxsp"></div><button type="button" class="big-tap cxtap ctb '+(run?'':'go')+'" data-a="ctTog"><span class="cxl">'+lab+'</span><span class="cxm" id="ctT">'+tv+'</span><span class="cxa">'+(run?'Закончилась':'Схватка началась')+'</span></button><div class="cxsp"></div>';
+ if(has){var ch=L.map(function(e,i){return '<span>'+(i+1)+' · '+msShort(e.end-e.start)+'</span>'});if(run)ch.push('<span class="now">'+(L.length+1)+' · идёт</span>');ch.reverse();h+='<button type="button" class="cxch" data-a="ctAll" aria-label="Все схватки серии">'+ch.slice(0,4).join('')+'</button>'}
+ else h+='<p class="cxh">Нажмите на круг, когда начнётся схватка</p>';
+ h+='<div class="brctl cxbtn"><button type="button" class="ghost" data-a="ctHow">Как отмечать</button>'+(has?'<button type="button" class="btn exgo" data-a="ctEnd"'+(run?' disabled':'')+'>Завершить</button>':'<button type="button" class="ghost" data-a="ctHist">История</button>')+'</div><p class="cxsf">'+CT_SAFE+'</p>';
+ return cxScr('Счётчик схваток',h)};
 A.ctTog=function(){var c=D.ctr;if(!c.active)c.active={list:[],cur:null};var a=c.active;if(a.cur){a.list.push({start:a.cur,end:Date.now()});a.cur=null}else a.cur=Date.now();render()};
 A.ctEnd=function(){var a=D.ctr.active;D.ctr.hist.push({d:TODAY,t:nowT(),list:a.list});D.ctr.active=null;render()};
 setInterval(function(){if(!D)return;var e=document.getElementById('mvT');if(e&&D.move.active)e.textContent=mmss(Date.now()-D.move.active.start);e=document.getElementById('ctT');var ca=D.ctr.active;if(e&&ca){if(ca.cur)e.textContent=mmss(Date.now()-ca.cur);else if(ca.list.length)e.textContent=mmss(Date.now()-ca.list[ca.list.length-1].start)}},500);
@@ -3074,7 +3378,7 @@ A.medDel=function(id){D.meds=D.meds.filter(function(m){return m.id!=id});var t=t
 A.evCard=function(id){sheet('evCard',{id:id,cls:'cardsh'})};
 function evCardBody(s){var e=evBy(s.id);if(!e)return'';var o=EVT[e.k],h='<div class="ch" style="margin:4px 0 12px"><span class="ico '+(LOOK=='d'?'k'+evCol(e):o[1])+'">'+ic(o[0])+'</span><span><b style="font-size:16px">'+esc(e.title)+'</b><small style="font-size:12px;color:var(--t2)">'+(LOOK=='d'?CVK[e.k][0]:o[2])+'</small></span></div>'+tr('Дата',ruD(e.d)+(e.d.slice(0,4)!='2026'?' '+e.d.slice(0,4):''))+(e.allDay?tr('Время','весь день'):tr('Время',e.t||'—'));
  if(e.doctor)h+=tr('Врач',esc(e.doctor));if(e.clinic)h+=tr('Клиника или адрес',esc(e.clinic));if(e.prep)h+=tr('Подготовка',esc(e.prep));if(e.place)h+=tr('Место',esc(e.place));if(e.repeat)h+=tr('Повтор',esc(e.repeat)+(e.repEnd?', до '+ruD(e.repEnd):''));if(e.note)h+=tr('Заметка',esc(e.note));if(e.file)h+='<p class="grp">Файл</p><button type="button" class="doc" data-a="viewDoc" data-x="U"><span class="th0">'+ic('file')+'</span><span>Файл (пример)</span><span class="op">Открыть</span></button>';
- h+=tr('Напоминание',remText(D.remT[e.k=='doc'||e.k=='uzi'||e.k=='lab'?'visit':'other'],'event'));
+ h+=tr('Напоминание',e.remP?remText(e.remP.split('|'),'event'):remText(D.remT[e.k=='doc'||e.k=='uzi'||e.k=='lab'?'visit':'other'],'event'));
  var eq=(e.qs||(e.showQ?D.q:[])).filter(function(q){return D.q.indexOf(q)>=0});if(eq.length)h+='<p class="grp">Вопросы к врачу</p>'+eq.map(function(t){return '<div class="hr"><span>'+esc(t)+'</span></div>'}).join('');
  if(e.d<=TODAY&&['doc','uzi','lab'].indexOf(e.k)>=0)h+='<button type="button" class="btn" data-a="evResult" data-x="'+e.id+'" style="margin-top:14px">Добавить результат в Чекап</button>';
  h+='<div class="acts"><button type="button" class="dg" data-a="evDelAsk" data-x="'+e.id+'">'+ic('trash')+' Удалить</button><button type="button" data-a="evEdit" data-x="'+e.id+'">'+ic('edit')+' Изменить</button></div>';
@@ -3088,26 +3392,28 @@ A.evResult=function(id){var e=evBy(id),rs=keepSheet();openForm({type:'r',k:e.k==
 /* ===== Кнопка «+» (D-38) ===== */
 var EV=[['doc','doc','green','Приём врача'],['uzi','uzi','violet','УЗИ и обследования'],['lab','lab','blue','Анализ'],['meet','users','magenta','Встреча'],['course','yoga','orange','Курсы и занятия'],['own','list','blue','Личные дела'],['date','star','violet','Важные даты срока']];
 var RS=[['lab','lab','blue','Анализ','Бланк с цифрами'],['uzi','uzi','violet','УЗИ','Заключение УЗИ'],['diag','diag','orange','Диагностика','ЭКГ и другое'],['doc','doc','green','Приём врача','Заключение врача'],['val','drop','magenta','Показатель крови','Одно значение, например гемоглобин']];
-A.plus=function(){if(App.sheet&&App.sheet.n=='plus')closeSheet();else sheet('plus',{step:'main'})};
+A.plus=function(){if(App.sheet&&App.sheet.fd)return A.fmClose();if(App.sheet&&App.sheet.n=='plus')closeSheet();else sheet('plus',{step:'main'})};
 function vPlus(){var s=App.sheet.step,b='';
  function tl(t,o){return '<button type="button" class="tl" data-a="plusForm" data-x="'+t+'|'+o[0]+'"><span class="ico '+o[2]+'">'+ic(o[1])+'</span><span><b>'+o[3]+'</b>'+(o[4]?'<small>'+o[4]+'</small>':'')+'</span></button>'}
  function row(a,x,i,c,t,sb){return '<button type="button" class="prow" data-a="'+a+'" data-x="'+x+'"><span class="ico '+c+'">'+ic(i)+'</span><span class="tx"><b>'+t+'</b><small>'+sb+'</small></span><span class="gochev">'+ic('right')+'</span></button>'}
  if(s=='med')b='<div class="shd"><button type="button" class="rb" data-a="plusStep" data-x="main" aria-label="Назад">'+ic('left')+'</button><h3>Добавить препарат</h3></div>'+medFields()+'<div class="sbar">'+err(UI.f.err)+'<button type="button" class="btn" data-a="medSheetSave" style="margin-top:0">Сохранить</button></div>';
  else if(s=='event')b='<div class="shd"><button type="button" class="rb" data-a="plusStep" data-x="main" aria-label="Назад">'+ic('left')+'</button><h3>Что за событие?</h3></div><div class="tg">'+EV.map(function(o){return tl('e',o)}).join('')+'</div>';
  else if(s=='result')b='<div class="shd"><button type="button" class="rb" data-a="plusStep" data-x="main" aria-label="Назад">'+ic('left')+'</button><h3>Какой результат?</h3></div><button type="button" class="banner" data-a="camOpen" style="display:block;width:100%">Есть бланк или фото? <u>Прикрепите файл</u>, и показатели внесутся сами.</button><div class="lbl" style="margin-top:6px">Или запишите вручную</div><div class="tg">'+RS.map(function(o){return tl('r',o)}).join('')+'</div>';
- else b='<button type="button" class="bigbtn" data-a="camOpen"><span class="ico">'+ic('paperclip')+'</span><span><b>Прикрепить файл</b><small>Найдём лекарства и анализы сами</small></span><span class="gochev">'+ic('right')+'</span></button><div class="pgap"></div>'+row('plusForm','e|doc','cal','green','Добавить событие','Приём, анализ, диагностика и другое')+row('plusForm','m|','pill','blue','Добавить препарат','Название, дозировка, время и курс')+row('plusForm','r|lab','clip','violet','Добавить результаты','Анализ, диагностика, заключение врача');
- return '<div class="shade" data-a="shadeClose"><div class="sheet plus st-'+s+(App.sheet.enter?' enter':'')+'" data-sk="plus'+s+'" role="dialog" aria-label="Что добавить"><button type="button" class="grab" data-grab="closeSheet|" data-a="closeSheet" aria-label="Закрыть"><i></i></button>'+b+'</div></div>'}
+ else b=(App.sheet.fd&&UI.fd?'':'<button type="button" class="bigbtn" data-a="camOpen"><span class="ico">'+ic('paperclip')+'</span><span><b>Прикрепить файл</b><small><span class="nw2">Фото или PDF,</span> <span class="nw2">данные найдём сами</span></small></span><span class="gochev">'+ic('right')+'</span></button>'+'<div class="pgap"></div>')/* D-292: после «Ввести вручную» карточки нет */+row('plusForm','e|doc','cal','green','Добавить событие','Запланировать приём, анализ, УЗИ')+row('plusForm','m|','pill','blue','Добавить препарат','Название, дозировка, время и курс')+row('plusForm','r|lab','clip','violet','Добавить результаты','Когда уже есть ответ или заключение');
+ return '<div class="shade" data-a="shadeClose"><div class="sheet plus st-'+s+(App.sheet.enter?' enter':'')+'" data-sk="plus'+s+'" role="dialog" aria-label="Что добавить"><button type="button" class="grab" data-grab="'+(App.sheet.fd?'fmClose':'closeSheet')+'|" data-a="'+(App.sheet.fd?'fmClose':'closeSheet')+'" aria-label="Закрыть"><i></i></button>'+b+'</div></div>'}
 A.plusStep=function(x){App.sheet.step=x;render()};
 A.plusMed=function(){UI.f={err:'',name:'',doseN:'',doseU:'таблетка',how:'Во время еды',by:'',count:1,times:['09:00'],start:TODAY,days:'',file:0,doc:null};App.sheet.step='med';render()};
 A.medSheetSave=function(){var r=saveMed(null);if(!r)return render();App.sheet=null;toast(r)};
-A.plusForm=function(x){var a=x.split('|'),st=App.sheet.step;App.sheet=null;openForm({type:a[0],k:a[1],from:st})};
+A.plusForm=function(x){var a=x.split('|'),st=App.sheet.step,fd=App.sheet.fd&&UI.fd;App.sheet=null;if(fd)return openForm({type:a[0],k:a[1],fm:1,fd:a[0]!='e'?1:0});openForm({type:a[0],k:a[1],from:st})};
 
 /* ===== Формы ручного ввода ===== */
 function openForm(o){var f={err:'',rem1:'0',rem2:'none',file:0,doc:null,showQ:true,date:o.date||TODAY,t:'11:30'};
- if(o.type=='e'){var ev=o.id&&evBy(o.id);f.title=evDef(o.k);f.col='n';f.allDay=o.k=='date';f.rep='';f.repEndOn='never';f.repEnd=addD(f.date,56);f.qs=D.q.slice();f.qnew='';f.doctor='';f.clinic='';f.prep='';f.place='';f.repeat='';f.note='';if(ev){Object.assign(f,{title:ev.title,date:ev.d,t:ev.t||'11:30',doctor:ev.doctor||'',clinic:ev.clinic||'',prep:ev.prep||'',place:ev.place||'',repeat:ev.repeat||'',note:ev.note||'',showQ:!!ev.showQ,file:ev.file||0,col:(ev.col&&ev.col!='y'&&ev.col!='o')?ev.col:'n',allDay:!!ev.allDay,rep:ev.rep||(ev.repeat?'week':''),repEndOn:ev.repEnd?'date':'never',repEnd:ev.repEnd||addD(ev.d,56),qs:ev.qs?ev.qs.slice():(ev.showQ?D.q.slice():[])})}}
+ if(o.type=='e'){var ev=o.id&&evBy(o.id);f.t='';/* новое событие без готового времени (D-246) */f.title=evDef(o.k);f.col='n';f.allDay=o.k=='date';f.rep='';f.repEndOn='never';f.repEnd=addD(f.date,56);f.qs=D.q.slice();f.qnew='';f.doctor='';f.clinic='';f.prep='';f.place='';f.repeat='';f.note='';if(ev){Object.assign(f,{title:ev.title,date:ev.d,t:ev.t||'11:30',doctor:ev.doctor||'',clinic:ev.clinic||'',prep:ev.prep||'',place:ev.place||'',repeat:ev.repeat||'',note:ev.note||'',showQ:!!ev.showQ,file:ev.file||0,col:(ev.col&&ev.col!='y'&&ev.col!='o')?ev.col:'n',allDay:!!ev.allDay,rep:ev.rep||(ev.repeat?'week':''),repEndOn:ev.repEnd?'date':'never',repEnd:ev.repEnd||addD(ev.d,56),qs:ev.qs?ev.qs.slice():(ev.showQ?D.q.slice():[])})}}
+ if(o.type=='e'){var ev0=o.id&&evBy(o.id);f.remP=(ev0&&ev0.remP)||evRemDef(ev0?ev0.k:o.k)}
  if(o.type=='m'){f.name='';f.doseN='';f.doseU='таблетка';f.how='Во время еды';f.by='';f.count=1;f.times=['09:00'];f.start=TODAY;f.days='';var nm=o.nid&&D.newMeds.filter(function(x){return x.id==o.nid})[0];if(nm){var pn=parseDose(nm.dose);Object.assign(f,{name:nm.name,doseN:pn[0],doseU:pn[1],how:nm.how,by:nm.by||'',times:nm.times.length?nm.times.slice():['09:00'],days:nm.days||'',file:nm.doc?1:0,doc:nm.doc});f.count=f.times.length}var m=o.id&&medBy(o.id);if(m){var pd=parseDose(m.dose);Object.assign(f,{name:m.name,doseN:pd[0],doseU:pd[1],how:m.how,by:m.by=='—'?'':m.by,count:m.times.length,times:m.times.slice(),start:m.start,days:m.days,file:m.doc?1:0,doc:m.doc})}}
- if(o.type=='r'){f.rk=o.k;o.k=o.k=='uzi'||o.k=='diag'?'diag':o.k=='doc'?'doc':'lab';f.title=o.title||'';f.doctor='';f.clinic=o.clinic||'';f.addr='';f.note='';f.concl='';f.vals=o.id?[]:[{ind:o.ind||'hgb',v:''}];f.onlyVals=!!o.ind;
+ if(o.type=='r'){f.rk=o.k;o.k=o.k=='uzi'||o.k=='diag'?'diag':o.k=='doc'?'doc':'lab';f.title=o.title||'';f.doctor='';f.clinic=o.clinic||'';f.addr='';f.note='';f.concl='';f.vals=o.id?[]:[{ind:o.ind||'',v:''}];f.onlyVals=!!o.ind;
   if(o.id){var rc=recBy(o.id);Object.assign(f,{title:rc.n,date:rc.d,doctor:rc.doctor||'',clinic:rc.clinic||'',addr:rc.addr||'',note:rc.note||'',concl:rc.concl||'',file:rc.f,doc:rc.doc||null})}}
+ if(o.fd&&UI.fd){f.file=DOCS[UI.fd.doc].pages.length;f.doc=UI.fd.doc}
  UI.f=f;push('form',o)}
 function keepSheet(){var rs=App.sheet;App.sheet=null;return rs?Object.assign({},rs):null}
 function tagSheet(rs){var t=top();if(t&&rs)t.reSheet=rs}
@@ -3133,8 +3439,15 @@ A.remOpen=function(x){var a=x.split('|');push('remPick',{t:a[0],i:+a[1],kind:a[2
 SCR.remPick=function(s){var v=D.remT[s.t][s.i];return scr('<div class="h2">'+(s.i?'Второе напоминание':'Напоминание')+'</div><div class="list" style="margin-top:10px">'+remOpts(s.kind).map(function(o){return '<button type="button" class="li" data-a="remSet" data-x="'+o[0]+'"><span class="tx">'+o[1]+'</span>'+(o[0]==v?'<span style="color:var(--ac)">'+ic('check')+'</span>':'')+'</button>'}).join('')+'</div>')};
 A.remSet=function(x){var s=top(),r=D.remT[s.t];r[s.i]=x;if(r[0]=='none')r[1]='none';App.stack.pop();render()};
 function fileInline(p){var n=+get(p)||0;if(n)return '<div class="fileok"><button type="button" class="filein" data-a="viewDoc" data-x="'+(UI.f.doc||'U')+'">'+ic('file')+'Файл</button><button type="button" class="thx" style="position:static" data-a="fileRm" data-x="'+p+'" aria-label="Убрать файл">'+ic('x')+'</button></div>';return '<button type="button" class="filein add0" data-a="fileAdd" data-x="'+p+'">'+ic('paperclip')+'Прикрепить файл</button>'}
-function medFields(){return fld('Название препарата','f.name',{ph:'Например, магний B6'})+'<div class="fields">'+fld('Дозировка','f.doseN',{mode:'decimal',ph:'Например, 1'})+sel('Форма','f.doseU',DOSEU)+'</div>'+sel('Как принимать','f.how',['До еды','Во время еды','После еды','Натощак','Независимо от еды'])+timesBlock('f')+'<div class="fields">'+fld('Начало приёма','f.start',{type:'date'})+fld('Курс, дней','f.days',{mode:'numeric',ph:'30'})+'</div>'+'<div class="fields">'+fld('Кто назначил','f.by',{ph:'Гинеколог'})+'<div class="f ffile"><label>Документ</label>'+fileInline('f.file')+'</div></div>'}
-A.formBack=function(){var s=top();App.stack.pop();if(s.nedit){UI.f=UI.nmBack;App.sheet={n:'newMed',nid:s.nedit};return render()}if(s.from)App.sheet={n:'plus',step:s.from};if(s.reSheet)App.sheet=Object.assign({},s.reSheet,{enter:false});render()};
+function medFields(){return fld('Название препарата','f.name',{ph:'Например, магний B6'})+'<div class="fields">'+fld('Дозировка','f.doseN',{mode:'decimal',ph:'Например, 1'})+sel('Форма','f.doseU',DOSEU)+'</div>'+sel('Как принимать','f.how',['До еды','Во время еды','После еды','Натощак','Независимо от еды'])+timesBlock('f')+'<div class="fields">'+fld('Начало приёма','f.start',{type:'date'})+fld('Курс, дней','f.days',{mode:'numeric',ph:'30'})+'</div>'+(UI.fdForm?fld('Кто назначил','f.by',{ph:'Гинеколог'}):'<div class="fields">'+fld('Кто назначил','f.by',{ph:'Гинеколог'})+'<div class="f ffile"><label>Документ</label>'+fileInline('f.file')+'</div></div>')}/* D-289: из «Ввести вручную» поле «Документ» заменяет плашка с фото */
+A.formBack=function(){var s=top();App.stack.pop();if(s.nedit){UI.f=UI.nmBack;App.sheet={n:'newMed',nid:s.nedit};return render()}if(s.from)App.sheet={n:'plus',step:s.from};if(s.fm&&UI.fd)App.sheet={n:'plus',step:'main',fd:1};if(s.reSheet)App.sheet=Object.assign({},s.reSheet,{enter:false});render()};
+/* 26.11 (D-261): напоминание в форме события — своё у каждого события, по умолчанию из Профиля; «в момент события» только здесь */
+function evRemDef(k){return D.remT[(k=='doc'||k=='uzi'||k=='lab')?'visit':'other'].join('|')}
+function evRemL(p){var a=p.split('|');if(a[0]=='none')return 'Без напоминания';var t=function(v){return v=='0'?'в момент события':remLabel(v,'event').toLowerCase()};var x=t(a[0])+(a[1]&&a[1]!='none'?' и '+t(a[1]):'');return x.charAt(0).toUpperCase()+x.slice(1)}
+function evRemOpts(k){var l=['1440|0','60|0','0|none','none|none'],d=evRemDef(k);if(l.indexOf(d)<0)l.unshift(d);if(UI.f.remP&&l.indexOf(UI.f.remP)<0)l.unshift(UI.f.remP);return l.map(function(p){return [p,evRemL(p)]})}
+/* 26.11 (D-263): под полем клиники — до двух прошлых клиник */
+function clinChips(){var f=UI.f,seen={},l=[];D.ev.slice().sort(function(a,b){return b.d.localeCompare(a.d)}).concat(D.rec.slice().sort(function(a,b){return b.d.localeCompare(a.d)})).forEach(function(x){var c=(x.clinic||'').trim();if(c&&!seen[c]&&c!=(f.clinic||'').trim()&&l.length<2){seen[c]=1;l.push(c)}});return l.length?'<div class="tchips clch">'+l.map(function(c){return '<button type="button" class="chip" data-a="fClin" data-x="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>':''}
+A.fClin=function(x){UI.f.clinic=x;render()};
 var ETYPES=[['doc','Приём','b'],['lab','Анализ','p'],['uzi','Диагностика','v'],['own','Другое','y']];
 var OTHERK=['meet','course','own','date'];function isOther(k){return OTHERK.indexOf(k)>=0}
 var ECOLS=[['n','Песочный'],['t','Бирюзовый'],['s','Серый']];
@@ -3151,67 +3464,95 @@ A.qOpenAll=function(){UI.q={edit:-1,nw:'',ed:''};push('q')};
 A.qTog=function(x){var f=UI.f,q=D.q[+x],i=f.qs.indexOf(q);if(i>=0)f.qs.splice(i,1);else f.qs.push(q);render()};
 A.qNew=function(){var f=UI.f,v=(f.qnew||'').trim();if(!v)return;D.q.push(v);f.qs.push(v);f.qnew='';render()};
 function evDef(k){return isOther(k)?'':EV.filter(function(x){return x[0]==k})[0][3]}
-function typeSel(list,cur){return '<div class="tsel" role="radiogroup" aria-label="Тип">'+list.map(function(t){return '<button type="button" class="chip tsc c-'+t[2]+(cur==t[0]?' on':'')+'" role="radio" aria-checked="'+(cur==t[0])+'" data-a="fType" data-x="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'}
-A.fType=function(x){var s=top(),f=UI.f;if(s.type=='e'&&x=='own'&&isOther(s.k))return;if(s.type=='e'&&(f.title.trim()==''||f.title==evDef(s.k)))f.title=evDef(x);if(s.type=='r'&&x=='lab'&&!s.id&&!f.vals.length)f.vals=[{ind:'hgb',v:''}];s.k=x;f.err='';render()};
+function typeSel(list,cur,eq){return '<div class="tsel seg'+(eq?' eq':'')+'" role="radiogroup" aria-label="Тип">'+list.map(function(t){return '<button type="button" class="chip tsc c-'+t[2]+(cur==t[0]?' on':'')+'" role="radio" aria-checked="'+(cur==t[0])+'" data-a="fType" data-x="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'}
+A.fType=function(x){var s=top(),f=UI.f;if(s.type=='e'&&x=='own'&&isOther(s.k))return;if(s.type=='e'&&(f.title.trim()==''||f.title==evDef(s.k)))f.title=evDef(x);if(s.type=='r'&&x=='lab'&&!s.id&&!f.vals.length)f.vals=[{ind:'',v:''}];if(s.type=='e'&&f.remP==evRemDef(s.k))f.remP=evRemDef(x);s.k=x;f.err='';render()};
 A.fTitle=function(x){UI.f.title=x;render()};
-A.valAdd=function(){UI.vopen=null;var f=UI.f,used=f.vals.map(function(v){return v.ind}),free=Object.keys(ALLIND).filter(function(k){return used.indexOf(k)<0})[0]||'hgb';f.vals.push({ind:free,v:''});render()};
+A.valAdd=function(){UI.vopen=null;UI.f.vals.push({ind:'',v:''});render()};/* D-265: новый показатель без готового выбора */
 A.valRm=function(x){UI.f.vals.splice(+x,1);UI.vopen=null;render()};
 function valRows(){var f=UI.f,opts=Object.keys(ALLIND).map(function(i){return [i,ALLIND[i].n]}),h='<div class="grp">Показатели</div>';
- f.vals.forEach(function(v,i){var us=UNITS[v.ind];if(!v.u||!us.some(function(u){return u[0]==v.u}))v.u=us[0][0];var can=f.vals.length>1;h+='<div class="vsw'+(can&&UI.vopen==i?' open':'')+'"'+(can?' data-sw="'+i+'"':'')+'>'+(can?'<button type="button" class="vdel" data-a="valRm" data-x="'+i+'">'+ic('trash')+'Удалить</button>':'')+'<div class="vrow">'+sel('Показатель','f.vals.'+i+'.ind',opts,1)+fld('Значение','f.vals.'+i+'.v',{mode:'decimal',ph:'—',live:1})+sel('Единица','f.vals.'+i+'.u',us.map(function(u){return u[0]}),1)+'</div></div>';var n=num(v.v),fac=us.filter(function(u){return u[0]==v.u})[0][1];if(n!=null&&v.u!=us[0][0])h+='<p class="hint conv">= '+fm(Math.round(n*fac*100)/100)+' '+us[0][0]+' на графике</p>'});
- return h+'<button type="button" class="tadd" data-a="valAdd">'+ic('plus')+'Добавить показатель</button><p class="hint">Цифры попадут в «Сравнение показателей». Если единица отличается от основной, значение пересчитается.'+(f.vals.length>1?' Чтобы убрать показатель, смахните строку влево.':'')+'</p>'}
+ /* 26.11 (D-264, D-265): показатель во всю ширину, ниже «Значение» и «Единица» пополам; показатель не выбран заранее */
+ f.vals.forEach(function(v,i){var us=v.ind?UNITS[v.ind]:null;if(us&&(!v.u||!us.some(function(u){return u[0]==v.u})))v.u=us[0][0];var can=f.vals.length>1,id='i_f_vals_'+i+'_ind';
+  var ind='<div class="f vind"><label for="'+id+'">Показатель</label><select class="in'+(v.ind?'':' ph')+'" id="'+id+'" data-b="f.vals.'+i+'.ind" data-live="1">'+(v.ind?'':'<option value="" selected>Выберите показатель</option>')+opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]==v.ind?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div>';
+  var un=us?sel('Единица','f.vals.'+i+'.u',us.map(function(u){return u[0]}),1):'<div class="f"><label>Единица</label><select class="in ph" disabled><option>—</option></select></div>';
+  h+='<div class="vsw'+(can&&UI.vopen==i?' open':'')+'"'+(can?' data-sw="'+i+'"':'')+'>'+(can?'<button type="button" class="vdel" data-a="valRm" data-x="'+i+'">'+ic('trash')+'Удалить</button>':'')+'<div class="vrow v2">'+ind+fld('Значение','f.vals.'+i+'.v',{mode:'decimal',live:1})+un+'</div></div>';
+  var n=num(v.v);if(us&&n!=null&&v.u!=us[0][0]){var fac=us.filter(function(u){return u[0]==v.u})[0][1];h+='<p class="hint conv">= '+fm(Math.round(n*fac*100)/100)+' '+us[0][0]+' на графике</p>'}});
+ return h+'<button type="button" class="tadd" data-a="valAdd">'+ic('plus')+'Добавить показатель</button><p class="hint">Цифры попадут в «Сравнение показателей».'+(f.vals.length>1?' Чтобы убрать показатель, смахните строку влево.':'')+'</p>'}
 SCR.form=function(s){var f=UI.f,h='',ttl,k=s.k;
- if(s.type=='m'){ttl=s.nedit?'Данные препарата':s.nid?'Новый препарат':s.id?'Изменить препарат':'Добавить препарат';if(s.nid)h+='<p class="hint">Найден в документе. Проверьте данные и, если нужно, поправьте.</p>';h+=medFields();if(s.nid)h+='<div class="fields" style="margin-top:4px"><button type="button" class="ghost" data-a="medLater" style="flex:1 1 0;margin:0">Напомнить позже</button><button type="button" class="ghost dg" data-a="medNo" style="flex:1 1 0;margin:0">Не буду принимать</button></div>'}
- else if(s.type=='e'){ttl=s.id?'Изменить событие':'Добавить событие';var oth=isOther(k);h+=typeSel(ETYPES.map(function(t){return t[0]=='own'?['own','Другое',f.col]:t}),oth?'own':k)+fld('Название','f.title',{ph:oth?'Например, встреча с подругой':''});if(k=='lab'||k=='uzi')h+=fld('Подготовка','f.prep',{ph:'Например, натощак'});
+ if(s.type=='m'){ttl=s.nedit?'Данные препарата':s.nid?'Новый препарат':s.id?'Изменить препарат':'Добавить препарат';if(s.nid)h+='<p class="hint">Найден в документе. Проверьте данные и, если нужно, поправьте.</p>';UI.fdForm=!!(s.fd&&UI.fd);if(UI.fdForm)h+=fdPlaque();h+=medFields();UI.fdForm=false;if(s.nid)h+='<div class="fields" style="margin-top:4px"><button type="button" class="ghost" data-a="medLater" style="flex:1 1 0;margin:0">Напомнить позже</button><button type="button" class="ghost dg" data-a="medNo" style="flex:1 1 0;margin:0">Не буду принимать</button></div>'}
+ else if(s.type=='e'){ttl=s.id?'Изменить событие':'Добавить событие';var oth=isOther(k);h+=typeSel(ETYPES.map(function(t){return t[0]=='own'?['own','Другое',f.col]:t}),oth?'own':k)+fld('Название','f.title',{ph:oth?'Например, встреча с подругой':''});
   if(oth)h+='<div class="row adrow"><div class="tx">Весь день<small style="display:block;font-size:11.5px;color:var(--t3)">Например, для важной даты</small></div><button type="button" class="sw'+(f.allDay?' on':'')+'" data-a="fAllDay" aria-pressed="'+!!f.allDay+'" aria-label="Весь день"></button></div>';
   if(oth&&f.allDay)h+=fld('Дата','f.date',{type:'date'});else h+='<div class="fields">'+fld('Дата','f.date',{type:'date'})+fld('Время','f.t',{type:'time'})+'</div>';
-  if(k=='doc'||k=='uzi'||k=='lab')h+=fld('Врач или специальность','f.doctor',{ph:'Например, гинеколог'})+fld('Клиника или адрес','f.clinic')+(k=='doc'?fld('Подготовка','f.prep',{ph:'Например, натощак'}):'')+(k!='lab'?qPick():'');
+  h+=sel('Напоминание','f.remP',evRemOpts(k),1);/* D-261 */if(k=='lab'||k=='uzi')h+=fld('Подготовка','f.prep',{ph:'Например, натощак'});/* D-262: у приёма поля нет, у анализа и диагностики — после времени */
+  if(k=='doc'||k=='uzi'||k=='lab')h+=fld('Врач или специальность','f.doctor',{ph:'Например, гинеколог'})+fld('Клиника или адрес','f.clinic')+clinChips()+(k!='lab'?qPick():'');
   if(oth){h+=sel('Повтор','f.rep',REPS,1);if(f.rep)h+='<div class="fields">'+sel('Окончание повтора','f.repEndOn',[['never','Никогда'],['date','В дату']],1)+(f.repEndOn=='date'?fld('Дата окончания','f.repEnd',{type:'date'}):'<div class="f"></div>')+'</div>';h+=fld('Место или адрес','f.place')}
   h+=fld('Заметка','f.note');
   if(oth)h+='<div class="f"><label>Цвет в Календаре</label><div class="colsel" role="radiogroup" aria-label="Цвет">'+ECOLS.map(function(c){return '<button type="button" class="colb cb-'+c[0]+(f.col==c[0]?' on':'')+'" role="radio" aria-checked="'+(f.col==c[0])+'" aria-label="'+c[1]+'" data-a="fCol" data-x="'+c[0]+'"></button>'}).join('')+'</div></div>';}
- else{if(f.onlyVals){ttl='Добавить значение';h+='<p class="hint">Цифра попадёт в «Сравнение показателей» с пометкой «Введено вручную». Чтобы внести весь анализ с бланком, используйте «+» → «Добавить результаты».</p>'+fld('Дата','f.date',{type:'date'})+valRows()}else{ttl=s.id?'Изменить запись':'Добавить результат';h+=typeSel(RTYPES,k);if(!s.id)h+='<button type="button" class="banner scanhint" data-a="camOpen">Есть бланк? <u>Прикрепите файл</u>, и данные внесутся сами</button>';
+ else{if(f.onlyVals){ttl='Добавить значение';h+='<p class="hint">Цифра попадёт в «Сравнение показателей» с пометкой «Введено вручную». Чтобы внести весь анализ с бланком, используйте «+» → «Добавить результаты».</p>'+fld('Дата','f.date',{type:'date'})+valRows()}else{ttl=s.id?'Изменить запись':'Добавить результат';h+=typeSel(RTYPES.map(function(t){return t[0]=='doc'?['doc','Заключение','b']:t}),k,1);if(s.fd&&UI.fd)h+=fdPlaque();else if(!s.id)h+='<button type="button" class="banner scanhint" data-a="camOpen">Есть бланк? <u>Прикрепите файл</u>, и данные внесутся сами</button>';
   h+=fld(k=='lab'?'Тип анализа':k=='doc'?'Какой специалист?':'Название обследования','f.title',{ph:k=='lab'?'Например, общий анализ крови':k=='doc'?'Например, гинеколог':'Например, УЗИ'})+'<div class="tchips">'+RCHIPS[k].map(function(x){return '<button type="button" class="chip" data-a="fTitle" data-x="'+esc(x)+'">'+x+'</button>'}).join('')+'</div>'+fld('Дата','f.date',{type:'date'});
   if(k=='lab'&&!s.id)h+=valRows();
   if(k!='lab')h+=fld('ФИО врача','f.doctor',{ph:'Например, Иванова А. С.'})+area('Заключение','f.concl',k=='doc'?'Что написал врач':'Что написано в результате');
-  h+='<div class="grp">Клиника и заметка</div>'+fld('Название клиники','f.clinic')+fld('Адрес клиники','f.addr')+area('Заметка','f.note')}}
+  h+='<div class="grp">Клиника и заметка</div>'+fld('Клиника или адрес','f.clinic')+clinChips()+area('Заметка','f.note')}}
  return '<div class="scr"><div class="bar"><button type="button" class="rb plain" data-a="formBack" aria-label="Назад">'+ic('left')+'</button>'+ttl+'</div><div class="body" data-sk="form">'+h+'</div><div class="foot">'+err(f.err)+'<button type="button" class="btn" data-a="formSave" style="margin-top:0">'+(s.nid?'Добавить в Календарь':s.nedit?'Готово':'Сохранить')+'</button></div></div>'};
 function saveMed(id){var f=UI.f,days=num(f.days);if(!f.name.trim()){f.err='Введите название препарата';return null}var dn=num(f.doseN);if(dn==null||dn<=0){f.err='Укажите дозировку, например 1';return null}if(f.times.some(function(t){return !t})||!days){f.err='Укажите время каждого приёма и длительность курса';return null}
  var d={name:f.name.trim(),dose:doseText(f.doseN,f.doseU),how:f.how,by:f.by||'—',times:f.times.slice().sort(),start:f.start,days:days,doc:f.file?(f.doc||'U'):null};
  if(id){Object.assign(medBy(id),d);return 'Сохранено'}D.meds.push(Object.assign(d,{id:uid(),taken:{}}));UI.cal.sel=f.start;UI.cal.level='week';return 'Препарат добавлен в Календарь, напоминания включены'}
 A.formSave=function(){var s=top(),f=UI.f,k=s.k,msg;
- function done(m){App.stack.pop();App.sheet=null;toast(m)}
+ function done(m){App.stack.pop();App.sheet=null;if(s.fm)UI.fd=null;toast(m)}
  if(s.type=='m'&&s.nedit){var ce=medCheck(f);if(ce){f.err=ce;return render()}f.err='';App.stack.pop();App.sheet={n:'newMed',nid:s.nedit};return render()}
  if(s.type=='m'){var r=saveMed(s.id);if(!r)return render();if(s.nid){D.newMeds=D.newMeds.filter(function(x){return x.id!=s.nid});r=f.name.trim()+' добавлен в Календарь, напоминания включены'}return done(r)}
- if(s.type=='e'){var adq=isOther(k)&&!!f.allDay;if(!f.title.trim()||!f.date||(!adq&&!f.t)){f.err=adq?'Заполните название и дату':'Заполните название, дату и время';return render()}/* время обязательно, кроме «Весь день» (D-161) */
-  var oth=isOther(k),ad=oth?!!f.allDay:false;var e={k:k,title:f.title.trim(),d:f.date,t:ad?'':f.t,allDay:ad,col:oth?f.col:undefined,doctor:f.doctor,clinic:f.clinic,prep:f.prep,place:f.place,rep:oth?f.rep:'',repeat:oth&&f.rep?repLabel(f.rep):'',repEnd:oth&&f.rep&&f.repEndOn=='date'?f.repEnd:'',note:f.note,qs:k=='doc'||k=='uzi'?f.qs.slice():[],showQ:(k=='doc'||k=='uzi')&&f.qs.length>0};
+ if(s.type=='e'){var adq=isOther(k)&&!!f.allDay;if(!f.title.trim()||!f.date||(!adq&&!f.t)){f.err=adq?'Заполните название и дату':(f.title.trim()&&f.date&&!f.t)?'Укажите время':'Заполните название, дату и время';return render()}/* время обязательно, кроме «Весь день» (D-161) */
+  var oth=isOther(k),ad=oth?!!f.allDay:false;var e={k:k,title:f.title.trim(),d:f.date,t:ad?'':f.t,allDay:ad,col:oth?f.col:undefined,doctor:f.doctor,clinic:f.clinic,prep:f.prep,place:f.place,rep:oth?f.rep:'',repeat:oth&&f.rep?repLabel(f.rep):'',repEnd:oth&&f.rep&&f.repEndOn=='date'?f.repEnd:'',note:f.note,remP:f.remP,qs:k=='doc'||k=='uzi'?f.qs.slice():[],showQ:(k=='doc'||k=='uzi')&&f.qs.length>0};
   if(s.id){Object.assign(evBy(s.id),e);return done('Сохранено')}D.ev.push(Object.assign(e,{id:uid()}));UI.cal.sel=f.date;UI.cal.level='week';
   return done(f.date<TODAY?'Время уже прошло, событие сохранено без напоминания':'Событие добавлено в Календарь')}
  var t=f.title.trim(),rk=k=='diag'&&f.rk=='uzi'?'uzi':k;
  if(!f.date){f.err='Укажите дату';return render()}
  if(s.id){if(!t){f.err='Введите название';return render()}var r=recBy(s.id);Object.assign(r,{k:rk,n:t,spec:rk=='doc'?t:r.spec,d:f.date,doctor:f.doctor,clinic:f.clinic,addr:f.addr,note:f.note,concl:f.concl,f:+f.file||0});return done('Сохранено')}
- if(k=='lab'){var vs=f.vals.filter(function(v){return num(v.v)!=null});
+ if(k=='lab'){if(f.vals.some(function(v){return num(v.v)!=null&&!v.ind})){f.err='Выберите показатель';return render()}var vs=f.vals.filter(function(v){return v.ind&&num(v.v)!=null});
   if(f.onlyVals){if(!vs.length){f.err='Введите значение';return render()}t=''}else if(!t){f.err='Укажите тип анализа';return render()}
-  var rid=null;if(t){rid=uid();D.rec.push({id:rid,k:'lab',d:f.date,n:t,clinic:f.clinic,addr:f.addr,f:+f.file||0,note:f.note})}
+  var rid=null;if(t){rid=uid();D.rec.push({id:rid,k:'lab',d:f.date,n:t,clinic:f.clinic,addr:f.addr,f:+f.file||0,note:f.note,doc:f.file&&f.doc||undefined})}
   vs.forEach(function(v){var a=D.ind.filter(function(x){return x.id==v.ind})[0];if(!a){a={id:v.ind,n:ALLIND[v.ind].n,u:ALLIND[v.ind].u,v:[]};D.ind.unshift(a)}var us=UNITS[v.ind],u=us.filter(function(x){return x[0]==v.u})[0]||us[0],raw=num(v.v),val=Math.round(raw*u[1]*100)/100,meta=rid?{r:rid}:{m:''};if(u[0]!=us[0][0])meta.orig=fm(raw)+' '+u[0];a.v.push([f.date,val,meta]);a.v.sort(function(x,y){return x[0].localeCompare(y[0])})});
   UI.chk.rec=null;if(t)UI.chk.tab='res';else{UI.chk.tab='cmp';UI.chk.open=vs[0].ind}
   return done(t?'Анализ добавлен в Чекап':(vs.length>1?'Значения добавлены':'Значение добавлено')+' в «Сравнение показателей»')}
  if(!t){f.err='Введите название';return render()}
- D.rec.push({id:uid(),k:rk,spec:rk=='doc'?t:undefined,d:f.date,n:t,doctor:f.doctor,clinic:f.clinic,addr:f.addr,f:+f.file||0,note:f.note,concl:f.concl});UI.chk.tab=k=='doc'?'con':'res';UI.chk.rec=null;done('Запись добавлена в Чекап')};
+ D.rec.push({id:uid(),k:rk,spec:rk=='doc'?t:undefined,d:f.date,n:t,doctor:f.doctor,clinic:f.clinic,addr:f.addr,f:+f.file||0,note:f.note,concl:f.concl,doc:f.file&&f.doc||undefined});UI.chk.tab=k=='doc'?'con':'res';UI.chk.rec=null;done('Запись добавлена в Чекап')};
 
 /* ===== Камера, анализ, проверка (D-39, D-48, D-50) ===== */
 A.camOpen=function(){App.sheet=null;UI.cam={pages:0};push('cam')};
-SCR.cam=function(){var n=UI.cam.pages;return '<div class="cam"><div class="top"><button type="button" class="x" data-a="camClose" aria-label="Закрыть камеру">'+ic('x')+'</button>'+(n?'<span class="cnt">Страниц: '+n+'</span><button type="button" class="dn" data-a="analyze">Готово</button>':'<span></span><span class="sp"></span>')+'</div><div class="vf"><div class="frame"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><div class="vfhint">'+(n>=9?'Больше 9 страниц добавить нельзя':n?'Нужна ещё страница? Снимите её или нажмите «Готово»':'Поместите документ в рамку')+'<br>Прототип: камера не включается, снимок условный</div>'+(D.pdfUsed?'':'<div class="pdfh">Есть PDF из лаборатории? Нажмите «Файл» — так точнее</div>')+'</div><div class="ctl"><button type="button" class="sidebtn" data-a="analyze"><span class="c">'+ic('image')+'</span>Галерея</button><button type="button" class="shut" data-a="shot" aria-label="Сделать снимок"><i></i></button><button type="button" class="sidebtn" data-a="camFile"><span class="c">'+ic('file')+'</span>Файл</button></div></div>'};
+SCR.cam=function(){var c=UI.cam,n=c.pages;
+ if(c.view=='pages'){var k=c.pg;var th='';for(var t=1;t<=n;t++)th+='<button type="button" class="cth'+(t==k?' on':'')+'" data-a="camPg" data-x="'+t+'" aria-label="Страница '+t+'"></button>';
+  return '<div class="cam cpgs"><div class="cpgh"><button type="button" class="x" data-a="camBack" aria-label="Назад к камере">'+ic('left')+'</button><b>Страница '+k+' из '+n+'</b><span></span></div><div class="cpgp"><div class="cpvs"></div></div>'+(n>1?'<div class="cpgt">'+th+'</div>':'')+'<div class="cpgb"><button type="button" data-a="camRetakeP"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4h4"/></svg>Переснять</button><button type="button" data-a="camDelP">'+ic('trash')+'Удалить</button></div></div>'}
+ var hint=c.re?'Переснимите страницу '+c.re:n>=9?'Больше 9 страниц нельзя.<br>Нажмите ✓, чтобы продолжить':n?'Снимите следующую страницу<br>или нажмите ✓, если это всё':'';
+ return '<div class="cam cfull"><div class="top"><button type="button" class="x" data-a="'+(c.re?'camReX':'camClose')+'" aria-label="Закрыть камеру">'+ic('x')+'</button><span></span><span class="sp"></span></div><div class="vf"></div>'+(hint?'<div class="camhint"><span>'+hint+'</span></div>':'')+'<div class="ctl cctl'+(c.fd?' cfd':'')+'">'+(n?'<button type="button" class="cstk" data-a="camPages" aria-label="Снятые страницы: '+n+'"><i></i>'+(n>1?'<i></i>':'')+'<b>'+n+'</b></button>':'<button type="button" class="sidebtn" data-a="analyze"><span class="c">'+ic('image')+'</span>Галерея</button>')+'<button type="button" class="shut'+(n>=9&&!c.re?' off':'')+'" data-a="shot" aria-label="Сделать снимок"><i></i></button>'+(n?'<button type="button" class="cdone" data-a="analyze" aria-label="Готово">'+ic('check')+'</button>':'<button type="button" class="sidebtn" data-a="camFile"><span class="c">'+ic('file')+'</span>Файл</button>')+'</div></div>'};
 A.camFile=function(){D.pdfUsed=true;A.analyze()};
 A.camClose=function(){App.stack.pop();App.sheet={n:'plus',step:'main'};render()};
-A.shot=function(){if(UI.cam.pages<9){UI.cam.pages++;render()}};
+A.shot=function(){var c=UI.cam;if(c.re&&c.fd){var d=DOCS[UI.fd.doc];d.pages[c.re-1]=DOCS.B.pages[(c.re-1)%DOCS.B.pages.length];App.stack.pop();UI.fdv.pg=c.re;UI.cam=null;render();return toast('Страница переснята')}if(c.re){c.pg=c.re;c.re=0;c.view='pages';return render()}if(c.pages<9){c.pages++;render()}else toast('Больше 9 страниц добавить нельзя')};A.camPages=function(){UI.cam.view='pages';UI.cam.pg=UI.cam.pages;render()};A.camBack=function(){UI.cam.view=null;render()};A.camPg=function(x){UI.cam.pg=+x;render()};A.camRetakeP=function(){UI.cam.re=UI.cam.pg;UI.cam.view=null;render()};A.camReX=function(){if(UI.cam.fd){App.stack.pop();UI.cam=null;return render()}UI.cam.view='pages';UI.cam.re=0;render()};A.camDelP=function(){var c=UI.cam;c.pages--;if(!c.pages){c.view=null;c.pg=0}else c.pg=Math.min(c.pg,c.pages);render()};
 var STAGES=['Читаю текст','Нахожу лекарства и анализы','Готовлю данные для проверки'];
 A.analyze=function(){App.stack.pop();var token=uid();UI.loadToken=token;push('load');var i=0;
  var iv=setInterval(function(){i=Math.min(i+1,2);var e=document.getElementById('stage');if(e)e.textContent=STAGES[i]},1200);
  timers.push(setTimeout(function(){clearInterval(iv);if(UI.loadToken!=token)return;App.stack.pop();if(D.failNext){D.failNext=false;push('fail');return}openReview({doc:'B',items:itemsB()})},3800))};
-SCR.load=function(){return '<div class="scr"><div class="bar"><button type="button" class="bk" data-a="loadClose">'+ic('x')+'Закрыть</button></div><div class="load"><div class="stageA"><div class="sheetA"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="beam"></div></div><span class="spk s1">'+ic('spark')+'</span><span class="spk s2">'+ic('spark')+'</span><span class="spk s3">'+ic('spark')+'</span></div><h2>Анализирую документ<span class="dots"><span>.</span><span>.</span><span>.</span></span></h2><div class="st" id="stage" role="status">'+STAGES[0]+'</div><p class="note">Обычно это занимает меньше минуты. Если долго, окно можно закрыть: придёт уведомление «Документ обработан, проверьте».</p></div></div>'};
-A.loadClose=function(){UI.loadToken=null;App.stack.pop();var id=uid();D.pending.push({id:id,doc:'B',items:itemsB()});D.docDone=true;D.notifs.unshift({id:uid(),g:'Сегодня',icon:'file',c:'violet',t:'Документ обработан',s:'Проверьте найденные записи: лекарство, анализ, приём врача',tm:'9 ноября, '+nowT(),go:['review',id],unread:true});App.tab='home';toast('Документ обрабатывается. Когда будет готов, появится плашка на Главной')};
-SCR.fail=function(){return '<div class="scr"><div class="load"><div class="done" style="flex:none;padding:0"><div class="ok w">'+ic('warn')+'</div></div><h2 style="margin-top:6px">Не удалось распознать документ</h2><p class="st" style="max-width:270px">Возможно, фото получилось нечётким или в документе мало текста. Оригинал сохранён в вашем архиве, ничего не потеряно.</p><div style="width:100%;margin-top:20px"><button type="button" class="btn" data-a="failRetry">Сфотографировать заново</button><button type="button" class="ghost" data-a="failManual">Ввести вручную</button></div></div></div>'};
+SCR.load=function(){return '<div class="scr"><div class="bar ldbar"><button type="button" class="bk" data-a="loadClose">'+ic('x')+'Закрыть</button></div><div class="load"><div class="stageA"><div class="sheetA"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="beam"></div></div><span class="spk s1">'+ic('spark')+'</span><span class="spk s2">'+ic('spark')+'</span><span class="spk s3">'+ic('spark')+'</span></div><h2>Анализирую документ<span class="dots"><span>.</span><span>.</span><span>.</span></span></h2><div class="st" id="stage" role="status">'+STAGES[0]+'</div><p class="note">Обычно занимает меньше минуты.<br>Не закрывайте приложение,<br>пока документ читается.</p></div></div>'};
+A.loadClose=function(){sheet('ldStop',{cls:'stopsh'})};
+SHT.ldStop=function(){return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>Выйти без сохранения?</h3><p class="hint"><span style="white-space:nowrap">Если выйти сейчас, данные не сохранятся.</span><br><span style="white-space:nowrap">Документ придётся загрузить заново.</span></p><div class="stb"><button type="button" class="ghost" data-a="ldStopGo">Выйти</button><button type="button" class="btn" data-a="closeSheet">Остаться</button></div>'};
+A.ldStopGo=function(){UI.loadToken=null;App.sheet=null;App.stack=[];App.tab='home';render()};
+SCR.fail=function(){return '<div class="scr"><div class="load"><div class="done" style="flex:none;padding:0"><div class="ok w">'+ic('warn')+'</div></div><h2 style="margin-top:6px">Не удалось распознать документ</h2><p class="st" style="max-width:300px">Возможно, фото получилось нечётким или&nbsp;в&nbsp;документе мало текста.<br><span class="nw2">Сфотографируйте заново или внесите</span><br><span class="nw2">данные сами: фото прикрепится к записи.</span></p><div style="width:100%;margin-top:20px"><button type="button" class="btn" data-a="failRetry">Сфотографировать заново</button><button type="button" class="ghost" data-a="failManual">Ввести вручную</button></div></div></div>'};
 A.failRetry=function(){App.stack.pop();UI.cam={pages:0};push('cam')};
-A.failManual=function(){App.stack=[];sheet('plus',{step:'main'})};
+/* 27.11 (D-289): «Ввести вручную» — шторка «Что внести?» со снятым фото; фото прикрепляется к результату или препарату, к событию нет; выход без внесения — «Выйти без сохранения?» */
+A.failManual=function(){var n=Math.max(1,(UI.cam&&UI.cam.pages)||1),id='F'+uid(),pg=[];for(var i=0;i<n;i++)pg.push('<div class="blurpg">'+DOCS.B.pages[i%DOCS.B.pages.length]+'</div>');DOCS[id]={title:'Фото документа',pages:pg};UI.fd={doc:id};App.stack=[];sheet('plus',{step:'main',fd:1})};/* D-291: настоящая шторка «+», вместо «Прикрепить файл» — «Ваш документ» */
+A.fmClose=function(){sheet('fmStop',{cls:'stopsh'})};
+SHT.fmStop=function(){return '<button type="button" class="grab" data-grab="fmStay|" data-a="fmStay" aria-label="Закрыть"><i></i></button><h3>Выйти без сохранения?</h3><p class="hint"><span style="white-space:nowrap">Если выйти сейчас, фото не сохранится.</span><br><span style="white-space:nowrap">Документ придётся снять заново.</span></p><div class="stb"><button type="button" class="ghost" data-a="fmStopGo">Выйти</button><button type="button" class="btn" data-a="fmStay">Остаться</button></div>'};
+A.fmStay=function(){App.sheet={n:'plus',step:'main',fd:1};render()};
+A.fmStopGo=function(){UI.fd=null;App.sheet=null;App.stack=[];App.tab='home';render()};
+/* 27.11 (D-292): плашка фото нажимается целиком, справа «>»; фото крупно с «Переснять» / «Удалить», как страницы в камере (D-260) */
+function fdPlaque(){var f=UI.f;if(!f.file)return '<div class="fdoff">Фото удалено и не сохранится. <button type="button" class="link" data-a="fdOn">Вернуть</button></div>';
+ return '<button type="button" class="fdp" data-a="fdView" aria-label="Открыть фото документа"><span class="mp"><i></i><i></i><i></i><i></i></span><span class="t"><b>Ваш документ</b><small>Прикрепится к записи</small></span><span class="gochev">'+ic('right')+'</span></button>'}
+A.fdView=function(){UI.fdv={pg:1};push('fdv')};
+SCR.fdv=function(){var pg=DOCS[UI.fd.doc].pages,n=pg.length,k=Math.max(1,Math.min(UI.fdv.pg,n)),th='';UI.fdv.pg=k;for(var t=1;t<=n;t++)th+='<button type="button" class="cth'+(t==k?' on':'')+'" data-a="fdPg" data-x="'+t+'" aria-label="Страница '+t+'"></button>';
+ return '<div class="cam cpgs fdv"><div class="cpgh"><button type="button" class="x" data-a="pop" aria-label="Назад к форме">'+ic('left')+'</button><b>Страница '+k+' из '+n+'</b><span></span></div><div class="cpgp"><div class="cpvs fdpg"><div class="vpaper">'+pg[k-1]+'</div></div></div>'+(n>1?'<div class="cpgt">'+th+'</div>':'')+'<div class="cpgb"><button type="button" data-a="fdRe"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4h4"/></svg>Переснять</button><button type="button" data-a="fdDel">'+ic('trash')+'Удалить</button></div></div>'};
+A.fdPg=function(x){UI.fdv.pg=+x;render()};
+A.fdDel=function(){var d=DOCS[UI.fd.doc],k=UI.fdv.pg;if(d.pages.length<=1){UI.f.file=0;return pop()}var e=d.pages.splice(k-1,1)[0];UI.f.file=d.pages.length;UI.fdv.pg=Math.min(k,d.pages.length);toast('Страница удалена',function(){d.pages.splice(k-1,0,e);UI.f.file=d.pages.length;UI.fdv.pg=k})};
+A.fdRe=function(){UI.cam={pages:DOCS[UI.fd.doc].pages.length,re:UI.fdv.pg,fd:1};push('cam')};
+(function(){var sx=null;phone.addEventListener('touchstart',function(e){var t=e.target.closest&&e.target.closest('.fdv .cpgp');sx=t?e.touches[0].clientX:null},{passive:true});phone.addEventListener('touchend',function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<40||!UI.fdv)return;var n=DOCS[UI.fd.doc].pages.length,k=Math.max(1,Math.min(n,UI.fdv.pg+(dx<0?1:-1)));if(k!=UI.fdv.pg){UI.fdv.pg=k;render()}})})();
+A.fdOff=function(){UI.f.file=0;render()};A.fdOn=function(){UI.f.file=DOCS[UI.fd.doc].pages.length;render()};
 function openReview(o){UI.rv={doc:o.doc,items:o.items,pid:o.pid||null,edit:null};push('review')}
 A.docPlaque=function(){if(D.pending.length>1)sheet('docList');else A.openPending(D.pending[0].id)};
 SHT.docList=function(){return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>Новые документы</h3><p class="hint">Выберите, какой проверить.</p>'+D.pending.map(function(p){return '<button type="button" class="prow" data-a="docOpen" data-x="'+p.id+'"><span class="ico violet">'+ic('file')+'</span><span class="tx"><b>'+esc(DOCS[p.doc].title)+'</b><small>'+pl(p.items.length,'запись','записи','записей')+' для проверки</small></span><span class="gochev">'+ic('right')+'</span></button>'}).join('')};
@@ -3219,24 +3560,29 @@ A.docOpen=function(id){App.sheet=null;A.openPending(id)};
 A.openPending=function(id){var p=D.pending.filter(function(x){return x.id==id})[0];if(!p){toast('Этот документ уже проверен');return}openReview({doc:p.doc,items:p.items,pid:p.id})};
 var RVREQ={med:['Название','Дозировка'],lab:['Название','Дата'],rec:['Дата']};
 function rvReq(it,f){return (RVREQ[it.id]||[]).indexOf(f.k)>=0}
-function unchecked(it){return it.f.filter(function(f){return (f.u||f.e)&&!f.chk&&!f.skip}).length}
+function unchecked(it){return it.f.filter(function(f){return f.e&&!f.chk&&!f.v&&rvReq(it,f)}).length}
 function rvField(it,i,fi){var f=it.f[fi],key=i+'-'+fi,req=rvReq(it,f);
- if(UI.rv.edit==key)return '<div class="fr" style="cursor:default"><span class="k">'+esc(f.k)+'</span><input id="rvinp" type="text" value="'+esc(f.v)+'" placeholder="'+(f.e?'Введите значение':'')+'" aria-label="'+esc(f.k)+'"><button type="button" class="okb" data-a="rvDone" data-x="'+key+'">Готово</button></div>';
- if(f.u&&!f.chk)return '<div class="fq"><div class="fqh"><span class="k">'+esc(f.k)+'</span><span class="fqt">Сверьте с документом</span></div><div class="fqv">'+esc(f.v)+'</div><div class="fqb"><button type="button" class="on" data-a="rvYes" data-x="'+key+'">Всё верно</button><button type="button" data-a="rvEdit" data-x="'+key+'">Исправить</button></div></div>';
- if(f.e&&!f.chk&&!f.skip)return '<div class="fq"><div class="fqh"><span class="k">'+esc(f.k)+(req?'':' <small>необязательно</small>')+'</span><span class="fqt">Не получилось прочитать</span></div><div class="fqb"><button type="button" class="on" data-a="rvEdit" data-x="'+key+'">Ввести</button>'+(req?'':'<button type="button" data-a="rvSkip" data-x="'+key+'">Пропустить</button>')+'</div></div>';
- if(f.skip)return '<div class="fr" data-a="rvEdit" data-x="'+key+'" role="button" tabindex="0"><span class="k">'+esc(f.k)+'</span><span class="v" style="color:var(--t3)">Пропущено</span></div>';
- return '<div class="fr" data-a="rvEdit" data-x="'+key+'" role="button" tabindex="0"><span class="k">'+esc(f.k)+'</span><span class="v">'+esc(f.v)+'</span>'+((f.u||f.e)?'<span class="okc">'+ic('check')+'</span>':'')+'</div>'}
+ /* 26.11 (D-247): правка — одно поле с одной рамкой, без «Готово»; дата — выбор даты, как в формах */
+ if(UI.rv.edit==key){var dt=f.k=='Дата';return '<div class="fr fed" style="cursor:default"><span class="k">'+esc(f.k)+'</span><input id="rvinp" class="in" data-x="'+key+'" type="'+(dt?'date':'text')+'"'+(dt?' max="'+TODAY+'"':'')+' value="'+esc(dt?(f.v?parseRuDate(f.v):''):f.v)+'" aria-label="'+esc(f.k)+'" autocomplete="off"></div>'}
+ /* 26.11 (D-247): «Сверьте с документом» и пустые поля — белая строка с жёлтой полоской, без кнопок */
+ var empty=f.e&&!f.chk&&!f.v;
+ if((f.u&&!f.chk)||empty){var val=empty?'<span class="nr">'+(req?'Нажмите, чтобы ввести':'Можно оставить пустым')+'</span>':esc(f.v);
+  var sub=empty?(f.k=='Дата'?'<button type="button" class="nodate" data-a="rvNoDate" data-x="'+key+'">На бланке нет даты</button>':''):'<small class="yc">Сверьте данные</small>';
+  return '<div class="fr ychk" data-a="rvEdit" data-x="'+key+'" role="button" tabindex="0"><span class="k">'+esc(f.k)+'</span><span class="v">'+val+sub+'</span></div>'}
+ return '<div class="fr" data-a="rvEdit" data-x="'+key+'" role="button" tabindex="0"><span class="k">'+esc(f.k)+'</span><span class="v">'+esc(f.v)+(f.note?'<small class="nt">'+f.note+'</small>':'')+'</span>'+((f.u||f.e)?'<span class="okc">'+ic('check')+'</span>':'')+'</div>'}
+/* 26.11 (D-248): на бланке нет даты — ставим дату загрузки с пометкой */
+A.rvNoDate=function(k){var a=k.split('-'),f=UI.rv.items[a[0]].f[a[1]];f.v=(+TODAY.slice(8))+' '+MG[+TODAY.slice(5,7)-1];f.note='Дата загрузки';f.chk=true;UI.rv.items[a[0]].hint=false;render()};
 A.rvYes=function(k){var a=k.split('-'),f=UI.rv.items[a[0]].f[a[1]];f.chk=true;UI.rv.items[a[0]].hint=false;render()};
 A.rvSkip=function(k){var a=k.split('-'),f=UI.rv.items[a[0]].f[a[1]];f.skip=true;UI.rv.items[a[0]].hint=false;render()};
 SCR.review=function(){var R=UI.rv,items=R.items,undec=items.filter(function(i){return !i.ok&&!i.off}).length,c=items.filter(function(i){return i.ok}).length,pages=DOCS[R.doc].pages.length;
- var h='<div class="scr"><div class="bar" style="justify-content:space-between"><span>Проверьте данные</span><button type="button" class="bk" data-a="rvLater">Позже</button></div><div class="scroll" data-sk="review"><button type="button" class="orig" data-a="viewDoc" data-x="'+R.doc+'"><span class="mp"><i></i><i></i><i></i><i></i></span><span class="t"><b>Ваш документ</b><small>'+pl(pages,'страница','страницы','страниц')+', сверьте с бумагой</small></span><span class="go">Открыть</span></button><div class="pad"><p class="sum">Документ проанализирован. Проверьте правильность распознанных данных.</p>';
+ var h='<div class="scr"><div class="bar" style="justify-content:space-between"><span>Проверьте данные</span><button type="button" class="bk" data-a="rvLater">Позже</button></div><div class="scroll" data-sk="review"><button type="button" class="orig" data-a="viewDoc" data-x="'+R.doc+'"><span class="mp"><i></i><i></i><i></i><i></i></span><span class="t"><b>Ваш документ</b><small>'+pl(pages,'страница','страницы','страниц')+', сверьте с бумагой</small></span><span class="go">Открыть</span></button><div class="pad"><p class="sum">Чтобы исправить строку, нажмите на неё.</p>';
  items.forEach(function(it,i){var head='<span class="ico '+it.color+'">'+ic(it.icon)+'</span>';
   if(it.off){h+='<div class="card off"><div class="ch" style="margin:0">'+head+'<span><b>'+it.type+'</b><small>Не будет внесено</small></span><button type="button" class="rv" style="margin-left:auto" data-a="rvRe" data-x="'+i+'">Вернуть</button></div></div>';return}
-  if(it.ok){h+='<div class="card"><div class="ch" style="margin:0">'+head+'<span><b>'+it.type+'</b><small>'+(it.id=='med'?'':'Внесу в: ')+it.dest+'</small></span><span class="okt">'+ic('check')+' Верно</span><button type="button" class="rv" data-a="rvRe" data-x="'+i+'">Изменить</button></div></div>';return}
-  h+='<div class="card"><div class="ch">'+head+'<span><b>'+it.type+'</b><small>'+(it.id=='med'?'':'Внесу в: ')+it.dest+'</small></span></div>';it.f.forEach(function(f,fi){h+=rvField(it,i,fi)});if(it.hint)h+='<p class="hintc">Сначала ответьте на выделенные поля</p>';h+='<div class="sg"><button type="button" data-a="rvOk" data-x="'+i+'">Верно</button><button type="button" data-a="rvOff" data-x="'+i+'">Не вносить</button></div></div>'});
+  if(it.ok){h+='<div class="card"><div class="ch" style="margin:0">'+head+'<span><b>'+it.type+'</b><small>'+(it.id=='med'?'Попадёт на: Главную':'Попадёт в: '+it.dest)+'</small></span><button type="button" class="rv rvc" data-a="rvRe" data-x="'+i+'">Изменить</button></div></div>';return}
+  h+='<div class="card"><div class="ch">'+head+'<span><b>'+it.type+'</b><small>'+(it.id=='med'?'Попадёт на: Главную':'Попадёт в: '+it.dest)+'</small></span></div>';it.f.forEach(function(f,fi){h+=rvField(it,i,fi)});if(it.hint)h+='<p class="hintc">Сначала заполните пустую строку</p>';h+='<div class="sg"><button type="button" data-a="rvOk" data-x="'+i+'"'+(unchecked(it)?' class="pale"':'')+'>Запись верна</button><button type="button" data-a="rvOff" data-x="'+i+'">Не вносить</button></div></div>'});
  h+='</div></div><div class="foot">'+(undec>0?'<p class="need">Осталось проверить записей: '+undec+'</p>':'<p class="need fine">'+(c?'Всё проверено':'Выберите, что внести')+'</p>')+'<button type="button" class="btn" data-a="rvSave"'+((undec>0||!c)?' disabled':'')+'>Сохранить выбранное'+(c?' ('+c+')':'')+'</button></div></div>';return h};
 A.rvEdit=function(k){UI.rv.edit=k;render()};
-A.rvDone=function(k){var a=k.split('-'),f=UI.rv.items[a[0]].f[a[1]],v=document.getElementById('rvinp').value.trim();if(v){f.v=v;f.chk=true;f.skip=false}else if(!f.e)f.chk=true;UI.rv.edit=null;render()};
+A.rvDone=function(k){if(!UI.rv||UI.rv.edit!=k)return;var a=k.split('-'),f=UI.rv.items[a[0]].f[a[1]],e=document.getElementById('rvinp'),v=e?e.value.trim():'';if(e&&e.type=='date'&&v)v=(+v.slice(8))+' '+MG[+v.slice(5,7)-1];if(v){if(v!=f.v)f.note='';f.v=v;f.chk=true;f.skip=false;UI.rv.items[a[0]].hint=false}else if(!f.e)f.chk=true;UI.rv.edit=null;render()};
 A.rvOk=function(x){var it=UI.rv.items[+x];if(unchecked(it))it.hint=true;else{it.ok=true;it.off=false;it.hint=false}render()};
 A.rvOff=function(x){var it=UI.rv.items[+x];it.off=true;it.ok=false;it.hint=false;render()};
 A.rvRe=function(x){var it=UI.rv.items[+x];it.ok=false;it.off=false;render()};
@@ -3244,18 +3590,19 @@ A.rvLater=function(){var R=UI.rv;if(!R.pid){var id=uid();D.pending.push({id:id,d
 function fv(it,k){var f=it.f.filter(function(x){return x.k==k})[0];return f?f.v:''}
 A.rvSave=function(){var R=UI.rv,saved=R.items.filter(function(i){return i.ok});if(!saved.length)return;
  saved.forEach(function(it){
-  if(it.id=='med'){var c=num(fv(it,'Курс')),ts=(fv(it,'Время приёма').match(/\d{1,2}:\d{2}/g)||[]).map(function(t){return t.length<5?'0'+t:t});D.newMeds.push({id:uid(),name:fv(it,'Название'),dose:fv(it,'Дозировка'),how:fv(it,'Как принимать'),by:fv(it,'Кто назначил'),times:ts,days:c||'',doc:R.doc})}
-  if(it.id=='lab'){var d=parseRuDate(fv(it,'Дата')),id=uid();D.rec.push({id:id,k:'lab',d:d,n:fv(it,'Название'),clinic:fv(it,'Клиника'),f:DOCS[R.doc].pages.length,note:'',doc:R.doc});
+  if(it.id=='med'){var c=num(fv(it,'Курс')),ts=(fv(it,'Время приёма').match(/\d{1,2}:\d{2}/g)||[]).map(function(t){return t.length<5?'0'+t:t});it._go=uid();D.newMeds.push({id:it._go,name:fv(it,'Название'),dose:fv(it,'Дозировка'),how:fv(it,'Как принимать'),by:fv(it,'Кто назначил'),times:ts,days:c||'',doc:R.doc})}
+  if(it.id=='lab'){var d=parseRuDate(fv(it,'Дата')),id=uid();it._go=id;D.rec.push({id:id,k:'lab',d:d,n:fv(it,'Название'),clinic:fv(it,'Клиника'),f:DOCS[R.doc].pages.length,note:'',doc:R.doc});
    [['Гемоглобин','hgb'],['Эритроциты','rbc'],['Тромбоциты','plt']].forEach(function(p){var v=num(fv(it,p[0]));if(v==null)return;var a=D.ind.filter(function(x){return x.id==p[1]})[0];if(!a){a={id:p[1],n:ALLIND[p[1]].n,u:ALLIND[p[1]].u,v:[]};D.ind.unshift(a)}a.v.push([d,v,{r:id}]);a.v.sort(function(x,y){return x[0].localeCompare(y[0])})})}
-  if(it.id=='rec'){var w=fv(it,'Врач'),sp=(fv(it,'Специалист')||'').trim();sp=sp?sp.charAt(0).toUpperCase()+sp.slice(1):'';D.rec.push({id:uid(),k:'doc',d:parseRuDate(fv(it,'Дата')),n:sp||'Приём врача',spec:sp,doctor:w,clinic:fv(it,'Клиника'),f:DOCS[R.doc].pages.length,note:fv(it,'Заключение'),doc:R.doc})}
+  if(it.id=='rec'){var w=fv(it,'Врач'),sp=(fv(it,'Специалист')||'').trim();sp=sp?sp.charAt(0).toUpperCase()+sp.slice(1):'';it._go=uid();D.rec.push({id:it._go,k:'doc',d:parseRuDate(fv(it,'Дата')),n:sp||'Приём врача',spec:sp,doctor:w,clinic:fv(it,'Клиника'),f:DOCS[R.doc].pages.length,note:fv(it,'Заключение'),doc:R.doc})}
  });
  if(R.pid){D.pending=D.pending.filter(function(p){return p.id!=R.pid})}
  App.stack=[];App.tab='home';D.docDone=true;sheet('saved',{items:saved,cls:'saved'})};
-SCR.saved=function(s){var r='';s.items.forEach(function(it){var sub=it.id=='med'?'Выберите время приёма на Главной':it.id=='lab'?'Показатели добавлены в «Сравнение показателей»':'Запись во вкладке «Заключения»';r+='<div class="rowd"><span class="ico '+it.color+'">'+ic(it.icon)+'</span><span><b style="font-weight:500">'+it.type+'</b>, '+(it.id=='med'?'на Главной':it.dest)+'<small>'+sub+'</small></span></div>'});return '<div class="scr"><div class="done"><div class="ok">'+ic('check')+'</div><h2>Данные сохранены</h2>'+r+'<button type="button" class="btn" style="margin-top:18px" data-a="savedDone">Готово</button></div></div>'};
+SCR.saved=function(s){var r='';s.items.forEach(function(it){var t=it.id=='med'?['Лекарство','Начните приём на Главной']:it.id=='lab'?['Анализ','Чекап: Результаты и Сравнение']:['Приём врача','Чекап: Заключения'];r+='<button type="button" class="rowd rowb" data-a="savedGo" data-x="'+it.id+'|'+(it._go||'')+'"><span class="ico '+it.color+'">'+ic(it.icon)+'</span><span class="rtx"><b>'+t[0]+'</b><small>'+t[1]+'</small></span><span class="gochev">'+ic('right')+'</span></button>'});return '<div class="scr"><div class="done"><div class="ok">'+ic('check')+'</div><h2>Данные сохранены</h2>'+r+'<button type="button" class="btn" style="margin-top:18px" data-a="savedDone">Готово</button></div></div>'};
+A.savedGo=function(x){var k=x.split('|');App.stack=[];App.sheet=null;if(!k[1])return render();if(k[0]=='med'){App.tab='home';A.medOpen(k[1])}else A.recOpen(k[1])};
 A.savedDone=function(){App.stack=[];App.sheet=null;if(D.cpDocPend&&cpUnset()){D.cpDocPend=false;D.cpDoc=true;cpStart();push('cp_where',{doc:1});return}D.cpDocPend=false;render()};
 SHT.saved=function(s){var h=SCR.saved(s).replace('<div class="scr"><div class="done">','<div class="done">').replace(/<\/div><\/div>$/,'</div>');return '<button type="button" class="grab" data-a="savedDone" aria-label="Закрыть"><i></i></button>'+h};
 /* просмотр оригинала */
-A.viewDoc=function(d){UI.zs=DOCS[d].pages.map(function(){return {z:1,px:0,py:0}});var rs=App.sheet&&/^(medCard|evCard|rec)$/.test(App.sheet.n)?App.sheet:null;App.sheet=null;push('viewer',{doc:d,reSheet:rs})};
+A.viewDoc=function(d){UI.zs=DOCS[d].pages.map(function(){return {z:1,px:0,py:0}});var rs=App.sheet&&(/^(medCard|evCard|rec|fm)$/.test(App.sheet.n)||App.sheet.fd)?App.sheet:null;App.sheet=null;push('viewer',{doc:d,reSheet:rs})};
 SCR.viewer=function(s){var pg=DOCS[s.doc].pages,h='<div class="viewer"><button type="button" class="bk" data-a="pop" style="align-self:flex-start;font-size:15px;color:var(--ac)">'+ic('left')+'Назад</button><div class="hint" style="margin:6px 0 10px">Страниц: '+pg.length+' (пример)</div><div class="vlist" data-sk="viewer">';
  pg.forEach(function(c,i){var z=UI.zs[i];h+='<div class="vframe" data-pg="'+i+'"><div class="vpaper" style="transform:translate('+z.px+'px,'+z.py+'px) scale('+z.z+')">'+c+'</div><div class="vzb"><button type="button" data-a="zoom" data-x="'+i+'|out" aria-label="Уменьшить страницу '+(i+1)+'">'+ic('zout')+'</button><button type="button" data-a="zoom" data-x="'+i+'|in" aria-label="Увеличить страницу '+(i+1)+'">'+ic('zin')+'</button></div></div>'});return h+'</div></div>'};
 function applyZ(i){var f=phone.querySelector('.vframe[data-pg="'+i+'"]'),z=UI.zs[i];if(!f)return;z.z=Math.max(1,Math.min(4,z.z));var mx=(z.z-1)*f.clientWidth/2,my=(z.z-1)*f.clientHeight/2;z.px=Math.max(-mx,Math.min(mx,z.px));z.py=Math.max(-my,Math.min(my,z.py));if(z.z==1){z.px=0;z.py=0}f.querySelector('.vpaper').style.transform='translate('+z.px+'px,'+z.py+'px) scale('+z.z+')'}
@@ -3283,7 +3630,7 @@ function chkHint(filter){if(LOOK!='d'||D.tips===false)return '';return '<div cla
 /* подсказка стоит внизу свободного места; если места нет — прячется и ничего не сдвигает */
 function chkHintFit(){var e=phone.querySelector('.chkhint');if(!e)return;e.style.display='';e.style.marginTop='';var t=e.closest('.tab');if(!t)return;if(t.scrollHeight>t.clientHeight+1){e.style.display='none';return}var cs=getComputedStyle(e),inner=t.getBoundingClientRect().bottom-parseFloat(getComputedStyle(t).paddingBottom),free=inner-e.getBoundingClientRect().bottom-parseFloat(cs.marginBottom);if(free>0)e.style.marginTop=(parseFloat(cs.marginTop)+free)+'px'}
 function perOk(p,d){if(p=='all')return true;if(p.charAt(0)=='t')return triOf(d)==+p.slice(1);return diffD(TODAY,d)<=+p}
-function rlist(filter){var c=UI.chk,h='',pk=filter?'per':'perC';
+function rlist(filter){var c=UI.chk,h='',pk=filter?'per':'perC';/* 30.11 (D-301): записей этого вида нет совсем — без фильтров */if(!D.rec.some(function(r){return filter?r.k!='doc':r.k=='doc'}))return '<p class="empty chk0">'+(filter?'Здесь будут ваши анализы и УЗИ':'Здесь будут заключения врачей')+'</p>'+chkHint(filter);
  h+=(c.dd?'<div class="ddsh" data-a="ddClose"></div>':'')+'<div class="ddrow">'+(filter?ddBtn('f',RFLT,c.flt):ddBtn('d',docOpts(),c.docF))+ddBtn(filter?'p':'pc',PER,c[pk])+'</div>';
  var items=D.rec.filter(function(r){if(filter?r.k=='doc':r.k!='doc')return false;if(filter&&c.flt!='all'&&(c.flt=='diag'?r.k=='lab':r.k!=c.flt))return false;if(!filter&&c.docF!='all'&&specOf(r)!=c.docF)return false;if(!perOk(c[pk],r.d))return false;return true}).sort(function(a,b){return b.d.localeCompare(a.d)});
  if(!items.length)return h+'<p class="empty">По этим фильтрам пока нет записей<br><button type="button" class="chip" data-a="ddReset" style="margin-top:10px">Сбросить фильтры</button></p>'+chkHint(filter);
@@ -3291,16 +3638,25 @@ function rlist(filter){var c=UI.chk,h='',pk=filter?'per':'perC';
 A.ddOpen=function(x){UI.chk.dd=UI.chk.dd==x?null:x;render()};A.ddClose=function(){UI.chk.dd=null;render()};
 A.ddPick=function(x){var a=x.split('|'),c=UI.chk;c[{f:'flt',p:'per',pc:'perC',d:'docF'}[a[0]]]=a[1];c.dd=null;render()};
 A.ddReset=function(){var c=UI.chk;if(c.tab=='res'){c.flt='all';c.per='all'}else{c.docF='all';c.perC='all'}render()};
+/* 30.11 (D-299): график показателя Чекапа — точки по датам, шкала слева, цифры у точек (до 5), маленькая разница не растягивается на всю высоту */
+function chartD(pts,o){var W=290,H=140,L=30,R=18,T=16,B=22,n=pts.length,all=pts.map(function(p){return p.y}),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),base=Math.max(mx-mn,Math.abs(mx)*.15)||1,mid=(mx+mn)/2;mn=mid-base*.65;mx=mid+base*.65;
+ var t0=pts[0].t,t1=pts[n-1].t;function X(t){return n==1||t1==t0?(L+W-R)/2:L+(W-L-R)*(t-t0)/(t1-t0)}function Y(v){return T+(H-T-B)*(1-(v-mn)/(mx-mn))}
+ var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.title||'График')+'">';
+ [0,1,2].forEach(function(k){var v=mn+(mx-mn)*k/2,y=Y(v);s+='<line class="gl" x1="'+L+'" x2="'+(W-R+8)+'" y1="'+y+'" y2="'+y+'"/><text x="2" y="'+(y+3)+'">'+(Math.abs(v)<20?fm(Math.round(v*10)/10):Math.round(v))+'</text>'});
+ s+='<polyline fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round" points="'+pts.map(function(p){return X(p.t)+','+Y(p.y)}).join(' ')+'"/>';
+ pts.forEach(function(p,i){var x=X(p.t);s+='<circle fill="var(--ac)" cx="'+x+'" cy="'+Y(p.y)+'" r="'+(i==n-1?4:2.5)+'"/>';if(n<=5&&(i==n-1||X(pts[n-1].t)-x>34))s+='<text class="v" x="'+x+'" y="'+(Y(p.y)-8)+'" text-anchor="'+(i==0?'start':i==n-1?'end':'middle')+'">'+fm(p.y)+'</text>'});
+ var lx=-99;pts.forEach(function(p,i){var x=X(p.t);if(i<n-1&&(X(pts[n-1].t)-x<38||x-lx<38))return;s+='<text x="'+x+'" y="'+(H-6)+'" text-anchor="'+(i==0?'start':i==n-1?'end':'middle')+'">'+esc(p.x)+'</text>';lx=x});
+ return s+'</svg>'}
 function arrow(p,l){return l>p?'↑':l<p?'↓':'→'}
 function srcLine(s){if(s&&s.r&&recBy(s.r))return '<div class="src"><button type="button" class="lnk" data-a="recOpen" data-x="'+s.r+'">'+ic('paperclip')+' Открыть анализ</button></div>';if(s&&s.m!==undefined)return '<div class="src">'+ic('edit')+' Введено вручную'+(s.m?' · '+esc(s.m):'')+'</div>';return '<div class="src">Файл удалён</div>'}
 function vcmp(){var c=UI.chk,h='<p class="banner">Значения из загруженных анализов ИИ-агент вносит после вашей проверки. Вручную можно добавить любое значение. Нажмите на показатель, чтобы увидеть график и историю.</p><button type="button" class="ghost" data-a="addVal" style="margin:0 0 8px">'+ic('plus')+' Добавить значение</button>';
  D.ind.forEach(function(a){var n=a.v.length,l=a.v[n-1],o=c.open==a.id,si=l[2]&&l[2].r?'paperclip':(l[2]&&l[2].m!==undefined?'edit':'');
   h+='<div class="plate'+(o?' open':'')+'"><button type="button" class="ph" data-a="indT" data-x="'+a.id+'" aria-expanded="'+o+'"><span class="pn">'+a.n+'</span><span class="pv">'+fm(l[1])+' <span style="color:var(--t2)">'+(n>1?arrow(a.v[n-2][1],l[1]):'')+'</span> <span class="pu">'+a.u+'</span></span><span class="pd">'+(si?ic(si):'')+'<span class="pdt">'+dmy(l[0]).slice(0,5)+'</span></span><span class="chv">'+ic('down')+'</span></button>';
-  if(o){h+='<div class="px">'+chart([a.v.map(function(x){return {x:dmy(x[0]).slice(0,5),y:x[1]}})],{title:a.n})+'<p class="grp" style="margin-top:4px">История</p>';a.v.slice().reverse().forEach(function(x,i,arr){var p=arr[i+1];h+='<div class="hv"><div class="hvt"><span>'+dmy(x[0])+'</span><span>'+fm(x[1])+' '+a.u+' <span style="color:var(--t2)">'+(p?arrow(p[1],x[1]):'')+'</span></span></div>'+srcLine(x[2])+(x[2]&&x[2].orig?'<div class="src">Пересчитано из '+esc(x[2].orig)+'</div>':'')+'</div>'});h+='</div>'}
+  if(o){h+='<div class="px">'+chart([a.v.map(function(x){return {x:dmy(x[0]).slice(0,5),y:x[1],t:toD(x[0]).getTime()/864e5}})],{title:a.n,byDate:1})+'<p class="grp" style="margin-top:4px">История</p>';a.v.slice().reverse().forEach(function(x,i,arr){var p=arr[i+1];h+='<div class="hv"><div class="hvt"><span>'+dmy(x[0])+'</span><span>'+fm(x[1])+' '+a.u+' <span style="color:var(--t2)">'+(p?arrow(p[1],x[1]):'')+'</span></span></div>'+srcLine(x[2])+(x[2]&&x[2].orig?'<div class="src">Пересчитано из '+esc(x[2].orig)+'</div>':'')+'</div>'});h+='</div>'}
   h+='</div>'});return h}
 function vrec(r){var o=RT[r.k],h='<div class="top" style="justify-content:flex-start"><button type="button" class="bk" data-a="recBack">'+ic('left')+'Чекап</button></div><div class="ch" style="margin:2px 0 8px"><span class="ico '+o[1]+'">'+ic(o[0])+'</span><span><b style="font-size:16px">'+esc(r.n)+'</b><small style="font-size:12px;color:var(--t2)">'+o[2]+' · '+dmy(r.d)+'</small></span></div>'+(!r.doctor&&!r.clinic&&!r.addr?'<div class="recnone">Врач и клиника не указаны</div>':'')+(r.doctor?tr('ФИО врача',esc(r.doctor)):'')+(r.clinic?tr('Название клиники',esc(r.clinic)):'')+(r.addr?tr('Адрес клиники',esc(r.addr)):'')+(r.concl?tr('Заключение',esc(r.concl)):'')+(r.note?tr('Заметка',esc(r.note)):'');/* пустые поля в просмотре не показываем (D-160) */
  h+='<p class="grp">Файлы</p><div class="ths">';for(var i=1;i<=r.f;i++)h+='<button type="button" class="th" data-a="viewDoc" data-x="'+(r.doc||'U')+'">'+ic('image')+'<small>Файл '+i+'</small></button>';if(!r.f)h+='<p class="hint">Файлов нет</p>';h+='</div>';
- var ls=linked(r.id);if(ls.length){h+='<p class="grp">Показатели из этого анализа</p>';ls.forEach(function(a){var v=a.v.filter(function(x){return x[2]&&x[2].r==r.id})[0];h+='<button type="button" class="rl" data-a="indGo" data-x="'+a.id+'"><span>'+a.n+'</span><span>'+fm(v[1])+' '+a.u+' '+ic('right')+'</span></button>'})}
+ var ls=linked(r.id);if(ls.length){h+='<p class="grp">Показатели из этого анализа</p>';ls.forEach(function(a){var v=a.v.filter(function(x){return x[2]&&x[2].r==r.id})[0];var vi=a.v.indexOf(v),pv=vi>0?a.v[vi-1]:null;/* 30.11 (D-298): прошлое значение второй строкой */h+='<button type="button" class="rl rlp" data-a="indGo" data-x="'+a.id+'"><span>'+a.n+'</span><span class="rlv"><span>'+fm(v[1])+' '+a.u+(pv?' <span class="rla">'+arrow(pv[1],v[1])+'</span>':'')+'</span><small>'+(pv?'было '+fm(pv[1])+' · '+dmy(pv[0]).slice(0,5):'первое значение')+'</small></span>'+ic('right')+'</button>'})}
  return h+'<div class="acts"><button type="button" class="dg" data-a="recDelAsk" data-x="'+r.id+'">'+ic('trash')+' Удалить</button><button type="button" data-a="recEdit" data-x="'+r.id+'">'+ic('edit')+' Изменить</button></div>'}
 /* полоска-иллюстрация на «Результатах» и «Заключениях» (D-153), заглушка до иллюстратора */
 var CHKART={"res": "<svg class=\"art\" viewBox=\"0 0 340 92\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><defs><linearGradient id=\"csr\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f1f7ea\"/><stop offset=\"1\" stop-color=\"#e6f1dc\"/></linearGradient></defs><rect width=\"340\" height=\"92\" fill=\"url(#csr)\"/><path d=\"M0 80 C60 74 120 82 180 78 S290 72 340 78 V92 H0z\" fill=\"#d7e8c8\"/><path d=\"M22 48.8 Q23.024 50.976 25.2 52 Q23.024 53.024 22 55.2 Q20.976 53.024 18.8 52 Q20.976 50.976 22 48.8z\" fill=\"#f6cf6a\" opacity=\"0.9\"/><path d=\"M310 51.4 Q310.832 53.168 312.6 54 Q310.832 54.832 310 56.6 Q309.168 54.832 307.4 54 Q309.168 53.168 310 51.4z\" fill=\"#b9d29a\" opacity=\"1\"/><path d=\"M186 11.8 Q186.704 13.296 188.2 14 Q186.704 14.704 186 16.2 Q185.296 14.704 183.8 14 Q185.296 13.296 186 11.8z\" fill=\"#f6cf6a\" opacity=\"0.8\"/><path d=\"M98 60 Q98.64 61.36 100 62 Q98.64 62.64 98 64 Q97.36 62.64 96 62 Q97.36 61.36 98 60z\" fill=\"#c9d9a8\" opacity=\"1\"/><path transform=\"translate(266 60) scale(0.7)\" d=\"M0 3 c-2.6 -2.1 -5 -3.9 -5 -5.9 a2.5 2.5 0 0 1 5 -.7 a2.5 2.5 0 0 1 5 .7 c0 2 -2.4 3.8 -5 5.9z\" fill=\"#f2b3ab\"/><circle cx=\"60\" cy=\"12\" r=\"1.2\" fill=\"#c9d9a8\"/><circle cx=\"140\" cy=\"10\" r=\"1.2\" fill=\"#c9d9a8\"/><circle cx=\"250\" cy=\"12\" r=\"1.2\" fill=\"#c9d9a8\"/><path d=\"M0 24 Q170 46 340 24\" fill=\"none\" stroke=\"#b39a7c\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><ellipse cx=\"8\" cy=\"22\" rx=\"5\" ry=\"2.4\" transform=\"rotate(-20 8 22)\" fill=\"#b9d29a\" opacity=\"0.9\"/><ellipse cx=\"332\" cy=\"22\" rx=\"5\" ry=\"2.4\" transform=\"rotate(25 332 22)\" fill=\"#b9d29a\" opacity=\"0.9\"/><g transform=\"rotate(-4 40 28.6)\"><rect x=\"30.5\" y=\"29.6\" width=\"19\" height=\"25\" rx=\"2.2\" fill=\"#fffdf8\" stroke=\"#e3e8da\" stroke-width=\".8\"/><path d=\"M34.5 36.6 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M34.5 41.2 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M34.5 45.8 h7\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><ellipse cx=\"43.5\" cy=\"48.6\" rx=\"3.2\" ry=\"1.7\" transform=\"rotate(-30 43.5 48.6)\" fill=\"#b9d29a\"/><rect x=\"38.2\" y=\"25.6\" width=\"3.6\" height=\"7\" rx=\"1.2\" fill=\"#e8c98f\"/></g><g transform=\"rotate(3 78 31.8)\"><rect x=\"68.5\" y=\"32.8\" width=\"19\" height=\"25\" rx=\"2.2\" fill=\"#fffdf8\" stroke=\"#e3e8da\" stroke-width=\".8\"/><path d=\"M72.5 39.8 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M72.5 44.4 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M72.5 49.0 h7\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><rect x=\"76.2\" y=\"28.8\" width=\"3.6\" height=\"7\" rx=\"1.2\" fill=\"#e8c98f\"/></g><g transform=\"rotate(-3 250 32.6)\"><rect x=\"240.5\" y=\"33.6\" width=\"19\" height=\"25\" rx=\"2.2\" fill=\"#fffdf8\" stroke=\"#e3e8da\" stroke-width=\".8\"/><path d=\"M244.5 40.6 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M244.5 45.2 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M244.5 49.8 h7\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M254.0 53.6 c-1.6 -1.3 -3 -2.4 -3 -3.6 a1.5 1.5 0 0 1 3 -.4 a1.5 1.5 0 0 1 3 .4 c0 1.2 -1.4 2.3 -3 3.6z\" fill=\"#f2b3ab\"/><rect x=\"248.2\" y=\"29.6\" width=\"3.6\" height=\"7\" rx=\"1.2\" fill=\"#e8c98f\"/></g><g transform=\"rotate(4 290 29.5)\"><rect x=\"280.5\" y=\"30.5\" width=\"19\" height=\"25\" rx=\"2.2\" fill=\"#fffdf8\" stroke=\"#e3e8da\" stroke-width=\".8\"/><path d=\"M284.5 37.5 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M284.5 42.1 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M284.5 46.7 h7\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><rect x=\"288.2\" y=\"26.5\" width=\"3.6\" height=\"7\" rx=\"1.2\" fill=\"#e8c98f\"/></g><g transform=\"rotate(-2 326 25.7)\"><rect x=\"316.5\" y=\"26.7\" width=\"19\" height=\"25\" rx=\"2.2\" fill=\"#fffdf8\" stroke=\"#e3e8da\" stroke-width=\".8\"/><path d=\"M320.5 33.7 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M320.5 38.300000000000004 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M320.5 42.900000000000006 h7\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M329.5 43.1 Q330.332 44.868 332.1 45.7 Q330.332 46.532000000000004 329.5 48.300000000000004 Q328.668 46.532000000000004 326.9 45.7 Q328.668 44.868 329.5 43.1z\" fill=\"#f6cf6a\" opacity=\"1\"/><rect x=\"324.2\" y=\"22.7\" width=\"3.6\" height=\"7\" rx=\"1.2\" fill=\"#e8c98f\"/></g><g transform=\"rotate(6 228 33.7)\"><rect x=\"218.5\" y=\"34.7\" width=\"19\" height=\"25\" rx=\"2.2\" fill=\"#fffdf8\" stroke=\"#e3e8da\" stroke-width=\".8\"/><path d=\"M222.5 41.7 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M222.5 46.300000000000004 h11\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M222.5 50.900000000000006 h7\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M231.5 51.1 Q232.332 52.868 234.1 53.7 Q232.332 54.532000000000004 231.5 56.300000000000004 Q230.668 54.532000000000004 228.9 53.7 Q230.668 52.868 231.5 51.1z\" fill=\"#f6cf6a\" opacity=\"1\"/><rect x=\"226.2\" y=\"30.700000000000003\" width=\"3.6\" height=\"7\" rx=\"1.2\" fill=\"#e8c98f\"/></g><g transform=\"translate(205 35.0) scale(1.05 1.05)\"><path d=\"M-4 -2.5 l-1.5 2.5 M4 -2.5 l1.5 2.5\" stroke=\"#f0a35e\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><ellipse cx=\"0\" cy=\"-14\" rx=\"12.5\" ry=\"12\" fill=\"#fde58e\"/><path d=\"M-1 -25.5 q1 -4 3.5 -3.5 q-2 1 -1 3.2z\" fill=\"#f8d36a\"/><ellipse cx=\"-9\" cy=\"-11\" rx=\"2.6\" ry=\"4.5\" transform=\"rotate(20 -9 -11)\" fill=\"#f8d36a\"/><path d=\"M9 -14 L15 -21\" stroke=\"#f8d36a\" stroke-width=\"5.2\" stroke-linecap=\"round\"/><circle cx=\"-2.5\" cy=\"-17\" r=\"1.4\" fill=\"#3b3a36\"/><circle cx=\"4.5\" cy=\"-17\" r=\"1.4\" fill=\"#3b3a36\"/><path d=\"M-0.7 -14 l1.7 2 l1.7 -2z\" fill=\"#f0a35e\"/><circle cx=\"-6\" cy=\"-13\" r=\"1.8\" fill=\"#f2a9a0\" opacity=\".6\"/><circle cx=\"6\" cy=\"-13\" r=\"1.8\" fill=\"#f2a9a0\" opacity=\".6\"/></g><ellipse cx=\"18\" cy=\"82\" rx=\"5\" ry=\"2.4\" transform=\"rotate(-35 18 82)\" fill=\"#b9d29a\" opacity=\"0.9\"/><ellipse cx=\"26\" cy=\"84\" rx=\"5\" ry=\"2.4\" transform=\"rotate(30 26 84)\" fill=\"#b9d29a\" opacity=\"0.9\"/><path d=\"M56 78 v6\" stroke=\"#a9c98a\" stroke-width=\"1\" stroke-linecap=\"round\"/><circle cx=\"58.2\" cy=\"76.0\" r=\"1.6\" fill=\"#f6c3bb\"/><circle cx=\"56.679837387624886\" cy=\"78.09232433584934\" r=\"1.6\" fill=\"#f6c3bb\"/><circle cx=\"54.22016261237511\" cy=\"77.29312755504344\" r=\"1.6\" fill=\"#f6c3bb\"/><circle cx=\"54.22016261237511\" cy=\"74.70687244495656\" r=\"1.6\" fill=\"#f6c3bb\"/><circle cx=\"56.679837387624886\" cy=\"73.90767566415066\" r=\"1.6\" fill=\"#f6c3bb\"/><circle cx=\"56\" cy=\"76\" r=\"1.2\" fill=\"#f6cf6a\"/><ellipse cx=\"190\" cy=\"83\" rx=\"5\" ry=\"2.4\" transform=\"rotate(25 190 83)\" fill=\"#b9d29a\" opacity=\"0.9\"/><path d=\"M300 77 v6\" stroke=\"#a9c98a\" stroke-width=\"1\" stroke-linecap=\"round\"/><circle cx=\"302.2\" cy=\"75.0\" r=\"1.6\" fill=\"#cfe0f0\"/><circle cx=\"300.6798373876249\" cy=\"77.09232433584934\" r=\"1.6\" fill=\"#cfe0f0\"/><circle cx=\"298.22016261237513\" cy=\"76.29312755504344\" r=\"1.6\" fill=\"#cfe0f0\"/><circle cx=\"298.22016261237513\" cy=\"73.70687244495656\" r=\"1.6\" fill=\"#cfe0f0\"/><circle cx=\"300.6798373876249\" cy=\"72.90767566415066\" r=\"1.6\" fill=\"#cfe0f0\"/><circle cx=\"300\" cy=\"75\" r=\"1.2\" fill=\"#f6cf6a\"/><ellipse cx=\"312\" cy=\"84\" rx=\"5\" ry=\"2.4\" transform=\"rotate(-30 312 84)\" fill=\"#b9d29a\" opacity=\"0.9\"/><ellipse cx=\"240\" cy=\"84\" rx=\"5\" ry=\"2.4\" transform=\"rotate(30 240 84)\" fill=\"#c7dcaf\" opacity=\"0.9\"/><g><path d=\"M158 72 h26 l-3 11 h-20z\" fill=\"#e2c49a\"/><path d=\"M158 72 h26\" stroke=\"#c9a77a\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><path d=\"M162 76.5 h18 M163 80 h16\" stroke=\"#cfae84\" stroke-width=\".8\"/><rect x=\"161\" y=\"64\" width=\"12\" height=\"10\" rx=\"1.5\" transform=\"rotate(-10 167 69)\" fill=\"#fffdf8\" stroke=\"#e3e8da\" stroke-width=\".7\"/><rect x=\"169\" y=\"63\" width=\"12\" height=\"11\" rx=\"1.5\" transform=\"rotate(8 175 68)\" fill=\"#fffdf8\" stroke=\"#e3e8da\" stroke-width=\".7\"/></g><g transform=\"rotate(8 147 42)\"><rect x=\"138.0\" y=\"43\" width=\"18\" height=\"23\" rx=\"2.2\" fill=\"#fffdf8\" stroke=\"#e3e8da\" stroke-width=\".8\"/><path d=\"M142.0 50.0 h10\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M142.0 54.6 h10\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M142.0 59.2 h6\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M150.5 61 c-1.6 -1.3 -3 -2.4 -3 -3.6 a1.5 1.5 0 0 1 3 -.4 a1.5 1.5 0 0 1 3 .4 c0 1.2 -1.4 2.3 -3 3.6z\" fill=\"#f2b3ab\"/></g><g transform=\"translate(122 84) scale(1.25)\"><ellipse cx=\"-10\" cy=\"-1.5\" rx=\"4\" ry=\"2\" fill=\"#86b876\"/><ellipse cx=\"10\" cy=\"-1.5\" rx=\"4\" ry=\"2\" fill=\"#86b876\"/><path d=\"M10 -14 L19 -28\" stroke=\"#8fbf7e\" stroke-width=\"3.6\" stroke-linecap=\"round\"/><ellipse cx=\"0\" cy=\"-10\" rx=\"14\" ry=\"10\" fill=\"#9cc98a\"/><ellipse cx=\"0\" cy=\"-7\" rx=\"8\" ry=\"5.5\" fill=\"#cfe5bf\"/><circle cx=\"-6.5\" cy=\"-19.5\" r=\"5\" fill=\"#9cc98a\"/><circle cx=\"6.5\" cy=\"-19.5\" r=\"5\" fill=\"#9cc98a\"/><circle cx=\"-5.5\" cy=\"-20.1\" r=\"1.4\" fill=\"#3b3a36\"/><circle cx=\"7.5\" cy=\"-20.1\" r=\"1.4\" fill=\"#3b3a36\"/><path d=\"M-3 -14 q3 2.2 6 0\" fill=\"none\" stroke=\"#3b3a36\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-15\" r=\"1.8\" fill=\"#f2a9a0\" opacity=\".55\"/><circle cx=\"8\" cy=\"-15\" r=\"1.8\" fill=\"#f2a9a0\" opacity=\".55\"/></g></svg>", "con": "<svg class=\"art\" viewBox=\"0 0 340 92\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><defs><linearGradient id=\"csc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f1f7ea\"/><stop offset=\"1\" stop-color=\"#e6f1dc\"/></linearGradient></defs><rect width=\"340\" height=\"92\" fill=\"url(#csc)\"/><path d=\"M0 80 C60 74 120 82 180 78 S290 72 340 78 V92 H0z\" fill=\"#d7e8c8\"/><path d=\"M0 14 Q170 30 340 14\" fill=\"none\" stroke=\"#b39a7c\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><ellipse cx=\"18\" cy=\"19.604429065743943\" rx=\"4.4\" ry=\"2.1\" transform=\"rotate(110 18 19.604429065743943)\" fill=\"#cfe2b4\" opacity=\"0.9\"/><path transform=\"translate(44 23.605259515570935) scale(0.55)\" d=\"M0 3 c-2.6 -2.1 -5 -3.9 -5 -5.9 a2.5 2.5 0 0 1 5 -.7 a2.5 2.5 0 0 1 5 .7 c0 2 -2.4 3.8 -5 5.9z\" fill=\"#f6c3bb\"/><ellipse cx=\"70\" cy=\"23.231833910034602\" rx=\"4.4\" ry=\"2.1\" transform=\"rotate(110 70 23.231833910034602)\" fill=\"#cfe2b4\" opacity=\"0.9\"/><ellipse cx=\"96\" cy=\"24.484152249134947\" rx=\"4.4\" ry=\"2.1\" transform=\"rotate(70 96 24.484152249134947)\" fill=\"#b9d29a\" opacity=\"0.9\"/><path transform=\"translate(122 27.362214532871974) scale(0.55)\" d=\"M0 3 c-2.6 -2.1 -5 -3.9 -5 -5.9 a2.5 2.5 0 0 1 5 -.7 a2.5 2.5 0 0 1 5 .7 c0 2 -2.4 3.8 -5 5.9z\" fill=\"#f6c3bb\"/><ellipse cx=\"148\" cy=\"25.866020761245675\" rx=\"4.4\" ry=\"2.1\" transform=\"rotate(70 148 25.866020761245675)\" fill=\"#b9d29a\" opacity=\"0.9\"/><ellipse cx=\"174\" cy=\"25.995570934256055\" rx=\"4.4\" ry=\"2.1\" transform=\"rotate(110 174 25.995570934256055)\" fill=\"#cfe2b4\" opacity=\"0.9\"/><path transform=\"translate(200 27.750865051903112) scale(0.55)\" d=\"M0 3 c-2.6 -2.1 -5 -3.9 -5 -5.9 a2.5 2.5 0 0 1 5 -.7 a2.5 2.5 0 0 1 5 .7 c0 2 -2.4 3.8 -5 5.9z\" fill=\"#f6c3bb\"/><ellipse cx=\"226\" cy=\"25.13190311418685\" rx=\"4.4\" ry=\"2.1\" transform=\"rotate(110 226 25.13190311418685)\" fill=\"#cfe2b4\" opacity=\"0.9\"/><ellipse cx=\"252\" cy=\"24.138685121107265\" rx=\"4.4\" ry=\"2.1\" transform=\"rotate(70 252 24.138685121107265)\" fill=\"#b9d29a\" opacity=\"0.9\"/><path transform=\"translate(278 24.77121107266436) scale(0.55)\" d=\"M0 3 c-2.6 -2.1 -5 -3.9 -5 -5.9 a2.5 2.5 0 0 1 5 -.7 a2.5 2.5 0 0 1 5 .7 c0 2 -2.4 3.8 -5 5.9z\" fill=\"#f6c3bb\"/><ellipse cx=\"304\" cy=\"21.02948096885813\" rx=\"4.4\" ry=\"2.1\" transform=\"rotate(70 304 21.02948096885813)\" fill=\"#b9d29a\" opacity=\"0.9\"/><ellipse cx=\"330\" cy=\"18.91349480968858\" rx=\"4.4\" ry=\"2.1\" transform=\"rotate(110 330 18.91349480968858)\" fill=\"#cfe2b4\" opacity=\"0.9\"/><path d=\"M30 45 Q30.96 47.04 33 48 Q30.96 48.96 30 51 Q29.04 48.96 27 48 Q29.04 47.04 30 45z\" fill=\"#f6cf6a\" opacity=\"0.9\"/><path d=\"M312 43.4 Q312.832 45.168 314.6 46 Q312.832 46.832 312 48.6 Q311.168 46.832 309.4 46 Q311.168 45.168 312 43.4z\" fill=\"#b9d29a\" opacity=\"1\"/><path d=\"M250 38 Q250.64 39.36 252 40 Q250.64 40.64 250 42 Q249.36 40.64 248 40 Q249.36 39.36 250 38z\" fill=\"#f6cf6a\" opacity=\"0.8\"/><path d=\"M92 36 Q92.64 37.36 94 38 Q92.64 38.64 92 40 Q91.36 38.64 90 38 Q91.36 37.36 92 36z\" fill=\"#c9d9a8\" opacity=\"1\"/><ellipse cx=\"170\" cy=\"82\" rx=\"70\" ry=\"7\" fill=\"#cfe2b4\" opacity=\".9\"/><g><path d=\"M66 66 h14 v10 a4 4 0 0 1 -4 4 h-6 a4 4 0 0 1 -4 -4z\" fill=\"#f6d3bd\"/><path d=\"M80 69 h2 a2.6 2.6 0 0 1 0 5.2 h-2\" fill=\"none\" stroke=\"#f6d3bd\" stroke-width=\"1.8\"/><path d=\"M70 62 q-2 -3 0 -6 M75 62 q-2 -3 0 -6\" fill=\"none\" stroke=\"#d6dfcb\" stroke-width=\"1.3\" stroke-linecap=\"round\"/></g><g transform=\"rotate(-8 268 72)\"><rect x=\"254\" y=\"63\" width=\"28\" height=\"18\" rx=\"2.2\" fill=\"#fffdf8\" stroke=\"#e3e8da\" stroke-width=\".8\"/><path d=\"M254.5 64 l13.5 9 l13.5 -9\" fill=\"none\" stroke=\"#e3d9c6\" stroke-width=\"1\"/></g><path transform=\"translate(268 72) scale(0.6)\" d=\"M0 3 c-2.6 -2.1 -5 -3.9 -5 -5.9 a2.5 2.5 0 0 1 5 -.7 a2.5 2.5 0 0 1 5 .7 c0 2 -2.4 3.8 -5 5.9z\" fill=\"#f2a9a0\"/><path d=\"M42 76 v6\" stroke=\"#a9c98a\" stroke-width=\"1\" stroke-linecap=\"round\"/><circle cx=\"44.2\" cy=\"74.0\" r=\"1.6\" fill=\"#f6c3bb\"/><circle cx=\"42.679837387624886\" cy=\"76.09232433584934\" r=\"1.6\" fill=\"#f6c3bb\"/><circle cx=\"40.22016261237511\" cy=\"75.29312755504344\" r=\"1.6\" fill=\"#f6c3bb\"/><circle cx=\"40.22016261237511\" cy=\"72.70687244495656\" r=\"1.6\" fill=\"#f6c3bb\"/><circle cx=\"42.679837387624886\" cy=\"71.90767566415066\" r=\"1.6\" fill=\"#f6c3bb\"/><circle cx=\"42\" cy=\"74\" r=\"1.2\" fill=\"#f6cf6a\"/><ellipse cx=\"30\" cy=\"84\" rx=\"5\" ry=\"2.4\" transform=\"rotate(-30 30 84)\" fill=\"#b9d29a\" opacity=\"0.9\"/><ellipse cx=\"296\" cy=\"83\" rx=\"5\" ry=\"2.4\" transform=\"rotate(30 296 83)\" fill=\"#b9d29a\" opacity=\"0.9\"/><path d=\"M306 76 v6\" stroke=\"#a9c98a\" stroke-width=\"1\" stroke-linecap=\"round\"/><circle cx=\"308.2\" cy=\"74.0\" r=\"1.6\" fill=\"#cfe0f0\"/><circle cx=\"306.6798373876249\" cy=\"76.09232433584934\" r=\"1.6\" fill=\"#cfe0f0\"/><circle cx=\"304.22016261237513\" cy=\"75.29312755504344\" r=\"1.6\" fill=\"#cfe0f0\"/><circle cx=\"304.22016261237513\" cy=\"72.70687244495656\" r=\"1.6\" fill=\"#cfe0f0\"/><circle cx=\"306.6798373876249\" cy=\"71.90767566415066\" r=\"1.6\" fill=\"#cfe0f0\"/><circle cx=\"306\" cy=\"74\" r=\"1.2\" fill=\"#f6cf6a\"/><ellipse cx=\"220\" cy=\"85\" rx=\"5\" ry=\"2.4\" transform=\"rotate(20 220 85)\" fill=\"#c7dcaf\" opacity=\"0.9\"/><g transform=\"translate(142 84) scale(1.25)\"><ellipse cx=\"-10\" cy=\"-1.5\" rx=\"4\" ry=\"2\" fill=\"#86b876\"/><ellipse cx=\"10\" cy=\"-1.5\" rx=\"4\" ry=\"2\" fill=\"#86b876\"/><ellipse cx=\"0\" cy=\"-10\" rx=\"14\" ry=\"10\" fill=\"#9cc98a\"/><ellipse cx=\"0\" cy=\"-7\" rx=\"8\" ry=\"5.5\" fill=\"#cfe5bf\"/><circle cx=\"-6.5\" cy=\"-19.5\" r=\"5\" fill=\"#9cc98a\"/><circle cx=\"6.5\" cy=\"-19.5\" r=\"5\" fill=\"#9cc98a\"/><circle cx=\"-5.3\" cy=\"-18.3\" r=\"1.4\" fill=\"#3b3a36\"/><circle cx=\"7.7\" cy=\"-18.3\" r=\"1.4\" fill=\"#3b3a36\"/><path d=\"M-3 -14 q3 2.2 6 0\" fill=\"none\" stroke=\"#3b3a36\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><circle cx=\"-8\" cy=\"-15\" r=\"1.8\" fill=\"#f2a9a0\" opacity=\".55\"/><circle cx=\"8\" cy=\"-15\" r=\"1.8\" fill=\"#f2a9a0\" opacity=\".55\"/></g><g transform=\"translate(200 84) scale(1.2 1.2)\"><path d=\"M-4 -2.5 l-1.5 2.5 M4 -2.5 l1.5 2.5\" stroke=\"#f0a35e\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><ellipse cx=\"0\" cy=\"-14\" rx=\"12.5\" ry=\"12\" fill=\"#fde58e\"/><path d=\"M-1 -25.5 q1 -4 3.5 -3.5 q-2 1 -1 3.2z\" fill=\"#f8d36a\"/><ellipse cx=\"-9\" cy=\"-11\" rx=\"2.6\" ry=\"4.5\" transform=\"rotate(20 -9 -11)\" fill=\"#f8d36a\"/><ellipse cx=\"9\" cy=\"-11\" rx=\"2.6\" ry=\"4.5\" transform=\"rotate(-20 9 -11)\" fill=\"#f8d36a\"/><circle cx=\"-4.7\" cy=\"-15.6\" r=\"1.4\" fill=\"#3b3a36\"/><circle cx=\"2.3\" cy=\"-15.6\" r=\"1.4\" fill=\"#3b3a36\"/><path d=\"M-2.9 -12.6 l1.7 2 l1.7 -2z\" fill=\"#f0a35e\"/><circle cx=\"-6\" cy=\"-13\" r=\"1.8\" fill=\"#f2a9a0\" opacity=\".6\"/><circle cx=\"6\" cy=\"-13\" r=\"1.8\" fill=\"#f2a9a0\" opacity=\".6\"/></g><g transform=\"rotate(-2 171 74)\"><path d=\"M152 66 h38 v17 h-38z\" fill=\"#f3d9a6\"/><path d=\"M154 64.5 h16 v17 h-16z\" fill=\"#fffdf8\" stroke=\"#e8dcc0\" stroke-width=\".7\"/><path d=\"M172 64.5 h16 v17 h-16z\" fill=\"#fffdf8\" stroke=\"#e8dcc0\" stroke-width=\".7\"/><path d=\"M171 64.5 v17\" stroke=\"#e3cf9f\" stroke-width=\"1.2\"/><path d=\"M157 69 h10 M157 72.5 h10 M157 76 h7 M175 69 h10 M175 72.5 h10 M175 76 h6\" stroke=\"#d6dfcb\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><path transform=\"translate(184.5 77.5) scale(0.38)\" d=\"M0 3 c-2.6 -2.1 -5 -3.9 -5 -5.9 a2.5 2.5 0 0 1 5 -.7 a2.5 2.5 0 0 1 5 .7 c0 2 -2.4 3.8 -5 5.9z\" fill=\"#f2b3ab\"/></g><ellipse cx=\"154\" cy=\"76\" rx=\"3.4\" ry=\"2.8\" fill=\"#8fbf7e\"/><ellipse cx=\"189\" cy=\"75\" rx=\"2.8\" ry=\"4.2\" transform=\"rotate(-25 189 75)\" fill=\"#f8d36a\"/></svg>"};
@@ -3362,7 +3718,7 @@ A.nOpen=function(id){var n=D.notifs.filter(function(x){return String(x.id)==id})
 /* ===== Профиль (D-40, D-41) ===== */
 A.profile=function(){push('pf')};
 function li(a,x,i,t,val,sub){return '<button type="button" class="li" data-a="'+a+'" data-x="'+(x||'')+'">'+(i?ic(i):'')+'<span class="tx">'+t+(sub?'<small>'+sub+'</small>':'')+'</span>'+(val?'<span class="val">'+val+'</span>':'')+'<span style="color:var(--t3);font-size:16px">'+ic('right')+'</span></button>'}
-SCR.pf=function(){var t=term();return scr('<button type="button" class="phead" data-a="pfEdit"><span>'+av(60)+'</span><span><b>'+esc(D.name)+'</b><small>'+t.text+'</small><small style="color:var(--acl);margin-top:2px">Изменить имя и аватар</small></span></button><div class="pcard" data-a="pfTerm" role="button" tabindex="0" aria-label="Срок беременности, изменить"><div class="tp"><span>Срок беременности</span><span class="pced">Изменить</span></div><div class="big">'+t.short+'</div><div class="sub">Считаем '+(D.method=='lmp'?'по последней менструации':'по УЗИ')+', '+dmy(D.lmp)+(D.multi?', многоплодная':'')+'<br>Предполагаемая дата родов: '+dmy(dueDate())+'</div></div><div class="grp">Обо мне</div><div class="list">'+li('pfGo','hw','scale','Рост и вес до беременности')+li('pfGo','docs','user','Мои врачи и роддом')+'</div><div class="grp">Настройки</div><div class="list">'+li('pfGo','tz','clock','Часовой пояс',D.tz.match(/UTC.\d/)[0])+li('pfGo','rem','bell','Напоминания')+(LOOK=='d'?li('pfGo','pals','heart','Компаньоны',D.tips!==false?'':'Подсказки скрыты'):'')+li('pfGo','theme','sun','Тема',{sys:'Как в телефоне',light:'Светлая',dark:'Тёмная'}[D.theme])+li('pfGo','look','image','Прототип',LOOK=='d'?'Мой дизайн':'Простой стиль','Для сравнения')+'</div><div class="grp">Данные и справка</div><div class="list">'+li('pfGo','copy','cloud','Копия данных',cpVal())+li('pfGo','data','shield','Конфиденциальность')+li('pfGo','about','info','Справка и поддержка')+'</div>','Главная')};
+SCR.pf=function(){var t=term();return scr('<button type="button" class="phead" data-a="pfEdit"><span>'+av(60)+'</span><span><b>'+esc(D.name)+'</b><small>'+t.text+'</small><small style="color:var(--acl);margin-top:2px">Изменить имя и аватар</small></span></button><div class="pcard" data-a="pfTerm" role="button" tabindex="0" aria-label="Срок беременности, изменить"><div class="tp"><span>Срок беременности</span><span class="pced">Изменить</span></div><div class="big">'+t.short+'</div><div class="sub">Считаем '+(D.method=='lmp'?'по последней менструации':'по УЗИ')+', '+dmy(D.lmp)+(D.multi?', многоплодная':'')+'<br>Предполагаемая дата родов: '+dmy(dueDate())+'</div></div>'+(cpUnset()?'<div class="info trk pfcp" role="button" tabindex="0" data-a="pfGo" data-x="copy"><span style="font-size:22px">'+ic('cloud')+'</span><span class="tx"><b>Нет копии данных</b><small>Подключите Яндекс Диск</small></span><span class="pfgo">'+ic('right')+'</span></div>':'')+'<div class="grp">Обо мне</div><div class="list">'+li('pfGo','hw','scale','Рост и вес до беременности')+li('pfGo','docs','user','Мои врачи и роддом')+'</div><div class="grp">Настройки</div><div class="list">'+li('pfGo','tz','clock','Часовой пояс',D.tz.match(/UTC.\d/)[0])+li('pfGo','rem','bell','Напоминания')+(LOOK=='d'?li('pfGo','pals','heart','Компаньоны',D.tips!==false?'':'Подсказки скрыты'):'')+li('pfGo','theme','sun','Тема',{sys:'Как в телефоне',light:'Светлая',dark:'Тёмная'}[D.theme])+li('pfGo','look','image','Прототип',LOOK=='d'?'Мой дизайн':'Простой стиль','Для сравнения')+'</div><div class="grp">Данные и справка</div><div class="list">'+li('pfGo','copy','cloud','Копия данных',cpVal())+li('pfGo','data','shield','Конфиденциальность')+li('pfGo','about','info','Справка и поддержка')+'</div>','Главная')};
 A.pfGo=function(x){push('pf_'+x)};
 A.pfTerm=function(){UI.pf={lmp:D.lmp,method:D.method,err:''};sheet('pfTerm')};
 SHT.pfTerm=function(){var u=UI.pf;return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>Срок беременности</h3><p class="hint">Измените, если врач скорректировал срок.</p><button type="button" class="opt'+(u.method=='lmp'?' on':'')+'" data-a="pfM" data-x="lmp"><span class="rd"></span>По последней менструации</button><button type="button" class="opt'+(u.method=='us'?' on':'')+'" data-a="pfM" data-x="us" style="margin-bottom:10px"><span class="rd"></span>По УЗИ</button>'+fld('Первый день последней менструации','pf.lmp',{type:'date'})+err(u.err)+'<div class="row" style="border-bottom:0"><div class="tx">Многоплодная беременность<small style="display:block;font-size:11.5px;color:var(--t3)">Двойня и более</small></div><button type="button" class="sw'+(D.multi?' on':'')+'" data-a="pfMulti" aria-pressed="'+D.multi+'" aria-label="Многоплодная беременность"></button></div><button type="button" class="btn" data-a="pfTermS">Сохранить</button>'};
@@ -3379,9 +3735,9 @@ SCR.pf_docs=function(){return scr('<div class="h2">Мои врачи и родд
 A.toastA=function(x){toast(x)};
 SCR.pf_tz=function(){return scr('<div class="h2">Часовой пояс</div><p class="hint">По нему приходят напоминания в Telegram.</p>'+['Калининград (UTC+2)','Москва (UTC+3)','Самара (UTC+4)','Екатеринбург (UTC+5)','Омск (UTC+6)','Новосибирск (UTC+7)'].map(function(x){return '<button type="button" class="opt'+(D.tz==x?' on':'')+'" data-a="pfTz" data-x="'+x+'"><span class="rd"></span>'+x+'</button>'}).join(''),'Профиль')};
 A.pfTz=function(x){D.tz=x;render()};
-SCR.pf_rem=function(){function r(k,t,s){return '<div class="row"><div class="tx">'+t+'<small style="display:block;font-size:11.5px;color:var(--t3);margin-top:1px">'+s+'</small></div><button type="button" class="sw'+(D.rem[k]?' on':'')+'" data-a="pfSw" data-x="'+k+'" aria-pressed="'+D.rem[k]+'" aria-label="'+t+'"></button></div>'}return scr('<div class="h2">Напоминания</div><p class="hint">Настраиваются один раз для всех записей этого типа.</p>'+remRows('med','Лекарства','med')+remRows('visit','Приёмы и обследования','event')+remRows('other','Остальные события','event')+'<div class="grp">Упражнения и практики</div>'+r('ex','Напоминать каждый день','одно на все практики: Кегель, дыхание, йога')+(D.rem.ex?'<div class="list" style="margin-top:6px">'+li('exTimeOpen','','','Время',D.exT)+'</div>':'')+(D.trk.sg?'<div class="grp">Сахар крови</div>'+r('sg','Напоминать о замерах','по одному на каждый замер из схемы дневника')+(D.rem.sg?'<div class="list" style="margin-top:6px">'+sgList().map(function(id){return li('sgTimeOpen',id,'',SGN[id],D.sg.t[id])}).join('')+'</div>':''):'')+'<div class="grp">Ещё</div>'+r('morning','Утренняя сводка','что запланировано на день')+r('hide','Скрывать подробности','в Telegram придёт «У вас событие» вместо названия'),(function(){var p=App.stack[App.stack.length-2];return p&&(p.n=='kg'||p.n=='br'||p.n=='yg'||p.n=='sg')?'Назад':'Профиль'})())};
+SCR.pf_rem=function(){function r(k,t,s){return '<div class="row"><div class="tx">'+t+'<small style="display:block;font-size:11.5px;color:var(--t3);margin-top:1px">'+s+'</small></div><button type="button" class="sw'+(D.rem[k]?' on':'')+'" data-a="pfSw" data-x="'+k+'" aria-pressed="'+D.rem[k]+'" aria-label="'+t+'"></button></div>'}return scr('<div class="h2">Напоминания</div><p class="hint">Так ставится по умолчанию. Для отдельного события можно выбрать в его форме.</p>'+(D.env=='safari'?'<div class="info trk pfcp" role="button" tabindex="0" data-a="mvOpen"><span style="font-size:22px">'+ic('share')+'</span><span class="tx"><b>Нужен экран «Домой»</b><small>Иначе напоминания не придут</small></span><span class="pfgo">'+ic('right')+'</span></div>':'')+remRows('med','Лекарства','med')+remRows('visit','Приёмы и обследования','event')+remRows('other','Остальные события','event')+'<div class="grp">Упражнения и практики</div>'+r('ex','Напоминать каждый день','одно на все практики: Кегель, дыхание, йога')+(D.rem.ex?'<div class="list" style="margin-top:6px">'+li('exTimeOpen','','','Время',D.exT)+'</div>':'')+(D.trk.sg?'<div class="grp">Сахар крови</div>'+r('sg','Напоминать о замерах','по одному на каждый замер из схемы дневника')+(D.rem.sg?'<div class="list" style="margin-top:6px">'+sgList().map(function(id){return li('sgTimeOpen',id,'',SGN[id],D.sg.t[id])}).join('')+'</div>':''):'')+'<div class="grp">Ещё</div>'+r('morning','Утренняя сводка','что запланировано на день')+r('hide','Скрывать подробности','в напоминании «У вас событие» вместо названия'),(function(){var p=App.stack[App.stack.length-2];return p&&(p.n=='kg'||p.n=='br'||p.n=='yg'||p.n=='sg')?'Назад':'Профиль'})())};
 A.pfSw=function(x){D.rem[x]=!D.rem[x];render()};
-SCR.pf_pals=function(){var on=D.tips!==false;return scr('<div class="h2">Компаньоны</div><p class="hint">Герои живут на Главной, в Чекапе и в Календаре. Они не дают медицинских советов, только подсказывают, как пользоваться приложением.</p><div class="row"><div class="tx">Подсказки про «+»<small style="display:block;font-size:11.5px;color:var(--t3);margin-top:1px">'+(on?'в Календаре и Чекапе: что можно добавить через «+»':'скрыты; в Календаре герои просто отдыхают')+'</small></div><button type="button" class="sw'+(on?' on':'')+'" data-a="pfTips" aria-pressed="'+on+'" aria-label="Подсказки про «+»"></button></div><div class="row"><div class="tx">Подсказки при первом входе<small style="display:block;font-size:11.5px;color:var(--t3);margin-top:1px">«+», «Процессы», «Фокус дня» и «Сравнение показателей» в Чекапе</small></div><button type="button" class="hag" data-a="hntAgain">Показать</button></div>','Профиль')};
+SCR.pf_pals=function(){var on=D.tips!==false;return scr('<div class="h2">Компаньоны</div><p class="hint">Герои живут на Главной, в Чекапе и в Календаре. Они не дают медицинских советов, только подсказывают, как пользоваться приложением.</p><div class="row"><div class="tx">Подсказки про «+»<small style="display:block;font-size:11.5px;color:var(--t3);margin-top:1px">'+(on?'в Календаре и Чекапе: что можно добавить через «+»':'скрыты; в Календаре герои просто отдыхают')+'</small></div><button type="button" class="sw'+(on?' on':'')+'" data-a="pfTips" aria-pressed="'+on+'" aria-label="Подсказки про «+»"></button></div><div class="row"><div class="tx">Подсказки при первом входе<small style="display:block;font-size:11.5px;color:var(--t3);margin-top:1px">«+», «Задачи», «Фокус дня» и «Сравнение показателей» в Чекапе</small></div><button type="button" class="hag" data-a="hntAgain">Показать</button></div>','Профиль')};
 A.pfTips=function(){D.tips=D.tips===false;render()};
 SCR.pf_look=function(){return scr('<div class="h2">Прототип</div><p class="hint">Логика одна, меняется только внешний вид. «Мой дизайн» сейчас сделан для Главной, Календаря, Чекапа, Статей, Профиля, кнопки «+», уведомлений и нижнего меню.</p>'+[['d','Мой дизайн'],['s','Простой стиль']].map(function(x){return '<button type="button" class="opt'+(LOOK==x[0]?' on':'')+'" data-a="setLook" data-x="'+x[0]+'"><span class="rd"></span>'+x[1]+'</button>'}).join(''),'Профиль')};
 A.setLook=function(x){LOOK=x;render()};
@@ -3399,23 +3755,29 @@ SCR.pf_about=function(){return scr('<div class="h2">Справка и подде
 
 /* ===== Подсказки на Главной при первом входе (D-205) ===== */
 /* порядок с 24.11 (D-234): «+» → «Процессы» → «Фокус дня», экран едет только вниз */
-var HNT=[{k:'plus',t:'Здесь добавляется всё',p:'Нажмите, чтобы сфотографировать документ или добавить запись вручную.'},
- {k:'proc',t:'Процессы',p:'Всё, что требует вашего внимания, появится здесь.'},
+/* 26.11 (D-271): порядок — меню слева направо (Главная, Календарь, «+», Чекап, Статьи), затем «Задачи», затем «Фокус дня»: экран едет только вниз */
+var HNT=[{k:'n_home',t:'Главная',p:'Всё важное на сегодня. Вернуться сюда можно из любого раздела.'},
+ {k:'n_cal',t:'Календарь',p:'Приёмы, анализы и лекарства по дням. О каждом напомним заранее.'},
+ {k:'plus',t:'Здесь добавляется всё',p:'Нажмите, чтобы сфотографировать документ или добавить запись вручную.'},
+ {k:'n_chk',t:'Чекап',p:'Результаты анализов и заключения врачей. Здесь же видно, как меняются показатели.'},
+ {k:'n_art',t:'Статьи',p:'Полезное чтение по вашему сроку беременности.'},
+ {k:'proc',t:'Задачи',p:'Всё, что требует вашего внимания, появится здесь.'},
  {k:'focus',t:'Фокус дня',p:'Ежедневные записи в одном месте. К приёму врача всё будет под рукой.'}];
+function hPI(){for(var q=0;q<HNT.length;q++)if(HNT[q].k=='proc')return q}
 var HCHK={k:'chk',t:'Сравнение показателей',p:'Показатели всех анализов собираются здесь. Нажмите на показатель, чтобы увидеть график значений и историю изменений.'};
 var HK=null;
 function procOn(){return !!(D.pending.length||D.newMeds.filter(function(m){return !m.snoozed}).length||trkNew().length||cpPlaque())}
 /* «Процессы» пусты — шаг пропускаем, подсказка появится одна, когда в блоке будет плашка (D-210) */
-function hntNorm(){if(D.hint==1&&!procOn()){D.hint=2;D.hProcWait=true}}
+function hntNorm(){if(D.hint==hPI()&&!procOn()){D.hint=hPI()+1;D.hProcWait=true}}
 function hntOn(){return D.on&&!App.stack.length&&!App.sheet}
 function vHnt(){HK=null;if(!hntOn())return '';hntNorm();var x,n=0,i=0,mode='';
- if(App.tab=='home'&&D.hint>=0){x=HNT[D.hint];if(D.hint==0){n=procOn()?3:2;i=0}else if(D.hint==1){n=3;i=1}else{n=D.hProcWait?2:3;i=n-1}mode='chain'}
- else if(App.tab=='home'&&D.hProcWait&&procOn()){x=HNT[1];mode='one'}
+ if(App.tab=='home'&&D.hint>=0){x=HNT[D.hint];var pi=hPI(),skp=D.hint<pi?!procOn():D.hProcWait;n=HNT.length-(skp?1:0);i=D.hint-(skp&&D.hint>pi?1:0);mode='chain'}
+ else if(App.tab=='home'&&D.hProcWait&&procOn()){x=HNT[hPI()];mode='one'}
  /* Чекап (D-236): подсказка только после первого захода с показателями */
  else if(App.tab=='chk'&&D.hChk&&D.chkSeen&&D.ind.length&&!UI.chk.rec){x=HCHK;mode='chk'}
  if(!x)return '';HK=x.k;var last=mode!='chain'||i==n-1;
  return '<div class="hbl" aria-hidden="true"></div><div class="hsp" aria-hidden="true"></div><div class="hnt" role="dialog" aria-label="Подсказка"><span class="hna"></span><b>'+x.t+'</b><p>'+x.p+'</p><div class="hnf"><span class="hnc">'+(mode=='chain'?(i+1)+' из '+n:'')+'</span>'+(last?'':'<button type="button" class="hns" data-a="hntSkip">Пропустить</button>')+'<button type="button" class="hnb" data-a="'+(mode=='chk'?'hntChkOk':mode=='one'?'hntProcOk':'hntNext')+'">'+(last?'Понятно':'Дальше')+'</button></div></div>'}
-function hntTarget(){return HK=='plus'?phone.querySelector('.nav .pl'):HK=='focus'?phone.querySelector('.t-home .focus'):HK=='proc'?phone.querySelector('.t-home .infos'):HK=='chk'?phone.querySelector('.t-chk .tabs [data-x=cmp]'):null}
+function hntTarget(){if(/^n_/.test(HK)){var nb=phone.querySelector('.nav .ni[data-x='+HK.slice(2)+']');return nb&&phone.classList.contains('lk-d')?nb.querySelector('.ic'):nb}return HK=='plus'?phone.querySelector('.nav .pl'):HK=='focus'?phone.querySelector('.t-home .focus'):HK=='proc'?phone.querySelector('.t-home .infos'):HK=='chk'?phone.querySelector('.t-chk .tabs [data-x=cmp]'):null}
 function hntPos(fit){var b=phone.querySelector('.hnt'),sp=phone.querySelector('.hsp');if(!b)return;var t=hntTarget();if(!t){b.style.display='none';if(sp)sp.style.display='none';var bx=phone.querySelector('.hbl');if(bx)bx.style.display='none';return}
  var pr0=phone.getBoundingClientRect(),pr={left:pr0.left+phone.clientLeft,top:pr0.top+phone.clientTop,right:pr0.right,bottom:pr0.bottom},bh=b.offsetHeight,bw=b.offsetWidth,pw=phone.clientWidth,blk=HK=='focus'||HK=='proc',pv=t.previousElementSibling,an=blk&&pv&&/\bsec\b/.test(pv.className)?pv:t;
  /* экран прокручиваем только вниз; вверх — только если место ушло за верхний край */
@@ -3462,18 +3824,31 @@ function cpAfter(b){if(!D.on||recN()<=b)return;if(!cpUnset()){if(D.cloud=='file'
 function cpSoftShow(){if(!D.cpSoftPend||App.sheet||!D.on)return;D.cpSoftPend=false;setTimeout(function(){if(App.sheet||!D.on){D.cpSoftPend=true;return}sheet('cpSoft')},700)}
 SHT.cpSoft=function(){return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>Сохраните копию данных</h3><p class="hint">Первая запись сохранена. Сейчас записи есть только в этом телефоне. Подключите копию, чтобы не потерять их вместе с телефоном.</p><button type="button" class="btn" data-a="cpSoftGo">Подключить</button><button type="button" class="ghost" data-a="closeSheet">Позже</button>'};
 A.cpSoftGo=function(){App.sheet=null;cpStart();push('cp_where')};
-function cpStart(){UI.cpBase=App.stack.length;UI.cpk=false;UI.cpVia='';UI.cpMv=false}
-SCR.cp_where=function(s){return '<div class="ob"><button type="button" class="bk" data-a="cpBack" style="align-self:flex-start">'+ic('left')+'Назад</button><h1>Где хранить данные?</h1><p>'+(s.doc?'Первый документ сохранён. Фото анализов и заключений не переснять, поэтому сохраним записи ещё в одно место. Данные зашифрованы: открыть их сможете только вы.':'Записи живут в вашем телефоне. Чтобы они не пропали вместе с ним, сохраните их ещё в одно место. Данные зашифрованы: открыть их сможете только вы.')+'</p><button type="button" class="obcard obpick" data-a="cpWDisk"><span class="obv">'+ic('cloud')+'</span><span class="tx"><b>Яндекс Диск <em class="obrec">Рекомендуем</em></b><small>Сохраняется само после каждого изменения. Нужен ваш обычный вход в Яндекс</small></span>'+ic('right')+'</button><button type="button" class="obcard obpick" data-a="cpWFile"><span class="obv">'+ic('dl')+'</span><span class="tx"><b>Файлом</b><small>Раз в две недели сохраняете файл сами: себе на почту или на компьютер</small></span>'+ic('right')+'</button><div class="sp2"></div><button type="button" class="link ul" data-a="cpWLater">Позже</button></div>'};
+function cpStart(){UI.cpPrev=D.cloud;UI.cpBase=App.stack.length;UI.cpk=false;UI.cpVia='';UI.cpMv=false}
+SCR.cp_where=function(s){return '<div class="ob"><button type="button" class="bk" data-a="cpBack" style="align-self:flex-start">'+ic('left')+'Назад</button><h1>Где хранить данные?</h1><p>'+(s.doc?'Первый документ сохранён. Фото анализов и заключений не переснять, поэтому сохраним записи ещё в одно место. Данные зашифрованы: открыть их сможете только вы.':'Записи живут в вашем телефоне. Чтобы они не пропали вместе с ним, сохраните их ещё в одно место. Данные зашифрованы: открыть их сможете только вы.')+'</p><button type="button" class="obcard obpick" data-a="cpWDisk"><span class="obv">'+ic('cloud')+'</span><span class="tx"><b>Яндекс Диск <em class="obrec">Рекомендуем</em></b><small>Сохраняется само после каждого изменения. Нужен вход в Яндекс</small></span>'+ic('right')+'</button><button type="button" class="obcard obpick" data-a="cpWFile"><span class="obv">'+ic('dl')+'</span><span class="tx"><b>Файлом</b><small>Раз в две недели сохраняете файл сами: себе на почту или на компьютер</small></span>'+ic('right')+'</button><div class="sp2"></div><button type="button" class="link ul" data-a="cpWLater">Позже</button></div>'};
 A.cpBack=function(){App.stack.length=UI.cpBase||0;render()};
-A.cpWDisk=function(){toast('Здесь откроется вход в Яндекс');setTimeout(function(){D.cloud='disk';D.cloudAt=nowT();if(!D.keySeen){UI.cpVia='disk';App.stack.length=UI.cpBase||0;push('cp_key')}else{App.stack.length=UI.cpBase||0;toast('Яндекс Диск подключён. Копия сохранена')}},900)};
+A.cpWDisk=function(){toast('Здесь откроется вход в Яндекс');setTimeout(function(){D.cloud='disk';D.cloudAt=nowT();if(!D.keySeen){UI.cpVia='disk';push('cp_key')}else{App.stack.length=UI.cpBase||0;toast('Яндекс Диск подключён. Копия сохранена')}},900)};
 A.cpWFile=function(){sheet('cloudFile')};
 SHT.cloudFile=function(){return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>Сохранять копию файлом</h3><p class="hint">Раз в две недели, если появятся новые записи, напомним сохранить свежую копию. Храните файл не только в этом телефоне: отправьте его себе на почту или сохраните на компьютер.</p><button type="button" class="btn" data-a="cpWFileGo">Понятно</button><button type="button" class="ghost" data-a="cpWDiskSh">Лучше подключить Диск</button>'};
-A.cpWFileGo=function(){App.sheet=null;D.cloud='file';D.fileX=true;App.stack.length=UI.cpBase||0;if(!D.keySeen){UI.cpVia='file';push('cp_key')}else toast('Здесь сохранится файл-копия. Отправьте его себе на почту или на компьютер')};
+A.cpWFileGo=function(){App.sheet=null;D.cloud='file';D.fileX=true;if(!D.keySeen){UI.cpVia='file';push('cp_key')}else{App.stack.length=UI.cpBase||0;toast('Здесь сохранится файл-копия. Отправьте его себе на почту или на компьютер')}};
 A.cpWDiskSh=function(){App.sheet=null;A.cpWDisk()};
 A.cpWLater=function(){sheet('cloudLater')};
 SHT.cloudLater=function(){return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>Продолжить без копии?</h3><p class="hint">Без копии записи живут только в этом телефоне. Потеряете телефон — потеряете записи.</p><button type="button" class="btn" data-a="cpWDiskSh">Подключить Диск</button><button type="button" class="ghost" data-a="cpWNone">Позже</button>'};
 A.cpWNone=function(){App.sheet=null;D.cloud='none';D.cloudX=false;App.stack.length=UI.cpBase||0;render()};
-SCR.cp_key=function(){return '<div class="ob"><h1>Сохраните ключ из 12 слов</h1><p>Обязательно запишите слова в правильном порядке и храните в надёжном месте. Они понадобятся для восстановления данных, если вы потеряете телефон или переустановите приложение. Служба поддержки не имеет доступа к вашему ключу и не сможет его восстановить.</p>'+phraseGrid()+'<button type="button" class="ghost" data-a="toastA" data-x="Ключ скопирован. Вставьте его в «Пароли» на iPhone">Скопировать ключ</button><p class="hint" style="margin-top:8px">Сохраните ключ в «Пароли» на iPhone и запишите на бумагу. Не делайте скриншот: фото попадают в общие альбомы. Не отправляйте ключ в мессенджеры.</p><div class="sp2"></div>'+chk('Я сохранила ключ','cpk')+'<button type="button" class="btn" data-a="cpKeyDone"'+(UI.cpk?'':' disabled')+'>Готово</button></div>'};
+SCR.cp_key=function(){return '<div class="ob obkey"><button type="button" class="bk" data-a="cpKeyBack" style="align-self:flex-start">'+ic('left')+'Назад</button><h1>Ваш секретный ключ</h1><p>Запишите эти 12 слов в указанном порядке и сохраните в надёжном месте. Они понадобятся для восстановления данных при утере телефона или переустановке приложения. Служба поддержки не имеет доступа к вашему ключу и не сможет его восстановить.</p>'+phraseGrid()+'<button type="button" class="ghost" data-a="toastA" data-x="Ключ скопирован">Скопировать ключ</button><div class="sp2"></div>'+chk('Подтверждаю, что ключ сохранён','cpk')+'<button type="button" class="btn" data-a="cpKeyNext"'+(UI.cpk?'':' disabled')+'>Продолжить</button></div>'};
+var CHK_X=['ракета','песок','кедр','луна','остров','фонарь','бумага','чайник','ягода','мельница','волна','шарф'];
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* 27.11 (D-279, D-281): проверка ключа — слова № 3, 7, 11, у каждого 6 слов на выбор */
+A.cpKeyNext=function(){if(!UI.cpk)return;var idx=[2,6,10],opts={};
+ idx.forEach(function(i){var own=shuf(PHRASE.filter(function(w,j){return j!=i})).slice(0,2),ext=shuf(CHK_X).slice(0,3);opts[i]=shuf([PHRASE[i]].concat(own,ext))});
+ UI.cpc={idx:idx,opts:opts,sel:{},bad:{}};push('cp_chk')};
+SCR.cp_chk=function(){var c=UI.cpc,all=c.idx.every(function(i){return c.sel[i]});
+ return '<div class="ob obkey obchk"><button type="button" class="bk" data-a="pop" style="align-self:flex-start">'+ic('left')+'Назад</button><h1>Подтвердите ключ</h1><p>Выберите слова под этими номерами по своей записи.</p>'+
+ c.idx.map(function(i){return '<div class="chq"><div class="chl"><span>Слово № '+(i+1)+'</span></div><div class="chg">'+c.opts[i].map(function(w){var on=c.sel[i]==w;return '<button type="button" class="chw'+(on?' on':'')+(on&&c.bad[i]?' bad':'')+'" data-a="cpChkPick" data-x="'+i+'|'+w+'" aria-pressed="'+on+'">'+w+'</button>'}).join('')+'</div></div>'}).join('')+'<p class="chmsg" role="status">'+(Object.keys(c.bad).length?'Слова не совпадают':'')+'</p>'+
+ '<div class="sp2"></div><button type="button" class="btn" data-a="cpChkGo"'+(all?'':' disabled')+'>Подтвердить</button></div>'};
+A.cpChkPick=function(x){var p=x.split('|'),c=UI.cpc;c.sel[p[0]]=p[1];delete c.bad[p[0]];render()};
+A.cpChkGo=function(){var c=UI.cpc,ok=true;c.idx.forEach(function(i){if(c.sel[i]!=PHRASE[i]){c.bad[i]=1;ok=false}});if(!ok)return render();A.cpKeyDone()};
+A.cpKeyBack=function(){if(!D.keySeen)D.cloud=UI.cpPrev;UI.cpk=false;pop()};
 A.cpKeyDone=function(){if(!UI.cpk)return;D.keySeen=true;App.stack.length=UI.cpBase||0;
  if(UI.cpMv){UI.mv.saved=true;toast('Здесь сохранится файл-копия')}
  else toast(UI.cpVia=='disk'?'Яндекс Диск подключён. Копия сохранена':'Здесь сохранится файл-копия. Отправьте его себе на почту или на компьютер')};
@@ -3486,7 +3861,7 @@ A.cpOff=function(){sheet('cpOffAsk')};
 SHT.cpOffAsk=function(){return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>Отключить Яндекс Диск?</h3><p class="hint">Копия на Диске останется, но перестанет обновляться. Новые записи будут только в этом телефоне.</p><button type="button" class="btn red" data-a="cpOffGo">Отключить</button><button type="button" class="ghost" data-a="closeSheet">Отмена</button>'};
 A.cpOffGo=function(){App.sheet=null;D.cloud='none';D.cloudX=false;toast('Диск отключён')};
 A.cpPhr=function(){sheet('phrShow')};
-SHT.phrShow=function(){return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>Ваш ключ из 12 слов</h3><p class="hint">Он нужен, чтобы вернуть записи на новом телефоне. Не показывайте его никому, не делайте скриншот и не отправляйте в мессенджеры.</p>'+phraseGrid()+'<button type="button" class="btn" data-a="toastA" data-x="Ключ скопирован">Скопировать ключ</button><button type="button" class="ghost" data-a="closeSheet">Закрыть</button>'};
+SHT.phrShow=function(){return '<button type="button" class="grab" data-a="closeSheet" aria-label="Закрыть"><i></i></button><h3>Ваш ключ из 12 слов</h3><p class="hint kfull">Запишите эти 12 слов в указанном порядке и сохраните в надёжном месте. Они понадобятся для восстановления данных при утере телефона или переустановке приложения. Служба поддержки не имеет доступа к вашему ключу и не сможет его восстановить.</p>'+phraseGrid()+'<button type="button" class="btn" data-a="toastA" data-x="Ключ скопирован">Скопировать ключ</button><button type="button" class="ghost" data-a="closeSheet">Закрыть</button>'};
 function cpVal(){return D.cloud=='disk'?'Диск':D.cloud=='file'?'Файлом':'Нет копии'}
 SCR.pf_copy=function(){var h='<div class="h2">Копия данных</div><p class="hint">Копия зашифрована вашим ключом из 12 слов. Открыть её можете только вы.</p><div class="grp">Яндекс Диск</div><div class="list">';
  h+=D.cloud=='disk'?'<div class="cpst"><span class="okd">'+ic('check')+'</span><span class="tx">Диск подключён<small>Копия сохранена сегодня в '+D.cloudAt+'</small></span></div>'+li('cpOff','','','Отключить Диск'):li('cpDisk','','cloud','Подключить Яндекс Диск','','Копия будет сохраняться сама');
@@ -3524,7 +3899,7 @@ A.pfNoLab=function(){if(!D.noLab){D.labSt={rec:D.rec,ind:D.ind};D.rec=[];D.ind=[
  D.chkSeen=false;D.hChk=true;UI.chk.tab='res';UI.chk.rec=null;render()};A.restart=function(){boot()};
 A.pop=pop;
 A.undo=function(){if(App.toast&&App.toast.undo){App.toast.undo();App.toast=null;render()}};
-A.shadeClose=function(x,el,e){if(e.target!==el)return;if(App.sheet&&App.sheet.n=='saved')return A.savedDone();closeSheet()};
+A.shadeClose=function(x,el,e){if(e.target!==el)return;if(App.sheet&&App.sheet.fd)return A.fmClose();if(App.sheet&&App.sheet.n=='fmStop')return A.fmStay();if(App.sheet&&App.sheet.n=='saved')return A.savedDone();closeSheet()};
 A.tog=function(p){set(p,!get(p));if(p=='ob.agree'){UI.ob.err='';UI.ob.need=false}render()};
 
 /* ===== События ===== */
@@ -3532,8 +3907,14 @@ phone.addEventListener('click',function(e){var g=e.target.closest('[data-a]');if
 function bind(e){var t=e.target,p=t.getAttribute&&t.getAttribute('data-b');if(!p)return;set(p,t.value);if(/^ob\.(lmp|w|dd|us)$/.test(p)){if(String(t.value).trim())t.removeAttribute('data-need');var gb=phone.querySelector('[data-a=ob2]');if(gb){var ok=obTermOk(UI.ob);gb.classList.toggle('obdis',!ok);if(ok)gb.removeAttribute('aria-disabled');else gb.setAttribute('aria-disabled','true')}}if(/^sgg\./.test(p)){var sb=document.querySelector('[data-a=sgGSave]');if(sb)sb.disabled=!sgDirty()}if(t.getAttribute('data-live'))render()}
 phone.addEventListener('input',function(e){if(e.target.tagName!='SELECT')bind(e)});
 phone.addEventListener('change',function(e){if(e.target.tagName=='SELECT')bind(e)});
+/* 26.11 (D-247): правка на «Проверьте данные» заканчивается, когда поле теряет фокус (клавиша «Готово» на клавиатуре или нажатие мимо) */
+phone.addEventListener('focusout',function(e){var t=e.target;if(t.id=='rvinp'){var k=t.getAttribute('data-x');setTimeout(function(){A.rvDone(k)},0)}});
+phone.addEventListener('change',function(e){var t=e.target;if(t.id=='rvinp'&&t.type=='date'&&t.value)t.blur()});
+/* 26.11 (D-249): на низких экранах плашка «Ваш документ» сжимается в одну строку при прокрутке */
+function rvCmp(){var sc=phone.querySelector('[data-sk=review]'),o=phone.querySelector('[data-n=review] .orig');if(!sc||!o)return;o.classList.toggle('cmp',phone.clientHeight<700&&sc.scrollTop>8)}
+phone.addEventListener('scroll',function(e){if(e.target.getAttribute&&e.target.getAttribute('data-sk')=='review')rvCmp()},true);
 phone.addEventListener('keydown',function(e){var t=e.target;
- if(e.key=='Enter'&&t.id=='rvinp'){var b=phone.querySelector('.okb');if(b)b.click();return}
+ if(e.key=='Enter'&&t.id=='rvinp'){e.preventDefault();t.blur();return}
  if((e.key=='Enter'||e.key==' ')&&t.matches&&t.matches('[role=button][data-a]')){e.preventDefault();t.click()}});
 document.getElementById('reset').addEventListener('click',boot);
 document.querySelectorAll('.lkb').forEach(function(b){b.addEventListener('click',function(){LOOK=b.getAttribute('data-l');render()})});
@@ -3551,6 +3932,7 @@ function sideLook(){document.querySelectorAll('.lkb').forEach(function(b){var on
   if(act=='calMonthV'){if(dy>24)A.calMonthV();return}
   if(act=='calWeekV'){if(dy<-24)A.calWeekV();return}
   if(act=='closeSheet'){if(dy>30)closeSheet();return}
+  if(act=='fmClose'||act=='fmStay'){if(dy>30)A[act]();return}
   if(dy>30){closeSheet();return}
   A[act](arg)});
  var pd=0,pz=1,drag=false,lx=0,ly=0,lastTap=0,cur=-1,lastT=0;
