@@ -2153,6 +2153,10 @@ p.hint.kfull{text-wrap:pretty}
 .lk-d .t-cal .rtb .bk{width:44px;height:44px;border-radius:50%;background:var(--h-card);box-shadow:var(--h-shadow);justify-content:center;font-size:0;color:var(--h-ink)}
 .lk-d .t-cal .rtb .bk .ic{font-size:20px}
 .lk-d .t-cal .top.rtb{margin:8px 0 8px}
+/* 02.12 (D-314, M-30): уведомления — дела; документ спокойно-зелёный, сделанные серые */
+.ico.ndoc{background:var(--acbg);color:var(--acl)}.lk-d .ico.ndoc{background:var(--k-g-bg);color:var(--g-ac)}
+.ico.ndn{background:var(--al);color:var(--t3)}.lk-d .ico.ndn{background:var(--h-soft);color:var(--h-sub)}
+.nrow.nd .n b,.nrow.nd .n small{color:var(--t3)}.lk-d [data-n=notifs] .nrow.nd .n b,.lk-d [data-n=notifs] .nrow.nd .n small{color:var(--h-sub)}
 </style>
 <div class="stage">
 <aside class="side"><h1 class="brand">Беремняшки</h1><p>Кликабельный прототип. Все данные и документы вымышленные. Камера и распознавание имитируются, напоминания не приходят.</p><p>Обновление страницы начинает всё сначала.</p><p>Первый вход начинается так, будто ссылку открыли в Safari на iPhone. Копию и ключ из 12 слов приложение предлагает после первой записи. Android: Профиль → «Справка и поддержка» → «Где открыто».</p><p>В «Моём дизайне» пока в прежнем виде: первый вход, просмотр оригинала и камера.</p><p style="margin-top:18px">Прототип:</p><div style="display:flex;gap:6px"><button type="button" class="ghost lkb" data-l="d" style="margin:0">Мой дизайн</button><button type="button" class="ghost lkb" data-l="s" style="margin:0">Простой стиль</button></div><button type="button" class="ghost" id="reset" style="margin-top:12px">Начать сначала</button></aside>
@@ -2277,8 +2281,8 @@ function fresh(){return {nm:{fav:['Мирон','Софья'],no:[],own:[]},
   {id:'e5',k:'meet',title:'Встреча с подругой',d:'2026-11-14',t:'13:00',place:'Кафе у парка',rem:{at:1}},
   {id:'e6',k:'doc',title:'Приём гинеколога',d:'2026-10-22',t:'11:00',doctor:'Гинеколог',clinic:'Клиника «Здоровье»',rem:{at:1}},
   {id:'e7',k:'date',title:'Предполагаемая дата родов',d:'2027-04-08',allDay:1,rem:{at:1}}],
- meds:[{id:'m1',name:'Фолиевая кислота',dose:'1 таблетка',how:'После еды',by:'Гинеколог',times:['09:00'],start:'2026-10-01',days:60,doc:'C',taken:{'2026-11-09|09:00':1,'2026-11-08|09:00':1}},
-       {id:'m2',name:'Омега-3',dose:'1 капсула',how:'Во время еды',by:'Терапевт',times:['21:00'],start:'2026-11-01',days:30,doc:null,taken:{'2026-11-08|21:00':1}}],
+ meds:[{id:'m1',name:'Фолиевая кислота',dose:'1 таблетка',how:'После еды',by:'Гинеколог',times:['09:00'],start:'2026-10-01',days:60,doc:'C',taken:{'2026-11-08|09:00':1}},
+       {id:'m2',name:'Омега-3',dose:'1 капсула',how:'Во время еды',by:'Терапевт',times:['21:00'],start:'2026-11-01',days:30,doc:null,taken:{}}],
  newMeds:[{id:'n1',name:'Железо',dose:'1 капсула',how:'Натощак',by:'Гинеколог',times:['09:00'],days:30,doc:'C'}],
  pending:[{id:'pA',doc:'A',items:itemsA()}],
  rec:[
@@ -2299,11 +2303,11 @@ function fresh(){return {nm:{fav:['Мирон','Софья'],no:[],own:[]},
   {id:'plt',n:'Тромбоциты',u:'×10⁹/л',v:[['2026-09-05',232,{r:'r5'}],['2026-09-28',218,{m:''}],['2026-10-14',210,{r:'r1'}]]},
   {id:'hct',n:'Гематокрит',u:'%',v:[['2026-09-05',37,{r:'r5'}],['2026-10-14',36,{r:'r1'}]]}],
  fav:{move:1},
- notifs:[
-  {id:1,g:'Сегодня',icon:'file',c:'violet',t:'Документ обработан',s:'Проверьте найденные записи: приём врача и лекарство',tm:'09.11, 08:05',go:['review','pA'],unread:true},
-  {id:2,g:'Сегодня',icon:'pill',c:'blue',t:'Фолиевая кислота',s:'1 таблетка после еды, пора принять',tm:'09.11, 09:00',go:['cal',TODAY],unread:true},
-  {id:3,g:'Вчера',icon:'cal',c:'green',t:'Приём гинеколога',s:'12 ноября, 11:30, не забудьте вопросы к врачу',tm:'08.11, 18:00',go:['cal','2026-11-12'],unread:true},
-  {id:4,g:'Ранее',icon:'book',c:'orange',t:'Новая статья',s:'Первые шевеления: когда их ждать',tm:'30.10, 10:00',go:['art','move'],unread:false}]
+ notifs:[ /* M-30 (D-314): только дела, которые ждут маму; состояние считает nSt() */
+  {id:1,g:'Сегодня',k:'med',m:'m1',d:'2026-11-09',t:'09:00',tm:'09.11, 09:00'},
+  {id:2,g:'Сегодня',k:'med',m:'m2',d:'2026-11-08',t:'21:00',tm:'09.11, 00:00'},
+  {id:3,g:'Сегодня',k:'doc',pid:'pA',s:'Проверьте найденные записи: приём врача и лекарство',tm:'09.11, 08:05'},
+  {id:4,g:'Вчера',k:'ev',t:'Приём гинеколога',s:'12 ноября, 11:30, не забудьте вопросы к врачу',tm:'08.11, 18:00',go:'2026-11-12',seen:true}]
 }}
 
 /* ===== Состояние, отрисовка, действия ===== */
@@ -2534,7 +2538,16 @@ function av(sz){var st='width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz
  if(a=='tg')return '<span class="avc" style="'+st+'background:var(--acbg);color:var(--acl)">'+esc(D.name.charAt(0).toUpperCase())+'</span>';
  if(a=='photo')return '<span class="avc orange" style="'+st+'">'+ic('user')+'</span>';
  var o=ILL[+a];return '<span class="avc '+o[1]+'" style="'+st+'">'+ic(o[0])+'</span>'}
-function unread(){return D.notifs.filter(function(n){return n.unread}).length}
+/* M-30 (D-314): уведомление считается, пока дело не сделано */
+function nYest(){var d=new Date(TODAY+'T12:00:00');d.setDate(d.getDate()-1);return d.toISOString().slice(0,10)}
+function nSt(it){
+ if(it.k=='med'){var m=D.meds.filter(function(a){return a.id==it.m})[0];if(!m)return {p:0,t:'Лекарство',s:'Удалено из Календаря',ic:'pill',c:'blue'};
+  var tk=m.taken[it.d+'|'+it.t],o={t:m.name,ic:'pill',c:'blue'};
+  if(tk){o.p=0;o.s='Принято'}else if(it.d==TODAY){o.p=1;o.s=m.dose+' '+String(m.how||'').toLowerCase()+', пора принять'}else if(it.d==nYest()){o.p=1;o.s='Не отмечено вчера в '+it.t}else{o.p=0;o.s='Не отмечено'}return o}
+ if(it.k=='doc'){var pd=D.pending.some(function(x){return x.id==it.pid});return {p:pd?1:0,t:pd?'Документ ждёт проверки':'Документ проверен',s:pd?it.s:'Записи сохранены',ic:'file',c:'ndoc'}}
+ return {p:it.seen?0:1,t:it.t,s:it.s,ic:'cal',c:'green'}}
+function unread(){return D.notifs.filter(function(n){return nSt(n).p}).length}
+function nBadge(){var n=unread();return n>9?'9+':n}
 var REPS=[['','Никогда'],['day','Каждый день'],['week','Каждую неделю'],['2week','Каждые 2 недели'],['month','Каждый месяц'],['year','Каждый год']];
 function repLabel(r){var x=REPS.filter(function(a){return a[0]==r})[0];return x?x[1]:''}
 function repOn(e,k){var r=e.rep||(e.repeat?'week':'');if(!r||k<=e.d||(e.repEnd&&k>e.repEnd))return false;var dd=diffD(k,e.d);if(dd>730)return false;if(r=='day')return true;if(r=='week')return dd%7==0;if(r=='2week')return dd%14==0;if(r=='month')return toD(k).getDate()==toD(e.d).getDate();if(r=='year')return k.slice(5)==e.d.slice(5);return false}
@@ -2559,7 +2572,7 @@ A.heroT=function(){var o=['m','d','e','n'];HT=o[(o.indexOf(heroKey())+1)%4];rend
 TAB.home=function(){var t=term(),h='';
  var bt=todayOf(D.bp),wt=todayOf(D.w),st=todayOf(D.symHist),lb=last(bt),lw=last(wt),ls=last(st);
  var ap=nextAppt(),apl=ap?'к приёму '+dW(ap.d):'для приёма',td=eventsOn(TODAY)[0],now=toD(TODAY);
- h+='<div class="av"><button type="button" class="avb" data-a="profile" aria-label="Профиль">'+av(34)+'</button><button type="button" class="avb" data-a="notifs" aria-label="Уведомления">'+ic('bell')+(unread()?'<i>'+unread()+'</i>':'')+'</button></div>';
+ h+='<div class="av"><button type="button" class="avb" data-a="profile" aria-label="Профиль">'+av(34)+'</button><button type="button" class="avb" data-a="notifs" aria-label="Уведомления">'+ic('bell')+(unread()?'<i>'+nBadge()+'</i>':'')+'</button></div>';
  h+='<div class="hero"><div><small>'+greet()+'</small><b>'+esc(D.name)+'!</b><span>'+t.text+'</span></div>'+(LOOK=='d'?'<div class="mascot violet hsc" role="button" tabindex="0" data-a="heroT" aria-label="Сменить время суток (прототип)">'+heroArt()+'</div>':'<div class="mascot violet">'+ic('fruit')+'</div>')+'</div>';
  h+='<div class="sq" data-drag="1"><button type="button" class="sqc blue" data-a="tab" data-x="cal">'+(LOOK=='d'?'<svg class="dec" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="190" cy="8" r="50" fill="var(--dc,var(--k-b-ln))" opacity=".12"/><circle cx="190" cy="8" r="29" fill="var(--dc,var(--k-b-ln))" opacity=".12"/><path d="M0 140c34-9 62 4 98-3s58-9 102-2v15H0z" fill="var(--dc,var(--k-b-ln))" opacity=".1"/></svg>':'')+'<span class="dtop"><span class="big">'+now.getDate()+'</span><span class="dm"><b>'+MG[now.getMonth()]+'</b><small>'+WD[now.getDay()]+'</small></span></span>'+(LOOK=='d'?BIRDS:'')+nextEvPill()+'</button><button type="button" class="sqc green" data-a="fruit">'+(LOOK=='d'?'<svg class="dec" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="60" cy="52" r="50" fill="var(--h-card)" opacity=".45"/><circle cx="60" cy="52" r="34" fill="var(--h-card)" opacity=".5"/><path d="M156 112l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="var(--g-ac)" opacity=".55"/></svg>':'')+'<small class="fl1">Малыш размером с</small>'+(LOOK=='d'?COCO:'<span style="font-size:64px">'+ic('fruit')+'</span>')+'<span class="fl2"><b>Кокос</b><small>28 см • 430 г</small></span></button></div>';
  var vis=D.newMeds.filter(function(m){return !m.snoozed});
@@ -3621,7 +3634,7 @@ A.rvDone=function(k){if(!UI.rv||UI.rv.edit!=k)return;var a=k.split('-'),f=UI.rv.
 A.rvOk=function(x){var it=UI.rv.items[+x];if(unchecked(it))it.hint=true;else{it.ok=true;it.off=false;it.hint=false}render()};
 A.rvOff=function(x){var it=UI.rv.items[+x];it.off=true;it.ok=false;it.hint=false;render()};
 A.rvRe=function(x){var it=UI.rv.items[+x];it.ok=false;it.off=false;render()};
-A.rvLater=function(){var R=UI.rv;if(!R.pid){var id=uid();D.pending.push({id:id,doc:R.doc,items:R.items})}D.docDone=true;App.stack=[];App.tab='home';toast('Документ ждёт проверки на Главной')};
+A.rvLater=function(){var R=UI.rv;if(!R.pid){var id=uid(),nw=new Date();D.pending.push({id:id,doc:R.doc,items:R.items});D.notifs.unshift({id:uid(),g:'Сегодня',k:'doc',pid:id,s:(DOCS[R.doc]&&DOCS[R.doc].title)||'Проверьте найденные записи',tm:'09.11, '+('0'+nw.getHours()).slice(-2)+':'+('0'+nw.getMinutes()).slice(-2)})}D.docDone=true;App.stack=[];App.tab='home';toast('Документ ждёт проверки на Главной')};
 function fv(it,k){var f=it.f.filter(function(x){return x.k==k})[0];return f?f.v:''}
 A.rvSave=function(){var R=UI.rv,saved=R.items.filter(function(i){return i.ok});if(!saved.length)return;
  saved.forEach(function(it){
@@ -3746,13 +3759,16 @@ A.fav=function(x){if(D.fav[x])delete D.fav[x];else D.fav[x]=1;render()};A.audio=
 
 /* ===== Уведомления (D-43) ===== */
 A.notifs=function(){push('notifs')};
-SCR.notifs=function(){var n=unread(),h='<div class="scr"><div class="bar" style="flex-direction:column;align-items:stretch;gap:10px;padding-bottom:4px"><button type="button" class="bk" data-a="pop" style="align-self:flex-start">'+ic('left')+'Главная</button><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:20px">Уведомления</span><button type="button" data-a="readAll" style="font-size:13px;color:var(--'+(n?'acl':'t3')+');font-weight:500"'+(n?'':' disabled')+'>Прочитать все</button></div></div><div class="body" data-sk="notifs">',g='';
+SCR.notifs=function(){var h='<div class="scr"><div class="bar" style="flex-direction:column;align-items:stretch;gap:10px;padding-bottom:4px"><button type="button" class="bk" data-a="pop" style="align-self:flex-start">'+ic('left')+'Главная</button><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:20px">Уведомления</span></div></div><div class="body" data-sk="notifs">';
  if(!D.notifs.length)h+='<p class="empty">Пока ничего нет</p>';
- D.notifs.forEach(function(it){if(it.g!=g){h+='<p class="grp">'+it.g+'</p>';g=it.g}h+='<div class="nrow"><span class="ico '+it.c+'">'+ic(it.icon)+(it.unread?'<i class="dot" role="img" aria-label="Не прочитано"></i>':'')+'</span><button type="button" class="n'+(it.unread?' unread':'')+'" data-a="nOpen" data-x="'+it.id+'"><span class="tx"><b>'+esc(it.t)+'</b><small>'+esc(it.s)+'</small><small class="tm">'+it.tm+'</small></span><span style="color:var(--t3);font-size:18px">'+ic('right')+'</span></button></div>'});return h+'</div></div>'};
-A.readAll=function(){D.notifs.forEach(function(n){n.unread=false});render()};
-A.nOpen=function(id){var n=D.notifs.filter(function(x){return String(x.id)==id})[0];n.unread=false;var g=n.go;
- if(g[0]=='review'){var p=D.pending.filter(function(x){return x.id==g[1]})[0];if(!p){toast('Этот документ уже проверен');return}return openReview({doc:p.doc,items:p.items,pid:p.id})}
- App.ret={at:g[0],tab:App.tab,stack:App.stack.slice()};App.stack=[];if(g[0]=='cal'){App.tab='cal';UI.cal.sel=g[1];UI.cal.level='week';render()}if(g[0]=='art'){App.tab='art';UI.art.hist=[];artView('article',g[1],1)}};
+ ['Сегодня','Вчера','Ранее'].forEach(function(g){var L=D.notifs.filter(function(it){return it.g==g});if(!L.length)return;h+='<p class="grp">'+g+'</p>';
+  L.filter(function(it){return nSt(it).p}).concat(L.filter(function(it){return !nSt(it).p})).forEach(function(it){var st=nSt(it);
+   h+='<div class="nrow'+(st.p?'':' nd')+'"><span class="ico '+(st.p?st.c:'ndn')+'">'+ic(st.ic)+(st.p?'<i class="dot" role="img" aria-label="Ждёт вас"></i>':'')+'</span><button type="button" class="n'+(st.p?' unread':'')+'" data-a="nOpen" data-x="'+it.id+'"><span class="tx"><b>'+esc(st.t)+'</b><small>'+esc(st.s)+'</small><small class="tm">'+it.tm+'</small></span><span style="color:var(--t3);font-size:18px">'+ic('right')+'</span></button></div>'})});
+ return h+'</div></div>'};
+A.nOpen=function(id){var n=D.notifs.filter(function(x){return String(x.id)==id})[0];
+ if(n.k=='doc'){var p=D.pending.filter(function(x){return x.id==n.pid})[0];if(!p){toast('Этот документ уже проверен');return}return openReview({doc:p.doc,items:p.items,pid:p.id})}
+ if(n.k=='ev')n.seen=true;var day=n.k=='med'?n.d:n.go;
+ App.ret={at:'cal',tab:App.tab,stack:App.stack.slice()};App.stack=[];App.tab='cal';UI.cal.sel=day;UI.cal.level='week';render()};
 
 /* ===== Профиль (D-40, D-41) ===== */
 A.profile=function(){push('pf')};
